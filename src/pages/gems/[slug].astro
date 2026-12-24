@@ -1,0 +1,135 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { CertificateViewer, GemBuyBox, GemGallery, RelatedGems } from "@/components/GemDetail";
+import { Badge } from "@/components/ui/badge";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableRow } from "@/components/ui/table";
+import { gemAlt, gems, type Gem } from "@/lib/gems";
+import { BadgeCheckIcon, ShieldCheckIcon, TruckIcon } from "lucide-react";
+
+export function getStaticPaths() {
+  return gems.map((gem) => ({ params: { slug: gem.slug }, props: { gem } }));
+}
+
+const { gem } = Astro.props as { gem: Gem };
+const c = gem.certificate;
+const title = `${gem.treatment === "Unheated" && !gem.name.startsWith("Unheated") ? "Unheated " : ""}${gem.name} ${gem.carat} ct, ${gem.cut} – ${c.lab} certified`;
+const description = `${gemAlt(gem)}, ${gem.treatment.toLowerCase()}, from ${gem.origin}. ${c.lab} certificate ${c.number}. ${gem.description}`.slice(0, 300);
+
+const specs: [string, string][] = [
+  ["Gem type", gem.type],
+  ["Weight", `${gem.carat} carats`],
+  ["Cut / shape", gem.cut],
+  ["Colour", gem.colour],
+  ["Clarity", gem.clarity],
+  ["Dimensions", gem.dimensions],
+  ["Treatment", gem.treatment],
+  ["Origin", gem.origin],
+  ["Certificate", `${c.lab} · ${c.number}`],
+  ["Report date", c.date],
+  ["Lab comments", c.comments],
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: `${gem.name} ${gem.carat} ct`,
+  description: gem.description,
+  sku: gem.slug,
+  category: `Gemstones > ${gem.type}`,
+  brand: { "@type": "Brand", name: "Nuwan Gems" },
+  additionalProperty: specs.map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
+  offers: {
+    "@type": "Offer",
+    price: gem.priceUsd,
+    priceCurrency: "USD",
+    availability: gem.status === "available" ? "https://schema.org/InStock" : gem.status === "reserved" ? "https://schema.org/LimitedAvailability" : "https://schema.org/SoldOut",
+    url: new URL(Astro.url.pathname, Astro.site ?? Astro.url).href,
+  },
+};
+---
+
+<Layout title={title} description={description} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <Breadcrumb className="mb-6">
+      <BreadcrumbList>
+        <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbLink href="/shop">Shop</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbLink href={`/shop?type=${gem.type}`}>{gem.type}</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbPage>{gem.name}</BreadcrumbPage></BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+
+    <div class="grid gap-10 lg:grid-cols-2">
+      <GemGallery client:visible gem={gem} />
+
+      <div class="flex flex-col gap-6">
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap gap-2">
+            <Badge><BadgeCheckIcon /> {c.lab} certified</Badge>
+            <Badge variant="outline">{gem.treatment}</Badge>
+            <Badge variant="outline">Natural · {gem.origin.split(",")[1]?.trim()}</Badge>
+          </div>
+          <h1 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+            {gem.treatment === "Unheated" && !gem.name.startsWith("Unheated") ? "Unheated " : ""}{gem.name} · {gem.carat} ct
+          </h1>
+          <p class="text-muted-foreground">{gem.description}</p>
+        </div>
+
+        <GemBuyBox client:load gem={gem} />
+
+        <Card>
+          <CardHeader className="flex-row items-center justify-between">
+            <CardTitle>Specifications</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableBody>
+                {
+                  specs.map(([k, v]) => (
+                    <TableRow>
+                      <TableHead className="w-40 text-muted-foreground">{k}</TableHead>
+                      <TableCell className="font-medium whitespace-normal">{v}</TableCell>
+                    </TableRow>
+                  ))
+                }
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <CertificateViewer client:visible gem={gem} />
+          <p class="text-sm text-muted-foreground">Verify report {c.number} on the {c.lab} website.</p>
+        </div>
+
+        <div class="grid gap-3 text-sm sm:grid-cols-2">
+          <div class="flex items-start gap-3 rounded-xl border p-4">
+            <TruckIcon className="size-5 shrink-0 text-primary" />
+            <p><span class="font-medium">Insured worldwide shipping.</span> <span class="text-muted-foreground">Tracked DHL / FedEx, or free showroom pickup in Ratnapura.</span></p>
+          </div>
+          <div class="flex items-start gap-3 rounded-xl border p-4">
+            <ShieldCheckIcon className="size-5 shrink-0 text-primary" />
+            <p><span class="font-medium">Secure payment.</span> <span class="text-muted-foreground">Visa and Mastercard on a PCI-DSS compliant gateway.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-20">
+      <h2 class="mb-6 font-heading text-2xl font-semibold">You may also like</h2>
+      <RelatedGems client:visible gem={gem} />
+    </section>
+  </div>
+</Layout>

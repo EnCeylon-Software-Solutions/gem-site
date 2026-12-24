@@ -1,0 +1,51 @@
+---
+import { cn } from "@/lib/utils";
+import Layout from "@/layouts/Layout.astro";
+import { GemVisual } from "@/components/GemVisual";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { gems } from "@/lib/gems";
+
+const steps = [
+  { title: "Sourced at the mine", text: "We buy rough and cut stones directly from miners and cutters in Ratnapura, Elahera and Okkampitiya." },
+  { title: "Independently certified", text: "Every gem is tested by an accredited lab (GIA, GRS, NGJA, AGL or Gübelin) before it is listed." },
+  { title: "Honestly described", text: "Heating and any other treatment is disclosed on every listing, exactly as the lab reports it." },
+];
+const p = gems[2];
+---
+
+<Layout title="About us" description="Nuwan Gems is a family gem business in Ratnapura, Sri Lanka, selling certified natural Ceylon sapphires to buyers worldwide.">
+  <section class="relative isolate overflow-hidden bg-slate-950 text-white">
+    <div class="absolute -top-32 -left-24 -z-10 size-96 rounded-full bg-blue-600/30 blur-3xl"></div>
+    <div class="absolute -right-24 -bottom-40 -z-10 size-96 rounded-full bg-orange-500/25 blur-3xl"></div>
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-24">
+      <div class="flex flex-col gap-5 [&>p]:text-slate-300">
+        <span class="text-xs font-semibold tracking-[0.25em] text-amber-300 uppercase">Our story</span>
+        <h1 class="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Three generations in the City of Gems</h1>
+        <p class="text-muted-foreground">
+          Ratnapura, which means "city of gems" in Sinhala, has supplied sapphires to the world for over two thousand years. Our family has worked these gem fields since the 1970s, and today we bring certified Ceylon gems directly to collectors, jewellers and couples around the world.
+        </p>
+        <p class="text-muted-foreground">
+          Add the owner's story, photos and team here. This text is placeholder copy for the demo.
+        </p>
+        <a href="/shop" class={cn(buttonVariants({ size: "lg", className: "h-12 w-fit bg-amber-300 px-6 text-base text-slate-950 hover:bg-amber-200" }))}>Browse the collection</a>
+      </div>
+      <GemVisual tone={p.tone} cut={p.cut} label="Natural Ceylon padparadscha sapphire" className="rounded-[2.5rem] bg-none bg-white/5 ring-1 ring-white/15" />
+    </div>
+  </section>
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+    <div class="grid gap-4 md:grid-cols-3">
+      {
+        steps.map((s, i) => (
+          <Card className="transition hover:-translate-y-1 hover:shadow-xl">
+            <CardHeader>
+              <span class="mb-2 bg-linear-to-br from-blue-500 to-fuchsia-500 bg-clip-text font-heading text-5xl font-semibold text-transparent">0{i + 1}</span>
+              <CardTitle>{s.title}</CardTitle>
+              <CardDescription>{s.text}</CardDescription>
+            </CardHeader>
+          </Card>
+        ))
+      }
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,26 @@
+---
+import { cn } from "@/lib/utils";
+import Layout from "@/layouts/Layout.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { posts } from "@/lib/posts";
+import { ArrowLeftIcon } from "lucide-react";
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: (typeof posts)[number] };
+const jsonLd = { "@context": "https://schema.org", "@type": "Article", headline: post.title, datePublished: post.date, author: { "@type": "Organization", name: "Nuwan Gems" } };
+---
+
+<Layout title={post.title} description={post.excerpt} jsonLd={jsonLd}>
+  <article class="mx-auto max-w-2xl px-4 py-10 sm:px-6">
+    <a href="/blog" class={cn(buttonVariants({ variant: "ghost", className: "mb-6 -ml-2.5" }))}><ArrowLeftIcon /> Journal</a>
+    <p class="text-sm text-muted-foreground">{post.date}</p>
+    <h1 class="mt-2 mb-6 font-heading text-3xl font-semibold text-balance sm:text-4xl">{post.title}</h1>
+    <div class="flex flex-col gap-4 text-lg leading-relaxed">
+      {post.body.map((para) => <p>{para}</p>)}
+    </div>
+    <a href="/shop" class={cn(buttonVariants({ size: "lg", className: "mt-10 px-5" }))}>Shop certified gems</a>
+  </article>
+</Layout>

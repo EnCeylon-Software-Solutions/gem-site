@@ -33,3 +33,7 @@ Consult these guides before working on related tasks:
 ## Testing
 
 - **Test every change before reporting it done.** At minimum, run `npx astro build` and confirm it succeeds. Report the result honestly — if it fails, say so and show the error.
+
+## Buttons
+
+- **Every button gets `cursor-pointer`.** Tailwind v4 no longer sets a pointer cursor on buttons. The shadcn `Button` and the button-like shadcn components (tabs, select, accordion, checkbox, radio, menu items) already include it in `src/components/ui/`; any plain `<button>`, link styled as a button, or other clickable element you create must add `cursor-pointer` too.

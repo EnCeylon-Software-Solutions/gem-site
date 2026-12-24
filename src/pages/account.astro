@@ -1,0 +1,12 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import { AccountPage } from "@/components/AccountPage";
+---
+
+<Layout title="My account" description="Sign in to view your Nuwan Gems order history." noindex>
+  <PageHeader compact eyebrow="Account" title="My account" />
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <AccountPage client:load />
+  </div>
+</Layout>
