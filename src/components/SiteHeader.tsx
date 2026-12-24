@@ -1,13 +1,10 @@
-import { GemIcon, MenuIcon, ShoppingBagIcon, Trash2Icon, UserIcon } from "lucide-react";
+import { GemIcon, MenuIcon, ShoppingBagIcon, UserIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
-import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { GemVisual } from "@/components/GemVisual";
-import { gemAlt } from "@/lib/gems";
-import { removeFromCart, setState, usePrice, useStore, type Currency } from "@/lib/store";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { setState, useStore, type Currency } from "@/lib/store";
 
 /** Ghost controls on the dark header. */
 const onDark = "text-slate-300 hover:bg-white/10 hover:text-white aria-expanded:bg-white/10 aria-expanded:text-white";
@@ -34,51 +31,19 @@ export function CurrencySelect() {
   );
 }
 
-function CartSheet() {
+/** Cart icon with item count. Opens the separate /cart page. */
+function CartLink({ current }: { current: string }) {
   const cart = useStore((s) => s.cart);
-  const inventory = useStore((s) => s.inventory);
-  const price = usePrice();
-  const items = inventory.filter((g) => cart.includes(g.slug));
-  const total = items.reduce((sum, g) => sum + g.priceUsd, 0);
-
   return (
-    <Sheet>
-      <SheetTrigger render={<Button variant="ghost" size="icon" className={cn("relative", onDark)} aria-label="Open cart" />}>
-        <ShoppingBagIcon />
-        {cart.length > 0 && <Badge className="absolute -top-1 -right-1 h-4 min-w-4 bg-amber-300 px-1 text-[10px] text-slate-950">{cart.length}</Badge>}
-      </SheetTrigger>
-      <SheetContent>
-        <SheetHeader>
-          <SheetTitle>Your cart</SheetTitle>
-          <SheetDescription>{items.length ? `${items.length} certified gem${items.length > 1 ? "s" : ""}` : "Your cart is empty."}</SheetDescription>
-        </SheetHeader>
-        <div className="flex flex-col gap-3 overflow-y-auto px-4">
-          {items.map((g) => (
-            <div key={g.slug} className="flex items-center gap-3">
-              <GemVisual tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-16 shrink-0 rounded-lg" />
-              <div className="flex-1">
-                <a href={`/gems/${g.slug}`} className="font-medium hover:underline">{g.name}</a>
-                <p className="text-muted-foreground">{g.carat} ct · {price(g.priceUsd)}</p>
-              </div>
-              <Button variant="ghost" size="icon-sm" aria-label={`Remove ${g.name}`} onClick={() => removeFromCart(g.slug)}>
-                <Trash2Icon />
-              </Button>
-            </div>
-          ))}
-        </div>
-        {items.length > 0 && (
-          <SheetFooter>
-            <Separator />
-            <div className="flex justify-between font-medium">
-              <span>Subtotal</span>
-              <span>{price(total)}</span>
-            </div>
-            <a href="/checkout" className={cn(buttonVariants({ size: "lg" }))}>Checkout</a>
-            <a href="/cart" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>View cart</a>
-          </SheetFooter>
-        )}
-      </SheetContent>
-    </Sheet>
+    <a
+      href="/cart"
+      aria-label={`Cart, ${cart.length} item${cart.length === 1 ? "" : "s"}`}
+      aria-current={current.startsWith("/cart") ? "page" : undefined}
+      className={cn(buttonVariants({ variant: "ghost", size: "icon" }), onDark, "relative aria-[current=page]:bg-white/10 aria-[current=page]:text-white")}
+    >
+      <ShoppingBagIcon />
+      {cart.length > 0 && <Badge className="absolute -top-1 -right-1 h-4 min-w-4 bg-amber-300 px-1 text-[10px] text-slate-950">{cart.length}</Badge>}
+    </a>
   );
 }
 
@@ -99,7 +64,7 @@ export function SiteHeader({ current }: { current: string }) {
               </SheetTitle>
             </SheetHeader>
             <nav className="flex flex-col gap-1 px-2">
-              {[{ href: "/", label: "Home" }, ...links, { href: "/account", label: "My account" }].map((l) => (
+              {[{ href: "/", label: "Home" }, ...links, { href: "/cart", label: "Cart" }, { href: "/account", label: "My account" }].map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
@@ -145,7 +110,7 @@ export function SiteHeader({ current }: { current: string }) {
           <a href="/account" aria-label="My account" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), onDark)}>
             <UserIcon />
           </a>
-          <CartSheet />
+          <CartLink current={current} />
           <a
             href="/shop"
             className={cn(buttonVariants({ size: "lg", className: "ml-2 hidden bg-amber-300 px-4 text-slate-950 hover:bg-amber-200 lg:inline-flex" }))}

@@ -2,13 +2,38 @@
 import Layout from "@/layouts/Layout.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import { ShopCatalog } from "@/components/ShopCatalog";
+import { gems } from "@/lib/gems";
+import { BadgeCheckIcon, FlameKindlingIcon, GemIcon } from "lucide-react";
+
+const labs = new Set(gems.map((g) => g.certificate.lab)).size;
+const facts = [
+  { icon: GemIcon, value: `${gems.length} gems`, label: "in the collection" },
+  { icon: BadgeCheckIcon, value: `${labs} labs`, label: "certify our stones" },
+  { icon: FlameKindlingIcon, value: `${gems.filter((g) => g.treatment === "Unheated").length} unheated`, label: "untreated gems" },
+];
 ---
 
 <Layout
   title="Shop certified Ceylon gems"
   description="Browse certified natural Ceylon sapphires, padparadscha, rubies, spinels and more. Filter by gem type, carat, cut, colour, origin, treatment and price."
 >
-  <PageHeader eyebrow="The collection" title="Shop gems" description="Every stone is natural, lab certified and photographed in our Ratnapura office." />
+  <PageHeader eyebrow="The collection" title="Shop gems" description="Every stone is natural, lab certified and photographed in our Ratnapura office.">
+    <dl class="mt-8 grid max-w-2xl grid-cols-1 gap-4 border-t border-white/10 pt-6 sm:grid-cols-3">
+      {
+        facts.map((f) => (
+          <div class="flex items-center gap-3">
+            <span class="flex size-10 items-center justify-center rounded-xl bg-white/10 text-amber-300">
+              <f.icon className="size-5" />
+            </span>
+            <div>
+              <dt class="font-heading font-semibold text-white">{f.value}</dt>
+              <dd class="text-xs text-slate-400">{f.label}</dd>
+            </div>
+          </div>
+        ))
+      }
+    </dl>
+  </PageHeader>
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
     <ShopCatalog client:load />
   </div>

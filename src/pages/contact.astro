@@ -3,9 +3,10 @@ import { cn } from "@/lib/utils";
 import Layout from "@/layouts/Layout.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import { ContactForm } from "@/components/ContactForm";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ClockIcon, MailIcon, MapPinIcon, MessageCircleIcon } from "lucide-react";
+import { ClockIcon, MailIcon, MapPinIcon } from "lucide-react";
 ---
 
 <Layout title="Contact us" description="Contact Nuwan Gems on WhatsApp or email, or visit our showroom in Ratnapura, Sri Lanka.">
@@ -20,7 +21,7 @@ import { ClockIcon, MailIcon, MapPinIcon, MessageCircleIcon } from "lucide-react
             <CardDescription>Fastest for questions about a specific gem.</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-2">
-            <a href="https://wa.me/94770000000" class={cn(buttonVariants({ size: "lg", className: "h-11" }))}><MessageCircleIcon /> WhatsApp +94 77 000 0000</a>
+            <a href="https://wa.me/94770000000" class={cn(buttonVariants({ size: "lg", className: "h-11" }))}><WhatsAppIcon className="size-5 fill-white" /> WhatsApp +94 77 000 0000</a>
             <a href="mailto:hello@example.com" class={cn(buttonVariants({ size: "lg", variant: "outline", className: "h-11" }))}><MailIcon /> hello@example.com</a>
           </CardContent>
         </Card>

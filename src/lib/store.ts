@@ -7,6 +7,18 @@ import { gems as seedGems, sampleOrders, type Gem, type Order } from "@/lib/gems
  */
 export type Currency = "USD" | "LKR";
 
+/** Details entered on /checkout, used by /payment to place the order. */
+export type CheckoutDetails = {
+  name: string;
+  email: string;
+  phone: string;
+  delivery: "courier" | "pickup";
+  address: string;
+  city: string;
+  postcode: string;
+  country: string;
+};
+
 type State = {
   currency: Currency;
   /** LKR per 1 USD — set by the owner in the admin dashboard. */
@@ -15,6 +27,7 @@ type State = {
   inventory: Gem[];
   orders: Order[];
   user: { name: string; email: string } | null;
+  checkout: CheckoutDetails | null;
 };
 
 const KEY = "gem-demo-v1";
@@ -26,6 +39,7 @@ const defaults: State = {
   inventory: seedGems,
   orders: sampleOrders,
   user: null,
+  checkout: null,
 };
 
 let state: State = defaults;

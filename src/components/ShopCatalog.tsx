@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
-import { SlidersHorizontalIcon } from "lucide-react";
+import { ArrowUpDownIcon, RotateCcwIcon, SearchXIcon, SlidersHorizontalIcon, XIcon } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import {
@@ -17,7 +18,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Slider } from "@/components/ui/slider";
 import { GemCard } from "@/components/GemCard";
-import { COLOURS, CUTS, GEM_TYPES, ORIGINS } from "@/lib/gems";
+import { EmptyState } from "@/components/EmptyState";
+import { COLOURS, CUTS, GEM_TYPES, ORIGINS, type Gem } from "@/lib/gems";
+import { cn } from "@/lib/utils";
 import { usePrice, useStore } from "@/lib/store";
 
 const MAX_PRICE = 15000;
@@ -55,41 +58,94 @@ const sorts: Record<string, string> = {
   "carat-desc": "Carat: largest first",
 };
 
-function CheckList({ name, options, value, onChange }: { name: string; options: string[]; value: string[]; onChange: (v: string[]) => void }) {
+function CheckList({
+  name,
+  options,
+  value,
+  counts,
+  onChange,
+}: {
+  name: string;
+  options: string[];
+  value: string[];
+  counts: Record<string, number>;
+  onChange: (v: string[]) => void;
+}) {
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-1">
       {options.map((o) => (
-        <Label key={o} className="font-normal">
-          <Checkbox
-            name={name}
-            checked={value.includes(o)}
-            onCheckedChange={(checked) => onChange(checked ? [...value, o] : value.filter((v) => v !== o))}
-          />
-          {o}
+        <Label
+          key={o}
+          className="cursor-pointer justify-between rounded-lg px-2 py-1.5 font-normal transition-colors hover:bg-muted has-data-checked:bg-primary/5 has-data-checked:font-medium has-data-checked:text-primary"
+        >
+          <span className="flex items-center gap-2.5">
+            <Checkbox
+              name={name}
+              checked={value.includes(o)}
+              onCheckedChange={(checked) => onChange(checked ? [...value, o] : value.filter((v) => v !== o))}
+            />
+            {o}
+          </span>
+          <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground tabular-nums">{counts[o] ?? 0}</span>
         </Label>
       ))}
     </div>
   );
 }
 
-function FilterPanel({ f, set }: { f: Filters; set: (p: Partial<Filters>) => void }) {
+const countBy = (gems: Gem[], key: keyof Gem) =>
+  gems.reduce<Record<string, number>>((acc, g) => {
+    const k = String(g[key]);
+    acc[k] = (acc[k] ?? 0) + 1;
+    return acc;
+  }, {});
+
+function activeCount(f: Filters) {
+  return (
+    f.type.length +
+    f.cut.length +
+    f.colour.length +
+    f.origin.length +
+    (f.treatment !== "all" ? 1 : 0) +
+    (f.carat[0] > 0 || f.carat[1] < MAX_CARAT ? 1 : 0) +
+    (f.price[0] > 0 || f.price[1] < MAX_PRICE ? 1 : 0) +
+    (f.hideSold ? 1 : 0)
+  );
+}
+
+function FilterPanel({ f, set, inventory }: { f: Filters; set: (p: Partial<Filters>) => void; inventory: Gem[] }) {
   const price = usePrice();
+  const n = activeCount(f);
   return (
     <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between">
+        <p className="flex items-center gap-2 font-heading font-semibold">
+          <SlidersHorizontalIcon className="size-4 text-primary" /> Filters
+          {n > 0 && <Badge className="h-5 min-w-5 px-1.5">{n}</Badge>}
+        </p>
+        {n > 0 && (
+          <Button variant="ghost" size="sm" onClick={() => set(initial)}>
+            <RotateCcwIcon /> Reset
+          </Button>
+        )}
+      </div>
       <Accordion multiple defaultValue={["type", "treatment", "carat", "price"]}>
         <AccordionItem value="type">
           <AccordionTrigger>Gem type</AccordionTrigger>
           <AccordionContent>
-            <CheckList name="type" options={GEM_TYPES} value={f.type} onChange={(type) => set({ type })} />
+            <CheckList name="type" options={GEM_TYPES} value={f.type} counts={countBy(inventory, "type")} onChange={(type) => set({ type })} />
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="treatment">
           <AccordionTrigger>Treatment</AccordionTrigger>
           <AccordionContent>
-            <RadioGroup value={f.treatment} onValueChange={(v) => set({ treatment: v as Filters["treatment"] })}>
+            <RadioGroup value={f.treatment} onValueChange={(v) => set({ treatment: v as Filters["treatment"] })} className="grid grid-cols-3 gap-2">
               {(["all", "Unheated", "Heated"] as const).map((t) => (
-                <Label key={t} className="font-normal">
-                  <RadioGroupItem value={t} />
+                <Label
+                  key={t}
+                  className="cursor-pointer justify-center gap-0 rounded-lg border px-1 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted has-data-checked:border-primary has-data-checked:bg-primary/5 has-data-checked:text-primary"
+                >
+                  <RadioGroupItem value={t} className="absolute opacity-0" />
                   {t === "all" ? "Any" : t}
                 </Label>
               ))}
@@ -98,48 +154,83 @@ function FilterPanel({ f, set }: { f: Filters; set: (p: Partial<Filters>) => voi
         </AccordionItem>
         <AccordionItem value="carat">
           <AccordionTrigger>Carat</AccordionTrigger>
-          <AccordionContent className="flex flex-col gap-3">
+          <AccordionContent className="flex flex-col gap-4 pt-2">
             <Slider min={0} max={MAX_CARAT} step={0.1} value={f.carat} onValueChange={(v) => set({ carat: v as [number, number] })} />
-            <p className="text-muted-foreground">
-              {f.carat[0].toFixed(1)} ct – {f.carat[1].toFixed(1)} ct
-            </p>
+            <div className="flex justify-between gap-2 text-xs">
+              <span className="rounded-md border px-2 py-1 tabular-nums">{f.carat[0].toFixed(1)} ct</span>
+              <span className="rounded-md border px-2 py-1 tabular-nums">{f.carat[1].toFixed(1)} ct</span>
+            </div>
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="price">
           <AccordionTrigger>Price</AccordionTrigger>
-          <AccordionContent className="flex flex-col gap-3">
+          <AccordionContent className="flex flex-col gap-4 pt-2">
             <Slider min={0} max={MAX_PRICE} step={100} value={f.price} onValueChange={(v) => set({ price: v as [number, number] })} />
-            <p className="text-muted-foreground">
-              {price(f.price[0])} – {price(f.price[1])}
-              {f.price[1] === MAX_PRICE && "+"}
-            </p>
+            <div className="flex justify-between gap-2 text-xs">
+              <span className="rounded-md border px-2 py-1 tabular-nums">{price(f.price[0])}</span>
+              <span className="rounded-md border px-2 py-1 tabular-nums">
+                {price(f.price[1])}
+                {f.price[1] === MAX_PRICE && "+"}
+              </span>
+            </div>
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="cut">
           <AccordionTrigger>Cut</AccordionTrigger>
           <AccordionContent>
-            <CheckList name="cut" options={CUTS} value={f.cut} onChange={(cut) => set({ cut })} />
+            <CheckList name="cut" options={CUTS} value={f.cut} counts={countBy(inventory, "cut")} onChange={(cut) => set({ cut })} />
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="colour">
           <AccordionTrigger>Colour</AccordionTrigger>
           <AccordionContent>
-            <CheckList name="colour" options={COLOURS} value={f.colour} onChange={(colour) => set({ colour })} />
+            <CheckList name="colour" options={COLOURS} value={f.colour} counts={countBy(inventory, "colour")} onChange={(colour) => set({ colour })} />
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="origin">
           <AccordionTrigger>Origin</AccordionTrigger>
           <AccordionContent>
-            <CheckList name="origin" options={ORIGINS} value={f.origin} onChange={(origin) => set({ origin })} />
+            <CheckList name="origin" options={ORIGINS} value={f.origin} counts={countBy(inventory, "origin")} onChange={(origin) => set({ origin })} />
           </AccordionContent>
         </AccordionItem>
       </Accordion>
-      <Label className="font-normal">
+      <Label className="cursor-pointer rounded-lg border px-3 py-2.5 font-normal transition-colors hover:bg-muted has-data-checked:border-primary has-data-checked:bg-primary/5">
         <Checkbox checked={f.hideSold} onCheckedChange={(hideSold) => set({ hideSold })} />
         Hide sold gems
       </Label>
-      <Button variant="outline" onClick={() => set(initial)}>
-        Clear filters
+    </div>
+  );
+}
+
+/** Removable chips for the filters currently applied. */
+function ActiveChips({ f, set }: { f: Filters; set: (p: Partial<Filters>) => void }) {
+  const price = usePrice();
+  const chips: { label: string; clear: () => void }[] = [
+    ...(["type", "cut", "colour", "origin"] as const).flatMap((k) =>
+      f[k].map((v) => ({ label: v, clear: () => set({ [k]: f[k].filter((x) => x !== v) }) })),
+    ),
+    ...(f.treatment !== "all" ? [{ label: f.treatment, clear: () => set({ treatment: "all" }) }] : []),
+    ...(f.carat[0] > 0 || f.carat[1] < MAX_CARAT
+      ? [{ label: `${f.carat[0].toFixed(1)}–${f.carat[1].toFixed(1)} ct`, clear: () => set({ carat: initial.carat }) }]
+      : []),
+    ...(f.price[0] > 0 || f.price[1] < MAX_PRICE
+      ? [{ label: `${price(f.price[0])}–${price(f.price[1])}`, clear: () => set({ price: initial.price }) }]
+      : []),
+    ...(f.hideSold ? [{ label: "Hiding sold", clear: () => set({ hideSold: false }) }] : []),
+  ];
+  if (!chips.length) return null;
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {chips.map((c) => (
+        <Badge key={c.label} variant="secondary" className="h-7 gap-1 pr-1 pl-2.5 text-xs">
+          {c.label}
+          <Button variant="ghost" size="icon-xs" className="size-5 rounded-full" aria-label={`Remove ${c.label} filter`} onClick={c.clear}>
+            <XIcon />
+          </Button>
+        </Badge>
+      ))}
+      <Button variant="link" size="sm" onClick={() => set(initial)}>
+        Clear all
       </Button>
     </div>
   );
@@ -199,44 +290,60 @@ export function ShopCatalog() {
   };
 
   return (
-    <div ref={top} className="grid scroll-mt-24 gap-8 lg:grid-cols-[16rem_1fr]">
+    <div ref={top} className="grid scroll-mt-24 gap-8 lg:grid-cols-[17rem_1fr]">
       <aside className="hidden lg:block">
-        <FilterPanel f={f} set={set} />
+        <div className="rounded-2xl bg-card p-5 shadow-sm ring-1 ring-foreground/10">
+          <FilterPanel f={f} set={set} inventory={inventory} />
+        </div>
       </aside>
       <div className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-muted-foreground">
-            {results.length
-              ? `Showing ${(current - 1) * PAGE_SIZE + 1}–${(current - 1) * PAGE_SIZE + visible.length} of ${results.length} gems`
-              : "0 gems"}
-          </p>
-          <div className="flex items-center gap-2">
-            <Sheet>
-              <SheetTrigger render={<Button variant="outline" className="lg:hidden" />}>
-                <SlidersHorizontalIcon /> Filters
-              </SheetTrigger>
-              <SheetContent side="left" className="overflow-y-auto">
-                <SheetHeader>
-                  <SheetTitle>Filters</SheetTitle>
-                </SheetHeader>
-                <div className="px-4 pb-6">
-                  <FilterPanel f={f} set={set} />
-                </div>
-              </SheetContent>
-            </Sheet>
-            <Select value={f.sort} onValueChange={(sort) => set({ sort: sort as string })}>
-              <SelectTrigger aria-label="Sort">
-                <SelectValue>{(v: string) => sorts[v]}</SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                {Object.entries(sorts).map(([k, label]) => (
-                  <SelectItem key={k} value={k}>
-                    {label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+        <div className="flex flex-col gap-3 rounded-2xl bg-muted/50 p-3 ring-1 ring-foreground/5 sm:p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm">
+              {results.length ? (
+                <>
+                  Showing{" "}
+                  <span className="font-semibold">
+                    {(current - 1) * PAGE_SIZE + 1}–{(current - 1) * PAGE_SIZE + visible.length}
+                  </span>{" "}
+                  of <span className="font-semibold">{results.length}</span> certified gems
+                </>
+              ) : (
+                <span className="text-muted-foreground">No gems found</span>
+              )}
+            </p>
+            <div className="flex items-center gap-2">
+              <Sheet>
+                <SheetTrigger render={<Button variant="outline" className="bg-background lg:hidden" />}>
+                  <SlidersHorizontalIcon /> Filters
+                  {activeCount(f) > 0 && <Badge className="h-5 min-w-5 px-1.5">{activeCount(f)}</Badge>}
+                </SheetTrigger>
+                <SheetContent side="left" className="overflow-y-auto">
+                  <SheetHeader>
+                    <SheetTitle>Filter gems</SheetTitle>
+                  </SheetHeader>
+                  <div className="px-4 pb-6">
+                    <FilterPanel f={f} set={set} inventory={inventory} />
+                  </div>
+                </SheetContent>
+              </Sheet>
+              <span className="hidden text-sm text-muted-foreground sm:inline">Sort by</span>
+              <Select value={f.sort} onValueChange={(sort) => set({ sort: sort as string })}>
+                <SelectTrigger aria-label="Sort" className="bg-background">
+                  <ArrowUpDownIcon className="text-muted-foreground" />
+                  <SelectValue>{(v: string) => sorts[v]}</SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.entries(sorts).map(([k, label]) => (
+                    <SelectItem key={k} value={k}>
+                      {label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
+          <ActiveChips f={f} set={set} />
         </div>
         {results.length ? (
           <>
@@ -246,8 +353,8 @@ export function ShopCatalog() {
               ))}
             </div>
             {pageCount > 1 && (
-              <Pagination>
-                <PaginationContent>
+              <Pagination className="pt-4">
+                <PaginationContent className="rounded-xl bg-muted/50 p-1 ring-1 ring-foreground/5">
                   <PaginationItem>
                     <PaginationPrevious
                       href="#"
@@ -258,7 +365,12 @@ export function ShopCatalog() {
                   </PaginationItem>
                   {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
                     <PaginationItem key={n}>
-                      <PaginationLink href="#" isActive={n === current} onClick={goTo(n)}>
+                      <PaginationLink
+                        href="#"
+                        isActive={n === current}
+                        onClick={goTo(n)}
+                        className="data-[active=true]:border-transparent data-[active=true]:bg-slate-950 data-[active=true]:text-white data-[active=true]:hover:bg-slate-900 data-[active=true]:hover:text-white"
+                      >
                         {n}
                       </PaginationLink>
                     </PaginationItem>
@@ -276,13 +388,19 @@ export function ShopCatalog() {
             )}
           </>
         ) : (
-          <div className="rounded-xl border border-dashed p-12 text-center">
-            <p className="font-medium">No gems match these filters</p>
-            <p className="text-sm text-muted-foreground">Try widening the carat or price range.</p>
-            <Button variant="link" onClick={() => set(initial)}>
-              Clear filters
+          <EmptyState
+            icon={SearchXIcon}
+            title="No gems match these filters"
+            description="Try widening the carat or price range, or tell us what you're looking for and we'll source it for you."
+            tone="from-violet-200 via-purple-500 to-purple-900"
+          >
+            <Button size="lg" className="h-11 px-6" onClick={() => set(initial)}>
+              <RotateCcwIcon /> Clear filters
             </Button>
-          </div>
+            <a href="/contact" className={cn(buttonVariants({ variant: "outline", size: "lg", className: "h-11 px-6" }))}>
+              Request a gem
+            </a>
+          </EmptyState>
         )}
       </div>
     </div>

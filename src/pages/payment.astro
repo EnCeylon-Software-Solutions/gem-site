@@ -1,0 +1,12 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import { PaymentPage } from "@/components/CheckoutPage";
+---
+
+<Layout title="Payment" description="Pay securely for your certified Ceylon gems." noindex>
+  <PageHeader compact eyebrow="Secure checkout" title="Payment" />
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <PaymentPage client:load />
+  </div>
+</Layout>

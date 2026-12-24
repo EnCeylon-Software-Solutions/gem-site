@@ -13,6 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { GemVisual } from "@/components/GemVisual";
 import { GemForm } from "@/components/admin/GemForm";
+import { EmptyState } from "@/components/EmptyState";
 import { gemAlt, monthlySales, type GemStatus, type OrderStatus } from "@/lib/gems";
 import { formatPrice, resetDemo, setState, useStore } from "@/lib/store";
 
@@ -54,6 +55,7 @@ function Inventory() {
         </CardAction>
       </CardHeader>
       <CardContent>
+        {inventory.length ? (
         <Table>
           <TableHeader>
             <TableRow>
@@ -105,6 +107,17 @@ function Inventory() {
             ))}
           </TableBody>
         </Table>
+        ) : (
+          <EmptyState size="sm" icon={GemIcon} title="No gems listed yet" description="Add your first gem with its photos, specifications and certificate PDF. It appears in the shop straight away.">
+            <GemForm
+              trigger={<Button size="lg" className="h-10 px-5"><PlusIcon /> Add your first gem</Button>}
+              onSave={(g) => {
+                setState((s) => ({ inventory: [g, ...s.inventory] }));
+                toast.success(`${g.name} added to the store`);
+              }}
+            />
+          </EmptyState>
+        )}
       </CardContent>
     </Card>
   );
@@ -122,6 +135,7 @@ function Orders() {
         <CardDescription>Customers get an email each time the status changes.</CardDescription>
       </CardHeader>
       <CardContent>
+        {orders.length ? (
         <Table>
           <TableHeader>
             <TableRow>
@@ -166,6 +180,9 @@ function Orders() {
             ))}
           </TableBody>
         </Table>
+        ) : (
+          <EmptyState size="sm" icon={PackageIcon} title="No orders yet" description="New orders appear here as soon as a customer pays, ready for you to pack and ship." tone="from-violet-200 via-purple-500 to-purple-900" />
+        )}
       </CardContent>
     </Card>
   );
@@ -188,6 +205,7 @@ function Customers() {
         <CardDescription>{customers.length} customers</CardDescription>
       </CardHeader>
       <CardContent>
+        {customers.length ? (
         <Table>
           <TableHeader>
             <TableRow>
@@ -210,6 +228,9 @@ function Customers() {
             ))}
           </TableBody>
         </Table>
+        ) : (
+          <EmptyState size="sm" icon={UsersIcon} title="No customers yet" description="Customers are listed here after their first order, with their country and total spent." tone="from-emerald-300 via-teal-600 to-slate-900" />
+        )}
       </CardContent>
     </Card>
   );

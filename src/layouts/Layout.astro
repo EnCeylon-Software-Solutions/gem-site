@@ -3,7 +3,8 @@ import "../styles/global.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Toaster } from "@/components/ui/sonner";
 import { Separator } from "@/components/ui/separator";
-import { GemIcon, MailIcon, MapPinIcon, MessageCircleIcon } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { GemIcon, MailIcon, MapPinIcon } from "lucide-react";
 
 interface Props {
   title: string;
@@ -71,7 +72,7 @@ const fullTitle = title === "Nuwan Gems" ? title : `${title} | Nuwan Gems`;
         <div class="flex flex-col gap-2.5 text-sm">
           <p class="mb-1 text-xs font-semibold tracking-[0.2em] text-amber-300 uppercase">Contact</p>
           <a href="https://wa.me/94770000000" class="flex items-center gap-2 hover:text-white">
-            <MessageCircleIcon className="size-4" /> WhatsApp
+            <WhatsAppIcon /> WhatsApp
           </a>
           <a href="mailto:hello@example.com" class="flex items-center gap-2 hover:text-white">
             <MailIcon className="size-4" /> hello@example.com

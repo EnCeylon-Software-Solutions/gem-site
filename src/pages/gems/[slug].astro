@@ -1,6 +1,8 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import { CertificateViewer, GemBuyBox, GemGallery, RelatedGems } from "@/components/GemDetail";
+import { GemBuyBox, GemGallery, GemInfoTabs, RelatedGems } from "@/components/GemDetail";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import {
   Breadcrumb,
@@ -10,10 +12,8 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableRow } from "@/components/ui/table";
 import { gemAlt, gems, type Gem } from "@/lib/gems";
-import { BadgeCheckIcon, ShieldCheckIcon, TruckIcon } from "lucide-react";
+import { ArrowRightIcon, BadgeCheckIcon, DiamondIcon, MapPinIcon, MessageCircleIcon, PaletteIcon, ScaleIcon, SparklesIcon } from "lucide-react";
 
 export function getStaticPaths() {
   return gems.map((gem) => ({ params: { slug: gem.slug }, props: { gem } }));
@@ -38,6 +38,13 @@ const specs: [string, string][] = [
   ["Lab comments", c.comments],
 ];
 
+const keySpecs = [
+  { icon: ScaleIcon, label: "Weight", value: `${gem.carat} ct` },
+  { icon: DiamondIcon, label: "Cut", value: gem.cut },
+  { icon: PaletteIcon, label: "Colour", value: gem.colour },
+  { icon: SparklesIcon, label: "Clarity", value: gem.clarity },
+];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -58,78 +65,97 @@ const jsonLd = {
 ---
 
 <Layout title={title} description={description} jsonLd={jsonLd}>
-  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-    <Breadcrumb className="mb-6">
-      <BreadcrumbList>
-        <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem><BreadcrumbLink href="/shop">Shop</BreadcrumbLink></BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem><BreadcrumbLink href={`/shop?type=${gem.type}`}>{gem.type}</BreadcrumbLink></BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem><BreadcrumbPage>{gem.name}</BreadcrumbPage></BreadcrumbItem>
-      </BreadcrumbList>
-    </Breadcrumb>
+  <section class="relative isolate overflow-hidden bg-linear-to-b from-muted/70 via-muted/20 to-background">
+    <div class:list={["absolute -top-40 left-1/4 -z-10 size-[32rem] rounded-full bg-linear-to-br opacity-15 blur-3xl", gem.tone]}></div>
+    <div class="mx-auto max-w-7xl px-4 pt-8 pb-16 sm:px-6">
+      <Breadcrumb className="mb-8">
+        <BreadcrumbList>
+          <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem><BreadcrumbLink href="/shop">Shop</BreadcrumbLink></BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem><BreadcrumbLink href={`/shop?type=${gem.type}`}>{gem.type}</BreadcrumbLink></BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem><BreadcrumbPage>{gem.name}</BreadcrumbPage></BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
 
-    <div class="grid gap-10 lg:grid-cols-2">
-      <GemGallery client:visible gem={gem} />
-
-      <div class="flex flex-col gap-6">
-        <div class="flex flex-col gap-3">
-          <div class="flex flex-wrap gap-2">
-            <Badge><BadgeCheckIcon /> {c.lab} certified</Badge>
-            <Badge variant="outline">{gem.treatment}</Badge>
-            <Badge variant="outline">Natural · {gem.origin.split(",")[1]?.trim()}</Badge>
-          </div>
-          <h1 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-            {gem.treatment === "Unheated" && !gem.name.startsWith("Unheated") ? "Unheated " : ""}{gem.name} · {gem.carat} ct
-          </h1>
-          <p class="text-muted-foreground">{gem.description}</p>
+      <div class="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+        <div class="lg:sticky lg:top-28 lg:self-start">
+          <GemGallery client:visible gem={gem} />
         </div>
 
-        <GemBuyBox client:load gem={gem} />
-
-        <Card>
-          <CardHeader className="flex-row items-center justify-between">
-            <CardTitle>Specifications</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableBody>
-                {
-                  specs.map(([k, v]) => (
-                    <TableRow>
-                      <TableHead className="w-40 text-muted-foreground">{k}</TableHead>
-                      <TableCell className="font-medium whitespace-normal">{v}</TableCell>
-                    </TableRow>
-                  ))
-                }
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <CertificateViewer client:visible gem={gem} />
-          <p class="text-sm text-muted-foreground">Verify report {c.number} on the {c.lab} website.</p>
-        </div>
-
-        <div class="grid gap-3 text-sm sm:grid-cols-2">
-          <div class="flex items-start gap-3 rounded-xl border p-4">
-            <TruckIcon className="size-5 shrink-0 text-primary" />
-            <p><span class="font-medium">Insured worldwide shipping.</span> <span class="text-muted-foreground">Tracked DHL / FedEx, or free showroom pickup in Ratnapura.</span></p>
+        <div class="flex flex-col gap-7">
+          <div class="flex flex-col gap-4">
+            <p class="flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase">
+              {gem.type}
+              <span class="text-muted-foreground/50">·</span>
+              <span class="flex items-center gap-1 font-medium tracking-normal text-muted-foreground normal-case">
+                <MapPinIcon className="size-3.5" /> {gem.origin}
+              </span>
+            </p>
+            <h1 class="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+              {gem.treatment === "Unheated" && !gem.name.startsWith("Unheated") ? "Unheated " : ""}{gem.name}
+            </h1>
+            <div class="flex flex-wrap gap-2">
+              <Badge className="h-7 gap-1.5 bg-slate-950 px-3 text-white"><BadgeCheckIcon className="text-amber-300" /> {c.lab} certified</Badge>
+              <Badge className={gem.treatment === "Unheated" ? "h-7 bg-amber-300 px-3 text-slate-950" : "h-7 px-3"} variant={gem.treatment === "Unheated" ? "default" : "outline"}>
+                {gem.treatment}
+              </Badge>
+              <Badge variant="outline" className="h-7 px-3">Natural · {gem.origin.split(",")[1]?.trim()}</Badge>
+            </div>
+            <p class="text-lg leading-relaxed text-muted-foreground">{gem.description}</p>
           </div>
-          <div class="flex items-start gap-3 rounded-xl border p-4">
-            <ShieldCheckIcon className="size-5 shrink-0 text-primary" />
-            <p><span class="font-medium">Secure payment.</span> <span class="text-muted-foreground">Visa and Mastercard on a PCI-DSS compliant gateway.</span></p>
+
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {
+              keySpecs.map((k) => (
+                <div class="flex flex-col gap-2 rounded-2xl bg-card p-4 ring-1 ring-foreground/10">
+                  <span class="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <k.icon className="size-4" />
+                  </span>
+                  <span class="text-xs text-muted-foreground">{k.label}</span>
+                  <span class="-mt-1 font-heading font-semibold">{k.value}</span>
+                </div>
+              ))
+            }
           </div>
+
+          <GemBuyBox client:load gem={gem} />
         </div>
       </div>
     </div>
+  </section>
 
-    <section class="mt-20">
-      <h2 class="mb-6 font-heading text-2xl font-semibold">You may also like</h2>
-      <RelatedGems client:visible gem={gem} />
-    </section>
-  </div>
+  <section class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-[1fr_20rem]">
+      <div class="min-w-0">
+        <p class="mb-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase">Details</p>
+        <h2 class="mb-6 font-heading text-3xl font-semibold tracking-tight">About this gem</h2>
+        <GemInfoTabs client:visible gem={gem} specs={specs} />
+      </div>
+      <aside class="relative isolate h-fit overflow-hidden rounded-3xl bg-slate-950 p-6 text-white lg:mt-20">
+        <div class="absolute -right-16 -bottom-16 -z-10 size-48 rounded-full bg-emerald-500/20 blur-3xl"></div>
+        <span class="flex size-11 items-center justify-center rounded-2xl bg-white/10 text-amber-300">
+          <MessageCircleIcon className="size-5" />
+        </span>
+        <p class="mt-4 font-heading text-xl font-semibold">Questions about this gem?</p>
+        <p class="mt-2 text-sm text-slate-400">Ask for more photos, a video in daylight, or help with sizing. We usually reply within the hour.</p>
+        <a href="/contact" class={cn(buttonVariants({ size: "lg", className: "mt-5 h-11 w-full bg-amber-300 text-slate-950 hover:bg-amber-200" }))}>
+          Contact us
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="mx-auto mt-20 max-w-7xl px-4 sm:px-6">
+    <div class="mb-8 flex items-end justify-between gap-4">
+      <div>
+        <p class="mb-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase">Keep exploring</p>
+        <h2 class="font-heading text-3xl font-semibold tracking-tight">You may also like</h2>
+      </div>
+      <a href="/shop" class={cn(buttonVariants({ variant: "outline", size: "lg", className: "px-4" }))}>View all <ArrowRightIcon /></a>
+    </div>
+    <RelatedGems client:visible gem={gem} />
+  </section>
 </Layout>

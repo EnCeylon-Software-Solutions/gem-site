@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowRightIcon,
   BadgeCheckIcon,
@@ -25,6 +25,7 @@ import { Separator } from "@/components/ui/separator";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { GemVisual } from "@/components/GemVisual";
+import { EmptyState } from "@/components/EmptyState";
 import { gems, type OrderStatus } from "@/lib/gems";
 import { setState, usePrice, useStore } from "@/lib/store";
 
@@ -134,7 +135,19 @@ function AuthForm({ mode }: { mode: "signin" | "register" }) {
   );
 }
 
+/** Where to send the customer after signing in. Only same-site paths are allowed (no open redirects). */
+function safeNext() {
+  const next = new URLSearchParams(window.location.search).get("next");
+  return next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : null;
+}
+
 function AuthScreen() {
+  const [tab, setTab] = useState("signin");
+  const [next, setNext] = useState<string | null>(null);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("tab") === "register") setTab("register");
+    setNext(safeNext());
+  }, []);
   const perks = [
     { icon: ReceiptIcon, text: "Full order history with lab certificate details" },
     { icon: TruckIcon, text: "Live status and tracking numbers for every shipment" },
@@ -162,7 +175,12 @@ function AuthScreen() {
         </ul>
       </div>
       <div className="p-6 sm:p-10">
-        <Tabs defaultValue="signin">
+        {next === "/checkout" && (
+          <p className="mb-4 flex items-center gap-2 rounded-xl bg-amber-300/15 px-3 py-2 text-sm text-amber-800 ring-1 ring-amber-300/40">
+            <LockIcon className="size-4 shrink-0" /> Sign in to continue to checkout. Your cart is saved.
+          </p>
+        )}
+        <Tabs value={tab} onValueChange={(v) => setTab(v as string)}>
           <TabsList className="w-full rounded-xl bg-muted/70 p-1 ring-1 ring-foreground/5 group-data-horizontal/tabs:h-12">
             <TabsTrigger value="signin" className="gap-2 rounded-lg text-sm text-muted-foreground transition-all duration-300 hover:text-foreground data-active:bg-slate-950 data-active:text-white data-active:hover:text-white data-active:shadow-lg data-active:shadow-slate-950/20 [&_svg]:transition-colors data-active:[&_svg]:text-amber-300">
               <LogInIcon /> Sign in
@@ -187,6 +205,13 @@ export function AccountPage() {
   const user = useStore((s) => s.user);
   const orders = useStore((s) => s.orders);
   const price = usePrice();
+
+  // After signing in, return to the page that asked for it (e.g. checkout).
+  useEffect(() => {
+    if (!user) return;
+    const next = safeNext();
+    if (next) window.location.href = next;
+  }, [user]);
 
   if (!user) return <AuthScreen />;
 
@@ -265,16 +290,16 @@ export function AccountPage() {
               </TableBody>
             </Table>
           ) : (
-            <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed py-12 text-center">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
-                <PackageIcon className="size-6" />
-              </span>
-              <p className="font-medium">No orders yet</p>
-              <p className="text-sm text-muted-foreground">Your certified gems will appear here after checkout.</p>
-              <a href="/shop" className={cn(buttonVariants({ className: "mt-2" }))}>
+            <EmptyState
+              size="sm"
+              icon={PackageIcon}
+              title="No orders yet"
+              description="Your certified gems will appear here after checkout, with live status and tracking numbers."
+            >
+              <a href="/shop" className={cn(buttonVariants({ size: "lg", className: "h-10 px-5" }))}>
                 Start shopping <ArrowRightIcon />
               </a>
-            </div>
+            </EmptyState>
           )}
         </CardContent>
       </Card>

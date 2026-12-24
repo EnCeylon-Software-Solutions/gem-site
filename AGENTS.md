@@ -37,3 +37,8 @@ Consult these guides before working on related tasks:
 ## Buttons
 
 - **Every button gets `cursor-pointer`.** Tailwind v4 no longer sets a pointer cursor on buttons. The shadcn `Button` and the button-like shadcn components (tabs, select, accordion, checkbox, radio, menu items) already include it in `src/components/ui/`; any plain `<button>`, link styled as a button, or other clickable element you create must add `cursor-pointer` too.
+
+## Icons
+
+- **Icons: lucide only.** Use `lucide-react` icons (in React and Astro files alike). No other icon libraries, inline SVG icons, icon fonts, or emoji/symbol characters used as icons.
+- **Exception: the WhatsApp logo.** Lucide has no WhatsApp logo, so WhatsApp links use the official logo from `src/components/WhatsAppIcon.tsx`. Don't add other brand logos without asking.
