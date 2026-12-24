@@ -145,6 +145,7 @@ export function CheckoutPage() {
   const inventory = useStore((s) => s.inventory);
   const user = useStore((s) => s.user);
   const saved = useStore((s) => s.checkout);
+  const settings = useStore((s) => s.settings);
   const price = usePrice();
   const items = inventory.filter((g) => cart.includes(g.slug));
   const total = items.reduce((s, g) => s + g.priceUsd, 0);
@@ -158,6 +159,12 @@ export function CheckoutPage() {
     if (saved) setForm(saved);
     else if (user) setForm((f) => ({ ...f, name: f.name || user.name, email: f.email || user.email }));
   }, [user, saved]);
+
+  // Only offer the delivery options switched on in the admin settings.
+  useEffect(() => {
+    if (form.delivery === "courier" && !settings.courier && settings.pickup) set({ delivery: "pickup" });
+    if (form.delivery === "pickup" && !settings.pickup && settings.courier) set({ delivery: "courier" });
+  }, [settings.courier, settings.pickup, form.delivery]);
 
   if (!items.length) return <NothingToCheckOut />;
 
@@ -196,7 +203,9 @@ export function CheckoutPage() {
             {[
               { value: "courier", icon: TruckIcon, title: "Insured courier", text: "DHL / FedEx, 3–6 working days worldwide" },
               { value: "pickup", icon: StoreIcon, title: "Showroom pickup", text: "Collect in Ratnapura with photo ID" },
-            ].map((o) => (
+            ]
+              .filter((o) => (o.value === "courier" ? settings.courier : settings.pickup))
+              .map((o) => (
               <Label
                 key={o.value}
                 className="relative cursor-pointer items-start gap-3 rounded-2xl p-4 font-normal ring-1 ring-foreground/10 transition hover:bg-muted/50 has-data-checked:bg-primary/5 has-data-checked:ring-2 has-data-checked:ring-primary"
@@ -374,6 +383,9 @@ export function PaymentPage() {
       currency,
       status: "paid",
       tracking: "",
+      delivery: details.delivery,
+      address: details.delivery === "courier" ? [details.address, details.city, details.postcode].filter(Boolean).join(", ") : undefined,
+      phone: details.phone || undefined,
     };
     setState((s) => ({
       orders: [order, ...s.orders],

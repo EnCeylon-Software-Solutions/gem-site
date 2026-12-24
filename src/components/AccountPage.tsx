@@ -26,6 +26,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { GemVisual } from "@/components/GemVisual";
 import { EmptyState } from "@/components/EmptyState";
+import { TablePagination, usePaged } from "@/components/TablePagination";
 import { gems, type OrderStatus } from "@/lib/gems";
 import { setState, usePrice, useStore } from "@/lib/store";
 
@@ -213,9 +214,11 @@ export function AccountPage() {
     if (next) window.location.href = next;
   }, [user]);
 
+  const mine = user ? orders.filter((o) => o.email.toLowerCase() === user.email.toLowerCase()) : [];
+  const paged = usePaged(mine, 5);
+
   if (!user) return <AuthScreen />;
 
-  const mine = orders.filter((o) => o.email.toLowerCase() === user.email.toLowerCase());
   const spent = mine.reduce((s, o) => s + o.totalUsd, 0);
   const active = mine.filter((o) => o.status !== "delivered").length;
   const stats = [
@@ -275,7 +278,7 @@ export function AccountPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {mine.map((o) => (
+                {paged.rows.map((o) => (
                   <TableRow key={o.id}>
                     <TableCell className="font-medium">{o.id}</TableCell>
                     <TableCell>{o.date}</TableCell>
@@ -289,6 +292,9 @@ export function AccountPage() {
                 ))}
               </TableBody>
             </Table>
+          ) : null}
+          {mine.length ? (
+            <TablePagination paged={paged} label="orders" />
           ) : (
             <EmptyState
               size="sm"

@@ -1,0 +1,8 @@
+---
+import AdminLayout from "@/layouts/AdminLayout.astro";
+import { OrderDetails } from "@/components/admin/OrderDetails";
+---
+
+<AdminLayout title="Order details">
+  <OrderDetails client:load />
+</AdminLayout>

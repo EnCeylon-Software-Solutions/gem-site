@@ -263,14 +263,20 @@ export type Order = {
   currency: "USD" | "LKR";
   status: OrderStatus;
   tracking: string;
+  /** Delivery details (orders placed through checkout have these). */
+  delivery?: "courier" | "pickup";
+  address?: string;
+  phone?: string;
 };
 
+export const ORDER_STATUSES: OrderStatus[] = ["pending", "paid", "packed", "shipped", "delivered"];
+
 export const sampleOrders: Order[] = [
-  { id: "NG-1042", date: "2026-12-20", customer: "Amelia Hart", email: "amelia@example.com", country: "United Kingdom", items: [{ slug: "padparadscha-sapphire-1-8ct-unheated", name: "Padparadscha Sapphire 1.8 ct", priceUsd: 9600 }], totalUsd: 9600, currency: "USD", status: "paid", tracking: "" },
-  { id: "NG-1041", date: "2026-12-17", customer: "Kasun Perera", email: "kasun@example.com", country: "Sri Lanka", items: [{ slug: "pink-sapphire-1-2ct-heated", name: "Pink Sapphire 1.2 ct", priceUsd: 1450 }], totalUsd: 1450, currency: "LKR", status: "packed", tracking: "" },
-  { id: "NG-1040", date: "2026-12-09", customer: "Hiroshi Tanaka", email: "hiroshi@example.com", country: "Japan", items: [{ slug: "hessonite-garnet-6-2ct", name: "Hessonite Garnet 6.2 ct", priceUsd: 620 }], totalUsd: 620, currency: "USD", status: "shipped", tracking: "DHL 4821 7730 12" },
-  { id: "NG-1039", date: "2026-11-28", customer: "Sarah Klein", email: "sarah@example.com", country: "Germany", items: [{ slug: "ceylon-ruby-1-5ct-heated", name: "Ceylon Ruby 1.5 ct", priceUsd: 2750 }], totalUsd: 2750, currency: "USD", status: "delivered", tracking: "FedEx 7712 9034 5561" },
-  { id: "NG-1038", date: "2026-11-14", customer: "Dilini Fernando", email: "dilini@example.com", country: "Sri Lanka", items: [{ slug: "purple-spinel-3-0ct-unheated", name: "Lavender Spinel 3.0 ct", priceUsd: 1850 }], totalUsd: 1850, currency: "LKR", status: "delivered", tracking: "SL Post EE123456789LK" },
+  { id: "NG-1042", date: "2026-12-20", customer: "Amelia Hart", email: "amelia@example.com", country: "United Kingdom", items: [{ slug: "padparadscha-sapphire-1-8ct-unheated", name: "Padparadscha Sapphire 1.8 ct", priceUsd: 9600 }], totalUsd: 9600, currency: "USD", status: "paid", tracking: "", delivery: "courier", address: "14 Example Road, London SW1A 1AA", phone: "+44 20 0000 0000" },
+  { id: "NG-1041", date: "2026-12-17", customer: "Kasun Perera", email: "kasun@example.com", country: "Sri Lanka", items: [{ slug: "pink-sapphire-1-2ct-heated", name: "Pink Sapphire 1.2 ct", priceUsd: 1450 }], totalUsd: 1450, currency: "LKR", status: "packed", tracking: "", delivery: "pickup", phone: "+94 77 000 0001" },
+  { id: "NG-1040", date: "2026-12-09", customer: "Hiroshi Tanaka", email: "hiroshi@example.com", country: "Japan", items: [{ slug: "hessonite-garnet-6-2ct", name: "Hessonite Garnet 6.2 ct", priceUsd: 620 }], totalUsd: 620, currency: "USD", status: "shipped", tracking: "DHL 4821 7730 12", delivery: "courier", address: "2-1 Example-cho, Chiyoda, Tokyo 100-0001" },
+  { id: "NG-1039", date: "2026-11-28", customer: "Sarah Klein", email: "sarah@example.com", country: "Germany", items: [{ slug: "ceylon-ruby-1-5ct-heated", name: "Ceylon Ruby 1.5 ct", priceUsd: 2750 }], totalUsd: 2750, currency: "USD", status: "delivered", tracking: "FedEx 7712 9034 5561", delivery: "courier", address: "Beispielstraße 5, 10115 Berlin" },
+  { id: "NG-1038", date: "2026-11-14", customer: "Dilini Fernando", email: "dilini@example.com", country: "Sri Lanka", items: [{ slug: "purple-spinel-3-0ct-unheated", name: "Lavender Spinel 3.0 ct", priceUsd: 1850 }], totalUsd: 1850, currency: "LKR", status: "delivered", tracking: "SL Post EE123456789LK", delivery: "courier", address: "22 Sample Lane, Colombo 07" },
 ];
 
 /** Monthly sales for the admin report (demo figures). */

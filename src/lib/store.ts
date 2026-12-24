@@ -19,6 +19,27 @@ export type CheckoutDetails = {
   country: string;
 };
 
+/** Store settings, edited on /admin/settings. */
+export type StoreSettings = {
+  storeName: string;
+  email: string;
+  whatsapp: string;
+  showroom: string;
+  courier: boolean;
+  pickup: boolean;
+  idleMinutes: number;
+};
+
+export const defaultSettings: StoreSettings = {
+  storeName: "Nuwan Gems",
+  email: "hello@example.com",
+  whatsapp: "+94 77 000 0000",
+  showroom: "Main Street, Ratnapura, Sri Lanka",
+  courier: true,
+  pickup: true,
+  idleMinutes: 15,
+};
+
 type State = {
   currency: Currency;
   /** LKR per 1 USD — set by the owner in the admin dashboard. */
@@ -28,6 +49,7 @@ type State = {
   orders: Order[];
   user: { name: string; email: string } | null;
   checkout: CheckoutDetails | null;
+  settings: StoreSettings;
 };
 
 const KEY = "gem-demo-v1";
@@ -40,6 +62,7 @@ const defaults: State = {
   orders: sampleOrders,
   user: null,
   checkout: null,
+  settings: defaultSettings,
 };
 
 let state: State = defaults;

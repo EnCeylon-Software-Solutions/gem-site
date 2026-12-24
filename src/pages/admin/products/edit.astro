@@ -1,0 +1,8 @@
+---
+import AdminLayout from "@/layouts/AdminLayout.astro";
+import { ProductFormPage } from "@/components/admin/ProductFormPage";
+---
+
+<AdminLayout title="Edit product">
+  <ProductFormPage client:load mode="edit" />
+</AdminLayout>
