@@ -174,7 +174,7 @@ export function GemBuyBox({ gem: seed }: { gem: Gem }) {
 export function GemInfoTabs({ gem, specs }: { gem: Gem; specs: [string, string][] }) {
   const c = gem.certificate;
   const trigger =
-    "h-10 cursor-pointer gap-2 px-3 text-sm text-muted-foreground hover:text-foreground data-active:bg-primary data-active:text-primary-foreground data-active:shadow-md data-active:hover:text-primary-foreground data-active:[&_svg]:text-amber-300";
+    "h-10 cursor-pointer gap-2 px-2 text-[13px] text-muted-foreground max-sm:[&_svg]:hidden sm:px-3 sm:text-sm hover:text-foreground data-active:bg-primary data-active:text-primary-foreground data-active:shadow-md data-active:hover:text-primary-foreground data-active:[&_svg]:text-amber-300";
   const shipping = [
     { icon: TruckIcon, title: "Insured worldwide delivery", text: "Tracked DHL or FedEx, 3–6 working days. Fully insured until it reaches you." },
     { icon: StoreIcon, title: "Showroom pickup", text: "Collect free from our Antananarivo showroom with photo ID." },

@@ -64,11 +64,11 @@ export function GemCard({ gem }: { gem: Gem }) {
 
         {/* Details */}
         <CardContent className="flex flex-1 flex-col gap-2 px-4 pt-2 pb-4">
-          <p className="flex items-center gap-1 text-[11px] font-semibold tracking-[0.18em] text-primary uppercase">
-            {gem.type}
-            <span className="text-muted-foreground/50">·</span>
-            <span className="flex items-center gap-0.5 font-medium tracking-normal text-muted-foreground normal-case">
-              <MapPinIcon className="size-3" /> {gem.origin.split(",")[0]}
+          <p className="flex min-w-0 items-center gap-1 text-[11px] font-semibold tracking-[0.18em] text-primary uppercase">
+            <span className="shrink-0">{gem.type}</span>
+            <span className="shrink-0 text-muted-foreground/50">·</span>
+            <span className="flex min-w-0 items-center gap-0.5 font-medium tracking-normal text-muted-foreground normal-case">
+              <MapPinIcon className="size-3 shrink-0" /> <span className="truncate">{gem.origin.split(",")[0]}</span>
             </span>
           </p>
           <CardTitle className="text-base leading-snug transition-colors group-hover:text-primary">{gem.name}</CardTitle>

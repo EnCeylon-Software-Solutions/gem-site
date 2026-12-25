@@ -55,7 +55,7 @@ export function SiteHeader({ current }: { current: string }) {
   const isActive = (href: string) => (href === "/" ? current === "/" : current.startsWith(href));
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 text-foreground backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:h-18">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:h-18">
         <Sheet>
           <SheetTrigger render={<Button variant="ghost" size="icon" className={cn("md:hidden", onLight)} aria-label="Open menu" />}>
             <MenuIcon />
@@ -66,6 +66,10 @@ export function SiteHeader({ current }: { current: string }) {
                 <GemIcon className="size-5 text-primary" /> Nuwan Gems
               </SheetTitle>
             </SheetHeader>
+            <div className="flex items-center justify-between gap-3 px-4 sm:hidden">
+              <span className="text-sm text-muted-foreground">Currency</span>
+              <CurrencySelect />
+            </div>
             <nav className="flex flex-col gap-1 px-2">
               {[{ href: "/", label: "Home" }, ...links, { href: "/cart", label: "Cart" }, { href: "/account", label: "My account" }].map((l) => (
                 <a
@@ -81,7 +85,7 @@ export function SiteHeader({ current }: { current: string }) {
           </SheetContent>
         </Sheet>
 
-        <a href="/" className="flex items-center gap-2.5 whitespace-nowrap">
+        <a href="/" className="flex min-w-0 items-center gap-2.5 whitespace-nowrap">
           <span className="flex size-9 items-center justify-center rounded-lg bg-linear-to-br from-[#4F72F0] to-primary text-amber-300 shadow-md shadow-primary/25">
             <GemIcon className="size-5" />
           </span>
@@ -108,10 +112,12 @@ export function SiteHeader({ current }: { current: string }) {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-1.5">
-          <GemSearch className="mr-1" />
-          <CurrencySelect />
-          <a href="/account" aria-label="My account" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), onLight)}>
+        <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5">
+          <GemSearch className="sm:mr-1" />
+          <span className="hidden sm:contents">
+            <CurrencySelect />
+          </span>
+          <a href="/account" aria-label="My account" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), onLight, "hidden sm:inline-flex")}>
             <UserIcon />
           </a>
           <CartLink current={current} />
