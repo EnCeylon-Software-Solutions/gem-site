@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
-import { ArrowUpDownIcon, RotateCcwIcon, SearchXIcon, SlidersHorizontalIcon, XIcon } from "lucide-react";
+import { ArrowUpDownIcon, RotateCcwIcon, SearchIcon, SearchXIcon, SlidersHorizontalIcon, XIcon } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { Label } from "@/components/ui/label";
 import {
   Pagination,
@@ -19,7 +20,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Slider } from "@/components/ui/slider";
 import { GemCard } from "@/components/GemCard";
 import { EmptyState } from "@/components/EmptyState";
-import { COLOURS, CUTS, GEM_TYPES, ORIGINS, type Gem } from "@/lib/gems";
+import { COLOURS, CUTS, GEM_TYPES, ORIGINS, matchesQuery, type Gem } from "@/lib/gems";
 import { cn } from "@/lib/utils";
 import { usePrice, useStore } from "@/lib/store";
 
@@ -28,6 +29,8 @@ const MAX_CARAT = 7;
 const PAGE_SIZE = 6;
 
 type Filters = {
+  /** Free-text search, e.g. "unheated blue". */
+  q: string;
   type: string[];
   cut: string[];
   colour: string[];
@@ -40,6 +43,7 @@ type Filters = {
 };
 
 const initial: Filters = {
+  q: "",
   type: [],
   cut: [],
   colour: [],
@@ -102,6 +106,7 @@ const countBy = (gems: Gem[], key: keyof Gem) =>
 
 function activeCount(f: Filters) {
   return (
+    (f.q.trim() ? 1 : 0) +
     f.type.length +
     f.cut.length +
     f.colour.length +
@@ -206,6 +211,7 @@ function FilterPanel({ f, set, inventory }: { f: Filters; set: (p: Partial<Filte
 function ActiveChips({ f, set }: { f: Filters; set: (p: Partial<Filters>) => void }) {
   const price = usePrice();
   const chips: { label: string; clear: () => void }[] = [
+    ...(f.q.trim() ? [{ label: `“${f.q.trim()}”`, clear: () => set({ q: "" }) }] : []),
     ...(["type", "cut", "colour", "origin"] as const).flatMap((k) =>
       f[k].map((v) => ({ label: v, clear: () => set({ [k]: f[k].filter((x) => x !== v) }) })),
     ),
@@ -246,12 +252,13 @@ export function ShopCatalog() {
     setPage(1);
   };
 
-  // Read shareable filters such as /shop?type=Sapphire&treatment=Unheated
+  // Read shareable filters such as /shop?type=Sapphire&treatment=Unheated or /shop?q=blue
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const list = (k: string) => q.getAll(k).flatMap((v) => v.split(","));
     const t = q.get("treatment");
     set({
+      q: q.get("q") ?? "",
       type: list("type"),
       colour: list("colour"),
       cut: list("cut"),
@@ -262,6 +269,7 @@ export function ShopCatalog() {
   const results = useMemo(() => {
     const r = inventory.filter(
       (g) =>
+        matchesQuery(g, f.q) &&
         (!f.type.length || f.type.includes(g.type)) &&
         (!f.cut.length || f.cut.includes(g.cut)) &&
         (!f.colour.length || f.colour.includes(g.colour)) &&
@@ -292,12 +300,31 @@ export function ShopCatalog() {
   return (
     <div ref={top} className="grid scroll-mt-24 gap-8 lg:grid-cols-[17rem_1fr]">
       <aside className="hidden lg:block">
-        <div className="rounded-2xl bg-card p-5 shadow-sm ring-1 ring-foreground/10">
+        <div className="rounded-xl bg-card p-5 shadow-sm ring-1 ring-foreground/10">
           <FilterPanel f={f} set={set} inventory={inventory} />
         </div>
       </aside>
       <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-3 rounded-2xl bg-muted/50 p-3 ring-1 ring-foreground/5 sm:p-4">
+        <div className="flex flex-col gap-3 rounded-xl bg-muted/50 p-3 ring-1 ring-foreground/5 sm:p-4">
+          <InputGroup className="h-11 bg-background">
+            <InputGroupAddon>
+              <SearchIcon />
+            </InputGroupAddon>
+            <InputGroupInput
+              type="search"
+              aria-label="Search gems"
+              placeholder="Search by name, colour, origin or lab, e.g. unheated blue"
+              value={f.q}
+              onChange={(e) => set({ q: e.target.value })}
+            />
+            {f.q && (
+              <InputGroupAddon align="inline-end">
+                <InputGroupButton size="icon-xs" aria-label="Clear search" onClick={() => set({ q: "" })}>
+                  <XIcon />
+                </InputGroupButton>
+              </InputGroupAddon>
+            )}
+          </InputGroup>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm">
               {results.length ? (
@@ -354,7 +381,7 @@ export function ShopCatalog() {
             </div>
             {pageCount > 1 && (
               <Pagination className="pt-4">
-                <PaginationContent className="rounded-xl bg-muted/50 p-1 ring-1 ring-foreground/5">
+                <PaginationContent className="rounded-lg bg-muted/50 p-1 ring-1 ring-foreground/5">
                   <PaginationItem>
                     <PaginationPrevious
                       href="#"
@@ -369,7 +396,7 @@ export function ShopCatalog() {
                         href="#"
                         isActive={n === current}
                         onClick={goTo(n)}
-                        className="data-[active=true]:border-transparent data-[active=true]:bg-slate-950 data-[active=true]:text-white data-[active=true]:hover:bg-slate-900 data-[active=true]:hover:text-white"
+                        className="data-[active=true]:border-transparent data-[active=true]:bg-primary data-[active=true]:text-primary-foreground data-[active=true]:hover:bg-primary/90 data-[active=true]:hover:text-primary-foreground"
                       >
                         {n}
                       </PaginationLink>
@@ -390,8 +417,8 @@ export function ShopCatalog() {
         ) : (
           <EmptyState
             icon={SearchXIcon}
-            title="No gems match these filters"
-            description="Try widening the carat or price range, or tell us what you're looking for and we'll source it for you."
+            title={f.q.trim() ? `No gems match “${f.q.trim()}”` : "No gems match these filters"}
+            description="Try a different search, widen the carat or price range, or tell us what you're looking for and we'll source it for you."
             tone="from-violet-200 via-purple-500 to-purple-900"
           >
             <Button size="lg" className="h-11 px-6" onClick={() => set(initial)}>

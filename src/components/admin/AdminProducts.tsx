@@ -64,7 +64,7 @@ export function AdminProducts() {
     >
       <Panel>
         <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-1 rounded-xl bg-muted/70 p-1">
+          <div className="flex flex-wrap gap-1 rounded-lg bg-muted/70 p-1">
             {(["all", ...STATUSES] as const).map((s) => (
               <button
                 key={s}
@@ -117,7 +117,7 @@ export function AdminProducts() {
                 <TableRow key={g.slug} className="group">
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <GemVisual tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-12 shrink-0 rounded-xl" />
+                      <GemVisual tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-12 shrink-0 rounded-lg" />
                       <div className="min-w-0">
                         <a href={`/admin/products/edit?slug=${g.slug}`} className="block cursor-pointer truncate font-medium hover:text-primary">
                           {g.name}
@@ -128,7 +128,7 @@ export function AdminProducts() {
                   </TableCell>
                   <TableCell className="text-muted-foreground">
                     {g.carat} ct · {g.cut} · {g.colour}
-                    {g.treatment === "Unheated" && <Badge className="ml-2 bg-amber-300 text-slate-950">Unheated</Badge>}
+                    {g.treatment === "Unheated" && <Badge className="ml-2 bg-amber-100 text-amber-900">Unheated</Badge>}
                   </TableCell>
                   <TableCell>
                     <span className="font-medium">{g.certificate.lab}</span> <span className="text-muted-foreground">{g.certificate.number}</span>

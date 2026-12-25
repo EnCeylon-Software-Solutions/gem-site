@@ -3,47 +3,163 @@ import { cn } from "@/lib/utils";
 import Layout from "@/layouts/Layout.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import { ContactForm } from "@/components/ContactForm";
+import { ContactFaq } from "@/components/ContactFaq";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ClockIcon, MailIcon, MapPinIcon } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
+import { ArrowRightIcon, ClockIcon, GlobeIcon, MailIcon, MapPinIcon, NavigationIcon, ShieldCheckIcon, ZapIcon } from "lucide-react";
+
+const whatsapp = "https://wa.me/261340000000";
+const maps = "https://www.google.com/maps/search/?api=1&query=Antananarivo+Madagascar";
+
+const facts = [
+  { icon: ZapIcon, value: "Within the hour", label: "Typical WhatsApp reply" },
+  { icon: GlobeIcon, value: "SG · UK · CA", label: "And 100+ more countries" },
+  { icon: ShieldCheckIcon, value: "Fully insured", label: "Tracked worldwide delivery" },
+];
+
+const methods = [
+  {
+    title: "WhatsApp",
+    text: "The fastest way to reach us. Ask for more photos or a daylight video.",
+    detail: "+261 34 00 000 00",
+    action: "Start a chat",
+    href: whatsapp,
+    whatsapp: true,
+    tint: "bg-emerald-500/10",
+  },
+  {
+    title: "Email",
+    text: "Best for detailed enquiries, sourcing requests and trade accounts.",
+    detail: "hello@example.com",
+    action: "Send an email",
+    href: "mailto:hello@example.com",
+    icon: MailIcon,
+    tint: "bg-primary/10 text-primary",
+  },
+  {
+    title: "Visit the showroom",
+    text: "See the gems in person, in daylight, by appointment.",
+    detail: "Antananarivo, Madagascar",
+    action: "Get directions",
+    href: maps,
+    icon: MapPinIcon,
+    tint: "bg-amber-100 text-amber-800",
+  },
+];
+
+const hours = [
+  { day: "Monday – Saturday", time: "9:00 – 17:00" },
+  { day: "Sunday", time: "Closed" },
+];
+
+const markets = ["Singapore", "United Kingdom", "Canada", "United States", "Australia", "Europe"];
 ---
 
-<Layout title="Contact us" description="Contact Nuwan Gems on WhatsApp or email, or visit our showroom in Ratnapura, Sri Lanka.">
-  <PageHeader eyebrow="Get in touch" title="Contact us" description="Questions about a gem, a certificate or shipping? We usually reply within the hour on WhatsApp." />
+<Layout title="Contact us" description="Contact Nuwan Gems on WhatsApp or email, or visit our showroom in Antananarivo, Madagascar.">
+  <PageHeader eyebrow="Get in touch" title="Contact us" description="Questions about a gem, a certificate or shipping? We usually reply within the hour on WhatsApp.">
+    <dl class="mt-8 grid max-w-2xl grid-cols-1 gap-4 border-t pt-6 sm:grid-cols-3">
+      {
+        facts.map((f) => (
+          <div class="flex items-center gap-3">
+            <span class="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <f.icon className="size-5" />
+            </span>
+            <div>
+              <dt class="font-heading font-semibold text-foreground">{f.value}</dt>
+              <dd class="text-xs text-muted-foreground">{f.label}</dd>
+            </div>
+          </div>
+        ))
+      }
+    </dl>
+  </PageHeader>
+
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-    <div class="grid gap-6 lg:grid-cols-[1fr_24rem]">
+    <!-- Ways to reach us -->
+    <div class="grid gap-4 md:grid-cols-3">
+      {
+        methods.map((m) => (
+          <a href={m.href} class="group cursor-pointer rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+            <Card className="h-full transition duration-300 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:ring-primary/30">
+              <CardHeader className="gap-3">
+                <span class={cn("flex size-11 items-center justify-center rounded-lg", m.tint)}>
+                  {m.whatsapp ? <WhatsAppIcon className="size-6" /> : m.icon && <m.icon className="size-5" />}
+                </span>
+                <CardTitle className="text-lg">{m.title}</CardTitle>
+                <CardDescription>{m.text}</CardDescription>
+              </CardHeader>
+              <CardContent className="mt-auto flex flex-col gap-3">
+                <p class="font-medium">{m.detail}</p>
+                <span class="flex items-center gap-1 text-sm font-medium text-primary">
+                  {m.action} <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </CardContent>
+            </Card>
+          </a>
+        ))
+      }
+    </div>
+
+    <!-- Enquiry form + showroom -->
+    <div class="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_24rem]">
       <ContactForm client:visible />
+
       <div class="flex flex-col gap-4">
-        <Card>
-          <CardHeader>
-            <CardTitle>Chat with us</CardTitle>
-            <CardDescription>Fastest for questions about a specific gem.</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-2">
-            <a href="https://wa.me/94770000000" class={cn(buttonVariants({ size: "lg", className: "h-11" }))}><WhatsAppIcon className="size-5 fill-white" /> WhatsApp +94 77 000 0000</a>
-            <a href="mailto:hello@example.com" class={cn(buttonVariants({ size: "lg", variant: "outline", className: "h-11" }))}><MailIcon /> hello@example.com</a>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
+        <Card className="gap-0 py-0 shadow-sm">
+          <iframe
+            title="Showroom location map"
+            src="https://www.google.com/maps?q=Antananarivo,Madagascar&output=embed"
+            class="aspect-4/3 w-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <CardHeader className="pt-4">
             <CardTitle>Showroom</CardTitle>
-            <CardDescription className="flex flex-col gap-1">
-              <span class="flex items-center gap-2"><MapPinIcon className="size-4" /> Main Street, Ratnapura, Sri Lanka</span>
-              <span class="flex items-center gap-2"><ClockIcon className="size-4" /> Mon–Sat, 9:00–17:00, by appointment</span>
-            </CardDescription>
+            <CardDescription className="flex items-center gap-2"><MapPinIcon className="size-4" /> Main Street, Antananarivo, Madagascar</CardDescription>
           </CardHeader>
-          <CardContent className="flex flex-col gap-3">
-            <iframe
-              title="Showroom location map"
-              src="https://www.google.com/maps?q=Ratnapura,Sri+Lanka&output=embed"
-              class="aspect-video w-full rounded-lg border-0"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"></iframe>
-            <a href="https://www.google.com/maps/search/?api=1&query=Ratnapura+Sri+Lanka" class={cn(buttonVariants({ variant: "outline" }))}>Open in Google Maps</a>
+          <CardContent className="flex flex-col gap-3 pt-4 pb-4">
+            <Separator />
+            <ul class="flex flex-col gap-2 text-sm">
+              {
+                hours.map((h) => (
+                  <li class="flex justify-between gap-4">
+                    <span class="text-muted-foreground">{h.day}</span>
+                    <span class="font-medium tabular-nums">{h.time}</span>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <ClockIcon className="size-3.5" /> East Africa Time (UTC+3), by appointment
+            </p>
+            <a href={maps} class={cn(buttonVariants({ variant: "outline", className: "mt-1" }))}><NavigationIcon /> Open in Google Maps</a>
           </CardContent>
         </Card>
+
+        <div class="rounded-xl bg-linear-to-br from-slate-50 to-blue-50/70 p-5 ring-1 ring-slate-900/5">
+          <p class="flex items-center gap-2 font-heading font-semibold">
+            <GlobeIcon className="size-4 text-primary" /> Buying from overseas?
+          </p>
+          <p class="mt-2 text-sm text-muted-foreground">
+            Pay in USD, SGD, GBP or CAD. Every parcel is fully insured and tracked to your door.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {markets.map((m) => <Badge variant="outline" className="bg-background">{m}</Badge>)}
+          </div>
+        </div>
       </div>
     </div>
+
+    <!-- FAQ -->
+    <section class="mx-auto mt-20 max-w-3xl">
+      <div class="mb-8 text-center">
+        <p class="mb-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase">FAQ</p>
+        <h2 class="font-heading text-3xl font-semibold tracking-tight">Before you get in touch</h2>
+        <p class="mt-3 text-muted-foreground">Quick answers to the questions we hear most from buyers abroad.</p>
+      </div>
+      <ContactFaq client:visible />
+    </section>
   </div>
 </Layout>

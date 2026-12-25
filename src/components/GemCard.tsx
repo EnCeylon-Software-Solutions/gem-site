@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, BadgeCheckIcon, EyeIcon, MapPinIcon } from "lucide-react";
+import { ArrowUpRightIcon, BadgeCheckIcon, MapPinIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter, CardTitle } from "@/components/ui/card";
 import { GemVisual } from "@/components/GemVisual";
@@ -26,9 +26,9 @@ export function GemCard({ gem }: { gem: Gem }) {
   return (
     <a
       href={`/gems/${gem.slug}`}
-      className="group block h-full cursor-pointer rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="group block h-full cursor-pointer rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
     >
-      <Card className="h-full gap-0 rounded-2xl py-0 transition duration-300 group-hover:-translate-y-1.5 group-hover:shadow-2xl group-hover:shadow-primary/10 group-hover:ring-primary/30">
+      <Card className="h-full gap-0 py-0 transition duration-300 group-hover:-translate-y-1.5 group-hover:shadow-2xl group-hover:shadow-primary/10 group-hover:ring-primary/30">
         {/* Image */}
         <div className="p-2">
           <div className="relative overflow-hidden rounded-xl bg-muted/40">
@@ -42,11 +42,11 @@ export function GemCard({ gem }: { gem: Gem }) {
             <div className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-white/40 to-transparent transition-all duration-700 group-hover:left-full" />
 
             <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
-              <Badge className="gap-1 bg-slate-950/85 text-white backdrop-blur">
-                <BadgeCheckIcon className="text-amber-300" /> {gem.certificate.lab}
+              <Badge className="gap-1 bg-white/90 text-foreground shadow-sm ring-1 ring-slate-900/5 backdrop-blur">
+                <BadgeCheckIcon className="text-primary" /> {gem.certificate.lab}
               </Badge>
               {gem.treatment === "Unheated" && (
-                <Badge className="bg-amber-300 text-slate-950">Unheated</Badge>
+                <Badge className="bg-amber-100 text-amber-900">Unheated</Badge>
               )}
             </div>
 
@@ -58,9 +58,6 @@ export function GemCard({ gem }: { gem: Gem }) {
               <span className={status.text}>{status.label}</span>
             </span>
 
-            <span className="absolute inset-x-0 bottom-0 hidden translate-y-full items-center justify-center gap-1.5 bg-linear-to-t from-slate-950/70 to-transparent pt-10 pb-3 text-sm font-medium text-white transition-transform duration-300 group-hover:translate-y-0 sm:flex">
-              <EyeIcon className="size-4" /> View details
-            </span>
           </div>
         </div>
 
@@ -91,7 +88,7 @@ export function GemCard({ gem }: { gem: Gem }) {
               {price(gem.priceUsd)}
             </span>
           </div>
-          <span className="flex size-9 items-center justify-center rounded-full bg-background text-foreground ring-1 ring-foreground/10 transition duration-300 group-hover:rotate-45 group-hover:bg-slate-950 group-hover:text-amber-300 group-hover:ring-slate-950">
+          <span className="flex size-9 items-center justify-center rounded-full bg-background text-foreground ring-1 ring-foreground/10 transition duration-300 group-hover:rotate-45 group-hover:bg-primary group-hover:text-primary-foreground group-hover:ring-primary">
             <ArrowUpRightIcon className="size-4" />
           </span>
         </CardFooter>

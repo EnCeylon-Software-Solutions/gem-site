@@ -28,7 +28,7 @@ export function CartPage() {
   const inventory = useStore((s) => s.inventory);
   const currency = useStore((s) => s.currency);
   const user = useStore((s) => s.user);
-  const rate = useStore((s) => s.rate);
+  const rates = useStore((s) => s.rates);
   const price = usePrice();
   const items = inventory.filter((g) => cart.includes(g.slug));
   const total = items.reduce((s, g) => s + g.priceUsd, 0);
@@ -78,8 +78,8 @@ export function CartPage() {
             </a>
           </div>
           {items.map((g) => (
-            <div key={g.slug} className="group flex gap-4 rounded-3xl bg-card p-3 ring-1 ring-foreground/10 transition hover:shadow-lg sm:gap-6 sm:p-4">
-              <a href={`/gems/${g.slug}`} className="shrink-0 cursor-pointer overflow-hidden rounded-2xl bg-muted/40">
+            <div key={g.slug} className="group flex gap-4 rounded-xl bg-card p-3 ring-1 ring-foreground/10 transition hover:shadow-lg sm:gap-6 sm:p-4">
+              <a href={`/gems/${g.slug}`} className="shrink-0 cursor-pointer overflow-hidden rounded-lg bg-muted/40">
                 <GemVisual tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-24 transition duration-500 group-hover:scale-110 sm:size-32" />
               </a>
               <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -99,7 +99,7 @@ export function CartPage() {
                   <span className="font-heading text-lg font-semibold whitespace-nowrap">{price(g.priceUsd)}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  <Badge className="gap-1 bg-slate-950 text-white">
+                  <Badge className="gap-1 bg-primary text-primary-foreground">
                     <BadgeCheckIcon className="text-amber-300" /> {g.certificate.lab}
                   </Badge>
                   {[`${g.carat} ct`, g.cut, g.treatment].map((s) => (
@@ -132,8 +132,8 @@ export function CartPage() {
               { icon: TruckIcon, title: "Insured delivery", text: "Tracked DHL / FedEx worldwide", tint: "bg-violet-500/10 text-violet-600" },
               { icon: ShieldCheckIcon, title: "Secure payment", text: "Card details never reach our servers", tint: "bg-emerald-500/10 text-emerald-600" },
             ].map((t) => (
-              <div key={t.title} className="flex items-start gap-3 rounded-2xl bg-muted/40 p-4 ring-1 ring-foreground/5">
-                <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl", t.tint)}>
+              <div key={t.title} className="flex items-start gap-3 rounded-xl bg-muted/40 p-4 ring-1 ring-foreground/5">
+                <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-lg", t.tint)}>
                   <t.icon className="size-5" />
                 </span>
                 <div>
@@ -144,30 +144,29 @@ export function CartPage() {
             ))}
           </div>
 
-          <div className="relative isolate flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-3xl bg-slate-950 p-6 text-white">
-            <div className="absolute -right-10 -bottom-16 -z-10 size-48 rounded-full bg-emerald-500/25 blur-3xl" />
+          <div className="relative isolate flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-xl bg-linear-to-br from-slate-50 to-blue-50/70 ring-1 ring-slate-900/5 p-6">
+            <div className="absolute -right-10 -bottom-16 -z-10 size-48 rounded-full bg-emerald-200/50 blur-3xl" />
             <div className="flex items-center gap-4">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-white/10 text-amber-300">
+              <span className="flex size-12 items-center justify-center rounded-lg bg-white shadow-sm ring-1 ring-slate-900/5">
                 <WhatsAppIcon className="size-6" />
               </span>
               <div>
                 <p className="font-heading text-lg font-semibold">Need help choosing?</p>
-                <p className="text-sm text-slate-400">Ask for a daylight video or more photos before you buy.</p>
+                <p className="text-sm text-muted-foreground">Ask for a daylight video or more photos before you buy.</p>
               </div>
             </div>
             <a
-              href="https://wa.me/94770000000"
-              className={cn(buttonVariants({ size: "lg", className: "h-11 bg-amber-300 px-5 text-slate-950 hover:bg-amber-200" }))}
+              href="https://wa.me/261340000000"
+              className={cn(buttonVariants({ size: "lg", className: "h-11 px-5" }))}
             >
-              <WhatsAppIcon className="fill-slate-950" /> Chat on WhatsApp
+              <WhatsAppIcon className="fill-white" /> Chat on WhatsApp
             </a>
           </div>
         </div>
 
-        <Card className="gap-0 overflow-hidden rounded-3xl py-0 shadow-xl shadow-slate-950/5 lg:sticky lg:top-28">
-          <CardHeader className="relative isolate overflow-hidden bg-slate-950 py-5 text-white">
-            <div className="absolute -top-16 -right-10 -z-10 size-40 rounded-full bg-blue-600/40 blur-3xl" />
-            <CardTitle className="text-lg text-white">Order summary</CardTitle>
+        <Card className="gap-0 overflow-hidden py-0 shadow-xl shadow-slate-900/5 lg:sticky lg:top-28">
+          <CardHeader className="border-b bg-muted/60 py-5">
+            <CardTitle className="text-lg">Order summary</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-3 py-5">
             <div className="flex justify-between text-sm">
@@ -187,7 +186,7 @@ export function CartPage() {
               <span className="font-medium">Total</span>
               <div className="text-right">
                 <p className="font-heading text-2xl font-semibold">{price(total)}</p>
-                <p className="text-xs text-muted-foreground">≈ {formatPrice(total, currency === "USD" ? "LKR" : "USD", rate)}</p>
+                {currency !== "USD" && <p className="text-xs text-muted-foreground">≈ {formatPrice(total, "USD", rates)}</p>}
               </div>
             </div>
           </CardContent>

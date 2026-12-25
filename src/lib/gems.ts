@@ -1,3 +1,5 @@
+import type { Currency } from "@/lib/store";
+
 export type GemStatus = "available" | "reserved" | "sold";
 export type Treatment = "Heated" | "Unheated";
 
@@ -31,24 +33,24 @@ export type Gem = {
 export const GEM_TYPES = ["Sapphire", "Ruby", "Spinel", "Alexandrite", "Garnet", "Chrysoberyl", "Tourmaline"];
 export const CUTS = ["Oval", "Cushion", "Round", "Emerald", "Pear", "Cabochon"];
 export const COLOURS = ["Blue", "Pink", "Padparadscha", "Yellow", "Red", "Green", "Purple", "Colour change"];
-export const ORIGINS = ["Ratnapura, Sri Lanka", "Elahera, Sri Lanka", "Okkampitiya, Sri Lanka", "Balangoda, Sri Lanka"];
+export const ORIGINS = ["Ilakaka, Madagascar", "Andranondambo, Madagascar", "Ambondromifehy, Madagascar", "Andilamena, Madagascar", "Lake Alaotra, Madagascar", "Anjanabonoina, Madagascar"];
 
 export const gems: Gem[] = [
   {
-    slug: "ceylon-blue-sapphire-2-5ct-heated",
-    name: "Ceylon Blue Sapphire",
+    slug: "madagascar-blue-sapphire-2-5ct-heated",
+    name: "Madagascar Blue Sapphire",
     type: "Sapphire",
     carat: 2.5,
     cut: "Oval",
     colour: "Blue",
-    origin: "Ratnapura, Sri Lanka",
+    origin: "Ilakaka, Madagascar",
     treatment: "Heated",
     clarity: "Eye clean",
     dimensions: "9.1 × 7.2 × 4.8 mm",
     priceUsd: 3200,
     status: "available",
     description:
-      "A vivid cornflower-blue sapphire from the gem fields of Ratnapura, traditionally heated to bring out an even, saturated colour. Excellent brilliance across the table with no visible inclusions.",
+      "A vivid cornflower-blue sapphire from the gem fields of Ilakaka, traditionally heated to bring out an even, saturated colour. Excellent brilliance across the table with no visible inclusions.",
     certificate: { lab: "NGJA", number: "NGJA-24-118204", date: "2026-08-14", identification: "Natural corundum, blue sapphire", comments: "Indications of heating" },
     tone: "from-sky-300 via-blue-600 to-indigo-950",
   },
@@ -59,7 +61,7 @@ export const gems: Gem[] = [
     carat: 4.1,
     cut: "Cushion",
     colour: "Blue",
-    origin: "Elahera, Sri Lanka",
+    origin: "Andranondambo, Madagascar",
     treatment: "Unheated",
     clarity: "Very slightly included",
     dimensions: "10.2 × 9.0 × 5.9 mm",
@@ -77,14 +79,14 @@ export const gems: Gem[] = [
     carat: 1.8,
     cut: "Oval",
     colour: "Padparadscha",
-    origin: "Ratnapura, Sri Lanka",
+    origin: "Ilakaka, Madagascar",
     treatment: "Unheated",
     clarity: "Eye clean",
     dimensions: "8.0 × 6.3 × 4.1 mm",
     priceUsd: 9600,
     status: "available",
     description:
-      "The lotus-blossom sapphire: a delicate blend of pink and orange found almost only in Sri Lanka. Unheated, with a lively, balanced sunset colour.",
+      "The lotus-blossom sapphire: a delicate blend of pink and orange, and one of the rarest sapphire colours. From Ilakaka, unheated, with a lively, balanced sunset colour.",
     certificate: { lab: "GIA", number: "GIA-6224519087", date: "2026-09-21", identification: "Natural corundum, padparadscha", comments: "No indications of heating" },
     tone: "from-rose-200 via-orange-400 to-pink-600",
   },
@@ -95,7 +97,7 @@ export const gems: Gem[] = [
     carat: 1.2,
     cut: "Round",
     colour: "Pink",
-    origin: "Balangoda, Sri Lanka",
+    origin: "Ilakaka, Madagascar",
     treatment: "Heated",
     clarity: "Eye clean",
     dimensions: "6.6 × 6.6 × 4.0 mm",
@@ -112,7 +114,7 @@ export const gems: Gem[] = [
     carat: 5.3,
     cut: "Cushion",
     colour: "Yellow",
-    origin: "Okkampitiya, Sri Lanka",
+    origin: "Ambondromifehy, Madagascar",
     treatment: "Unheated",
     clarity: "Eye clean",
     dimensions: "10.8 × 9.6 × 6.4 mm",
@@ -123,19 +125,19 @@ export const gems: Gem[] = [
     tone: "from-yellow-100 via-amber-300 to-yellow-600",
   },
   {
-    slug: "ceylon-ruby-1-5ct-heated",
-    name: "Ceylon Ruby",
+    slug: "madagascar-ruby-1-5ct-heated",
+    name: "Madagascar Ruby",
     type: "Ruby",
     carat: 1.5,
     cut: "Oval",
     colour: "Red",
-    origin: "Ratnapura, Sri Lanka",
+    origin: "Andilamena, Madagascar",
     treatment: "Heated",
     clarity: "Slightly included",
     dimensions: "7.6 × 5.9 × 3.9 mm",
     priceUsd: 2750,
     status: "available",
-    description: "A raspberry-red Ceylon ruby with the lighter, brighter tone Sri Lankan rubies are known for.",
+    description: "A raspberry-red ruby from Andilamena, with a bright, lively colour across the table.",
     certificate: { lab: "GRS", number: "GRS2026-073301", date: "2026-08-30", identification: "Natural ruby", comments: "Indications of heating (H)" },
     tone: "from-rose-300 via-red-600 to-rose-950",
   },
@@ -146,7 +148,7 @@ export const gems: Gem[] = [
     carat: 2.2,
     cut: "Cushion",
     colour: "Red",
-    origin: "Balangoda, Sri Lanka",
+    origin: "Ilakaka, Madagascar",
     treatment: "Unheated",
     clarity: "Eye clean",
     dimensions: "8.0 × 7.8 × 5.2 mm",
@@ -163,7 +165,7 @@ export const gems: Gem[] = [
     carat: 3.0,
     cut: "Oval",
     colour: "Purple",
-    origin: "Elahera, Sri Lanka",
+    origin: "Ilakaka, Madagascar",
     treatment: "Unheated",
     clarity: "Eye clean",
     dimensions: "10.0 × 7.9 × 5.1 mm",
@@ -180,7 +182,7 @@ export const gems: Gem[] = [
     carat: 1.1,
     cut: "Cushion",
     colour: "Colour change",
-    origin: "Ratnapura, Sri Lanka",
+    origin: "Lake Alaotra, Madagascar",
     treatment: "Unheated",
     clarity: "Slightly included",
     dimensions: "6.4 × 6.0 × 4.2 mm",
@@ -197,7 +199,7 @@ export const gems: Gem[] = [
     carat: 4.6,
     cut: "Cabochon",
     colour: "Yellow",
-    origin: "Okkampitiya, Sri Lanka",
+    origin: "Ilakaka, Madagascar",
     treatment: "Unheated",
     clarity: "Translucent",
     dimensions: "10.4 × 8.7 × 6.6 mm",
@@ -214,7 +216,7 @@ export const gems: Gem[] = [
     carat: 6.2,
     cut: "Oval",
     colour: "Yellow",
-    origin: "Elahera, Sri Lanka",
+    origin: "Ilakaka, Madagascar",
     treatment: "Unheated",
     clarity: "Eye clean",
     dimensions: "12.1 × 9.8 × 6.0 mm",
@@ -231,7 +233,7 @@ export const gems: Gem[] = [
     carat: 3.4,
     cut: "Emerald",
     colour: "Green",
-    origin: "Ratnapura, Sri Lanka",
+    origin: "Anjanabonoina, Madagascar",
     treatment: "Unheated",
     clarity: "Eye clean",
     dimensions: "10.6 × 7.4 × 5.3 mm",
@@ -247,8 +249,22 @@ export const getGem = (slug: string) => gems.find((g) => g.slug === slug);
 
 export const gemTitle = (g: Gem) => `${g.name} ${g.carat} ct`;
 
-/** Descriptive alt text, e.g. "Natural Ceylon Blue Sapphire, 2.5 carat, oval cut". */
-export const gemAlt = (g: Gem) => `Natural Ceylon ${g.name.replace("Ceylon ", "")}, ${g.carat} carat, ${g.cut.toLowerCase()} cut`;
+/** Text a gem can be found by: name, type, colour, cut, origin, treatment, lab and carat. */
+export const gemKeywords = (g: Gem) =>
+  [g.name, g.type, g.colour, g.cut, g.origin, g.treatment, g.certificate.lab, `${g.carat} ct`].join(" ");
+
+/** True when every word of the query appears in the gem's keywords, e.g. "unheated blue ilakaka". */
+export const matchesQuery = (g: Gem, query: string) => {
+  const text = gemKeywords(g).toLowerCase();
+  return query
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((word) => text.includes(word));
+};
+
+/** Descriptive alt text, e.g. "Natural Madagascar Blue Sapphire, 2.5 carat, oval cut". */
+export const gemAlt = (g: Gem) => `Natural Madagascar ${g.name.replace("Madagascar ", "")}, ${g.carat} carat, ${g.cut.toLowerCase()} cut`;
 
 export type OrderStatus = "pending" | "paid" | "packed" | "shipped" | "delivered";
 
@@ -260,7 +276,7 @@ export type Order = {
   country: string;
   items: { slug: string; name: string; priceUsd: number }[];
   totalUsd: number;
-  currency: "USD" | "LKR";
+  currency: Currency;
   status: OrderStatus;
   tracking: string;
   /** Delivery details (orders placed through checkout have these). */
@@ -273,10 +289,10 @@ export const ORDER_STATUSES: OrderStatus[] = ["pending", "paid", "packed", "ship
 
 export const sampleOrders: Order[] = [
   { id: "NG-1042", date: "2026-12-20", customer: "Amelia Hart", email: "amelia@example.com", country: "United Kingdom", items: [{ slug: "padparadscha-sapphire-1-8ct-unheated", name: "Padparadscha Sapphire 1.8 ct", priceUsd: 9600 }], totalUsd: 9600, currency: "USD", status: "paid", tracking: "", delivery: "courier", address: "14 Example Road, London SW1A 1AA", phone: "+44 20 0000 0000" },
-  { id: "NG-1041", date: "2026-12-17", customer: "Kasun Perera", email: "kasun@example.com", country: "Sri Lanka", items: [{ slug: "pink-sapphire-1-2ct-heated", name: "Pink Sapphire 1.2 ct", priceUsd: 1450 }], totalUsd: 1450, currency: "LKR", status: "packed", tracking: "", delivery: "pickup", phone: "+94 77 000 0001" },
+  { id: "NG-1041", date: "2026-12-17", customer: "Hery Rakoto", email: "hery@example.com", country: "Madagascar", items: [{ slug: "pink-sapphire-1-2ct-heated", name: "Pink Sapphire 1.2 ct", priceUsd: 1450 }], totalUsd: 1450, currency: "USD", status: "packed", tracking: "", delivery: "pickup", phone: "+261 34 00 000 01" },
   { id: "NG-1040", date: "2026-12-09", customer: "Hiroshi Tanaka", email: "hiroshi@example.com", country: "Japan", items: [{ slug: "hessonite-garnet-6-2ct", name: "Hessonite Garnet 6.2 ct", priceUsd: 620 }], totalUsd: 620, currency: "USD", status: "shipped", tracking: "DHL 4821 7730 12", delivery: "courier", address: "2-1 Example-cho, Chiyoda, Tokyo 100-0001" },
-  { id: "NG-1039", date: "2026-11-28", customer: "Sarah Klein", email: "sarah@example.com", country: "Germany", items: [{ slug: "ceylon-ruby-1-5ct-heated", name: "Ceylon Ruby 1.5 ct", priceUsd: 2750 }], totalUsd: 2750, currency: "USD", status: "delivered", tracking: "FedEx 7712 9034 5561", delivery: "courier", address: "Beispielstraße 5, 10115 Berlin" },
-  { id: "NG-1038", date: "2026-11-14", customer: "Dilini Fernando", email: "dilini@example.com", country: "Sri Lanka", items: [{ slug: "purple-spinel-3-0ct-unheated", name: "Lavender Spinel 3.0 ct", priceUsd: 1850 }], totalUsd: 1850, currency: "LKR", status: "delivered", tracking: "SL Post EE123456789LK", delivery: "courier", address: "22 Sample Lane, Colombo 07" },
+  { id: "NG-1039", date: "2026-11-28", customer: "Sarah Klein", email: "sarah@example.com", country: "Germany", items: [{ slug: "madagascar-ruby-1-5ct-heated", name: "Madagascar Ruby 1.5 ct", priceUsd: 2750 }], totalUsd: 2750, currency: "USD", status: "delivered", tracking: "FedEx 7712 9034 5561", delivery: "courier", address: "Beispielstraße 5, 10115 Berlin" },
+  { id: "NG-1038", date: "2026-11-14", customer: "Daniel Tremblay", email: "daniel@example.com", country: "Canada", items: [{ slug: "purple-spinel-3-0ct-unheated", name: "Lavender Spinel 3.0 ct", priceUsd: 1850 }], totalUsd: 1850, currency: "USD", status: "delivered", tracking: "DHL 5530 2198 44", delivery: "courier", address: "88 Sample Avenue, Toronto ON M5V 2T6" },
 ];
 
 /** Monthly sales for the admin report (demo figures). */

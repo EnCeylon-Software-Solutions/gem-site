@@ -27,13 +27,12 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "relative isolate flex flex-col items-center overflow-hidden rounded-3xl bg-linear-to-b from-muted/70 to-background text-center ring-1 ring-foreground/5",
+        "relative isolate flex flex-col items-center overflow-hidden rounded-xl bg-linear-to-b from-muted/70 to-background text-center ring-1 ring-foreground/5",
         sm ? "gap-3 px-6 py-10" : "gap-4 px-6 py-16 sm:py-20",
         className,
       )}
     >
       {/* Background glow + dotted texture */}
-      <div className={cn("absolute top-0 left-1/2 -z-10 -translate-x-1/2 -translate-y-1/3 rounded-full bg-linear-to-br opacity-25 blur-3xl", tone, sm ? "size-56" : "size-80")} />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_1px_1px,var(--color-foreground)_1px,transparent_0)] bg-size-[22px_22px] opacity-[0.04]" />
 
       {/* Illustration */}
@@ -41,7 +40,7 @@ export function EmptyState({
         <div className="absolute inset-0 animate-spin rounded-full border border-dashed border-foreground/15 [animation-duration:24s]" />
         <div className="absolute inset-3 rounded-full bg-background shadow-inner ring-1 ring-foreground/5" />
         <div className={cn("absolute inset-6 rounded-full bg-linear-to-br opacity-30 blur-xl", tone)} />
-        <span className={cn("relative flex items-center justify-center rounded-2xl bg-slate-950 text-amber-300 shadow-xl shadow-slate-950/20", sm ? "size-12" : "size-16")}>
+        <span className={cn("relative flex items-center justify-center rounded-lg bg-primary text-amber-300 shadow-xl shadow-primary/20", sm ? "size-12" : "size-16")}>
           <Icon className={sm ? "size-6" : "size-7"} />
         </span>
         <SparklesIcon className="absolute top-1 right-2 size-4 animate-pulse text-amber-400" />

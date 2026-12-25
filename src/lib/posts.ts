@@ -38,7 +38,7 @@ export const posts: Post[] = [
   {
     slug: "what-is-a-padparadscha-sapphire",
     title: "What is a padparadscha sapphire?",
-    excerpt: "Named after the lotus blossom, padparadscha is the rarest sapphire colour, a delicate blend of pink and orange found mostly in Sri Lanka.",
+    excerpt: "Named after the lotus blossom, padparadscha is the rarest sapphire colour, a delicate blend of pink and orange found mainly in Sri Lanka and Madagascar.",
     date: "2026-11-22",
     category: "Gem knowledge",
     readMinutes: 3,

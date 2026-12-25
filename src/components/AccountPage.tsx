@@ -156,18 +156,18 @@ function AuthScreen() {
   ];
   return (
     <Card className="mx-auto grid max-w-5xl gap-0 overflow-hidden py-0 shadow-xl md:grid-cols-2">
-      <div className="relative isolate hidden flex-col justify-between gap-10 overflow-hidden bg-slate-950 p-10 text-white md:flex">
-        <div className="absolute -top-24 -left-24 -z-10 size-80 rounded-full bg-blue-600/30 blur-3xl" />
-        <div className="absolute -right-24 -bottom-24 -z-10 size-80 rounded-full bg-orange-500/25 blur-3xl" />
+      <div className="relative isolate hidden flex-col justify-between gap-10 overflow-hidden bg-linear-to-br from-slate-50 to-blue-50/70 p-10 md:flex">
+        <div className="absolute -top-24 -left-24 -z-10 size-80 rounded-full bg-blue-100/80 blur-3xl" />
+        <div className="absolute -right-24 -bottom-24 -z-10 size-80 rounded-full bg-orange-100/70 blur-3xl" />
         <div>
-          <p className="text-xs font-semibold tracking-[0.25em] text-amber-300 uppercase">Your collection</p>
+          <p className="text-xs font-semibold tracking-[0.25em] text-amber-700 uppercase">Your collection</p>
           <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight text-balance">Every gem you own, in one place</h2>
         </div>
-        <GemVisual tone={showcase.tone} cut={showcase.cut} label="Natural Ceylon padparadscha sapphire" className="mx-auto w-48 overflow-visible bg-none" />
+        <GemVisual tone={showcase.tone} cut={showcase.cut} label="Natural Madagascar padparadscha sapphire" className="mx-auto w-48 overflow-visible bg-none" />
         <ul className="flex flex-col gap-3">
           {perks.map((p) => (
-            <li key={p.text} className="flex items-center gap-3 text-sm text-slate-300">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-amber-300">
+            <li key={p.text} className="flex items-center gap-3 text-sm text-muted-foreground">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <p.icon className="size-4" />
               </span>
               {p.text}
@@ -177,16 +177,16 @@ function AuthScreen() {
       </div>
       <div className="p-6 sm:p-10">
         {next === "/checkout" && (
-          <p className="mb-4 flex items-center gap-2 rounded-xl bg-amber-300/15 px-3 py-2 text-sm text-amber-800 ring-1 ring-amber-300/40">
+          <p className="mb-4 flex items-center gap-2 rounded-lg bg-amber-300/15 px-3 py-2 text-sm text-amber-800 ring-1 ring-amber-300/40">
             <LockIcon className="size-4 shrink-0" /> Sign in to continue to checkout. Your cart is saved.
           </p>
         )}
         <Tabs value={tab} onValueChange={(v) => setTab(v as string)}>
-          <TabsList className="w-full rounded-xl bg-muted/70 p-1 ring-1 ring-foreground/5 group-data-horizontal/tabs:h-12">
-            <TabsTrigger value="signin" className="gap-2 rounded-lg text-sm text-muted-foreground transition-all duration-300 hover:text-foreground data-active:bg-slate-950 data-active:text-white data-active:hover:text-white data-active:shadow-lg data-active:shadow-slate-950/20 [&_svg]:transition-colors data-active:[&_svg]:text-amber-300">
+          <TabsList className="w-full bg-muted/70 p-1 ring-1 ring-foreground/5 group-data-horizontal/tabs:h-12">
+            <TabsTrigger value="signin" className="gap-2 text-sm text-muted-foreground transition-all duration-300 hover:text-foreground data-active:bg-primary data-active:text-primary-foreground data-active:hover:text-primary-foreground data-active:shadow-md data-active:shadow-primary/20 [&_svg]:transition-colors data-active:[&_svg]:text-amber-300">
               <LogInIcon /> Sign in
             </TabsTrigger>
-            <TabsTrigger value="register" className="gap-2 rounded-lg text-sm text-muted-foreground transition-all duration-300 hover:text-foreground data-active:bg-slate-950 data-active:text-white data-active:hover:text-white data-active:shadow-lg data-active:shadow-slate-950/20 [&_svg]:transition-colors data-active:[&_svg]:text-amber-300">
+            <TabsTrigger value="register" className="gap-2 text-sm text-muted-foreground transition-all duration-300 hover:text-foreground data-active:bg-primary data-active:text-primary-foreground data-active:hover:text-primary-foreground data-active:shadow-md data-active:shadow-primary/20 [&_svg]:transition-colors data-active:[&_svg]:text-amber-300">
               <UserPlusIcon /> Create account
             </TabsTrigger>
           </TabsList>
@@ -230,24 +230,24 @@ export function AccountPage() {
   return (
     <div className="flex flex-col gap-6">
       <Card className="overflow-hidden py-0">
-        <div className="relative isolate flex flex-wrap items-center gap-5 overflow-hidden bg-slate-950 p-6 text-white sm:p-8">
-          <div className="absolute -top-20 right-10 -z-10 size-64 rounded-full bg-blue-600/30 blur-3xl" />
-          <span className="flex size-16 items-center justify-center rounded-2xl bg-linear-to-br from-amber-200 to-amber-500 font-heading text-2xl font-semibold text-slate-950 uppercase shadow-lg">
+        <div className="relative isolate flex flex-wrap items-center gap-5 overflow-hidden border-b bg-linear-to-br from-slate-50 to-blue-50/70 p-6 sm:p-8">
+          <div className="absolute -top-20 right-10 -z-10 size-64 rounded-full bg-blue-100/80 blur-3xl" />
+          <span className="flex size-16 items-center justify-center rounded-lg bg-primary font-heading text-2xl font-semibold text-amber-300 uppercase shadow-lg shadow-primary/20">
             {user.name.charAt(0)}
           </span>
           <div className="flex-1">
-            <p className="text-xs font-semibold tracking-[0.25em] text-amber-300 uppercase">Welcome back</p>
+            <p className="text-xs font-semibold tracking-[0.25em] text-amber-700 uppercase">Welcome back</p>
             <h2 className="font-heading text-2xl font-semibold">{user.name}</h2>
-            <p className="text-sm text-slate-400">{user.email}</p>
+            <p className="text-sm text-muted-foreground">{user.email}</p>
           </div>
-          <Button variant="outline" className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white" onClick={() => setState({ user: null })}>
+          <Button variant="outline" className="bg-background" onClick={() => setState({ user: null })}>
             <LogOutIcon /> Sign out
           </Button>
         </div>
         <div className="grid divide-y sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {stats.map((s) => (
             <div key={s.label} className="flex items-center gap-4 p-6">
-              <span className={cn("flex size-11 items-center justify-center rounded-xl", s.tint)}>
+              <span className={cn("flex size-11 items-center justify-center rounded-lg", s.tint)}>
                 <s.icon className="size-5" />
               </span>
               <div>

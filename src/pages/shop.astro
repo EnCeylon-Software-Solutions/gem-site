@@ -14,20 +14,20 @@ const facts = [
 ---
 
 <Layout
-  title="Shop certified Ceylon gems"
-  description="Browse certified natural Ceylon sapphires, padparadscha, rubies, spinels and more. Filter by gem type, carat, cut, colour, origin, treatment and price."
+  title="Shop certified Madagascar gems"
+  description="Browse certified natural Madagascar sapphires, padparadscha, rubies, spinels and more. Filter by gem type, carat, cut, colour, origin, treatment and price."
 >
-  <PageHeader eyebrow="The collection" title="Shop gems" description="Every stone is natural, lab certified and photographed in our Ratnapura office.">
-    <dl class="mt-8 grid max-w-2xl grid-cols-1 gap-4 border-t border-white/10 pt-6 sm:grid-cols-3">
+  <PageHeader eyebrow="The collection" title="Shop gems" description="Every stone is natural, lab certified and photographed in our Antananarivo office.">
+    <dl class="mt-8 grid max-w-2xl grid-cols-1 gap-4 border-t pt-6 sm:grid-cols-3">
       {
         facts.map((f) => (
           <div class="flex items-center gap-3">
-            <span class="flex size-10 items-center justify-center rounded-xl bg-white/10 text-amber-300">
+            <span class="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <f.icon className="size-5" />
             </span>
             <div>
-              <dt class="font-heading font-semibold text-white">{f.value}</dt>
-              <dd class="text-xs text-slate-400">{f.label}</dd>
+              <dt class="font-heading font-semibold text-foreground">{f.value}</dt>
+              <dd class="text-xs text-muted-foreground">{f.label}</dd>
             </div>
           </div>
         ))

@@ -2,7 +2,6 @@ import { useEffect, useState, type ComponentType, type FormEvent, type ReactNode
 import {
   ArrowLeftIcon,
   BarChart3Icon,
-  ExternalLinkIcon,
   EyeIcon,
   EyeOffIcon,
   GemIcon,
@@ -16,7 +15,6 @@ import {
   MailIcon,
   MenuIcon,
   PackageIcon,
-  PlusCircleIcon,
   SettingsIcon,
   ShieldAlertIcon,
   ShieldCheckIcon,
@@ -29,11 +27,13 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { AdminNotifications } from "@/components/admin/AdminNotifications";
+import { AdminSearch } from "@/components/admin/AdminSearch";
 import { cn } from "@/lib/utils";
 import type { OrderStatus } from "@/lib/gems";
 import { useStore } from "@/lib/store";
 
-export type AdminSection = "analytics" | "products" | "new-product" | "orders" | "customers" | "settings";
+export type AdminSection = "analytics" | "products" | "orders" | "customers" | "settings";
 
 /** Colour + label per order status, shared by the order list and details pages. */
 export const orderStatusStyle: Record<OrderStatus, string> = {
@@ -71,36 +71,36 @@ function AdminLogin({ onLogin }: { onLogin: () => void }) {
   ];
 
   return (
-    <Card className="mx-auto grid max-w-5xl gap-0 overflow-hidden rounded-3xl py-0 shadow-xl shadow-slate-950/5 md:grid-cols-2">
+    <Card className="mx-auto grid max-w-5xl gap-0 overflow-hidden py-0 shadow-xl shadow-slate-900/5 md:grid-cols-2">
       {/* Left: what the dashboard does + security */}
-      <div className="relative isolate flex flex-col justify-between gap-10 overflow-hidden bg-slate-950 p-8 text-white sm:p-10">
-        <div className="absolute -top-24 -left-24 -z-10 size-80 rounded-full bg-blue-600/30 blur-3xl" />
-        <div className="absolute -right-24 -bottom-24 -z-10 size-80 rounded-full bg-amber-500/15 blur-3xl" />
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_1px_1px,var(--color-white)_1px,transparent_0)] bg-size-[24px_24px] opacity-[0.05]" />
+      <div className="relative isolate flex flex-col justify-between gap-10 overflow-hidden bg-linear-to-br from-slate-50 to-blue-50/70 p-8 sm:p-10">
+        <div className="absolute -top-24 -left-24 -z-10 size-80 rounded-full bg-blue-100/80 blur-3xl" />
+        <div className="absolute -right-24 -bottom-24 -z-10 size-80 rounded-full bg-amber-100/70 blur-3xl" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_1px_1px,var(--color-slate-900)_1px,transparent_0)] bg-size-[24px_24px] opacity-[0.04]" />
         <div>
-          <span className="flex size-12 items-center justify-center rounded-2xl bg-linear-to-br from-amber-200 via-amber-300 to-amber-500 text-slate-950 shadow-lg shadow-amber-500/20">
+          <span className="flex size-12 items-center justify-center rounded-lg bg-linear-to-br from-[#4F72F0] to-primary text-amber-300 shadow-lg shadow-primary/20">
             <LayoutDashboardIcon className="size-6" />
           </span>
-          <p className="mt-6 text-xs font-semibold tracking-[0.25em] text-amber-300 uppercase">Store admin</p>
+          <p className="mt-6 text-xs font-semibold tracking-[0.25em] text-amber-700 uppercase">Store admin</p>
           <h2 className="mt-2 font-heading text-3xl font-semibold tracking-tight text-balance">Run your gem store from one place</h2>
         </div>
         <ul className="flex flex-col gap-3">
           {tools.map((t) => (
-            <li key={t.title} className="flex items-center gap-3 rounded-2xl bg-white/5 p-3 ring-1 ring-white/10">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
+            <li key={t.title} className="flex items-center gap-3 rounded-xl bg-white/80 p-3 shadow-sm ring-1 ring-slate-900/5">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <t.icon className="size-5" />
               </span>
               <span>
                 <span className="block text-sm font-medium">{t.title}</span>
-                <span className="block text-xs text-slate-400">{t.text}</span>
+                <span className="block text-xs text-muted-foreground">{t.text}</span>
               </span>
             </li>
           ))}
         </ul>
-        <ul className="flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-slate-400">
+        <ul className="flex flex-col gap-2 border-t border-slate-900/10 pt-6 text-xs text-muted-foreground">
           {security.map((s) => (
             <li key={s.text} className="flex items-center gap-2">
-              <s.icon className="size-3.5 text-emerald-400" /> {s.text}
+              <s.icon className="size-3.5 text-emerald-600" /> {s.text}
             </li>
           ))}
         </ul>
@@ -150,7 +150,7 @@ function AdminLogin({ onLogin }: { onLogin: () => void }) {
         <Button type="submit" size="lg" className="h-11 text-base shadow-lg shadow-primary/25" disabled={busy}>
           {busy ? <LoaderCircleIcon className="animate-spin" /> : <LogInIcon />} Sign in to dashboard
         </Button>
-        <p className="flex items-start gap-2 rounded-xl bg-muted/60 px-3 py-2.5 text-xs text-muted-foreground">
+        <p className="flex items-start gap-2 rounded-lg bg-muted/60 px-3 py-2.5 text-xs text-muted-foreground">
           <InfoIcon className="mt-0.5 size-3.5 shrink-0" /> Demo: the fields are pre-filled, just press Sign in.
         </p>
         <a href="/" className="flex items-center justify-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
@@ -171,7 +171,6 @@ function NavLinks({ active, onNavigate }: { active: AdminSection; onNavigate?: (
       label: "Catalog",
       items: [
         { key: "products", href: "/admin/products", label: "Products", icon: GemIcon, count: inventory.length },
-        { key: "new-product", href: "/admin/products/new", label: "Add product", icon: PlusCircleIcon },
       ],
     },
     {
@@ -187,19 +186,19 @@ function NavLinks({ active, onNavigate }: { active: AdminSection; onNavigate?: (
     <nav className="flex flex-col gap-6" aria-label="Admin">
       {groups.map((g) => (
         <div key={g.label} className="flex flex-col gap-1">
-          <p className="px-3 pb-1 text-[11px] font-semibold tracking-[0.2em] text-slate-500 uppercase">{g.label}</p>
+          <p className="px-3 pb-1 text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">{g.label}</p>
           {g.items.map((it) => (
             <a
               key={it.key}
               href={it.href}
               onClick={onNavigate}
               aria-current={active === it.key ? "page" : undefined}
-              className="group flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-sm text-slate-300 transition-colors hover:bg-white/5 hover:text-white aria-[current=page]:bg-white/10 aria-[current=page]:font-medium aria-[current=page]:text-white"
+              className="group flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm text-sidebar-foreground/75 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground aria-[current=page]:bg-sidebar-primary aria-[current=page]:font-medium aria-[current=page]:text-sidebar-primary-foreground"
             >
-              <it.icon className="size-4 text-slate-400 transition-colors group-hover:text-amber-300 group-aria-[current=page]:text-amber-300" />
+              <it.icon className="size-4 text-muted-foreground transition-colors group-hover:text-sidebar-foreground group-aria-[current=page]:text-amber-300" />
               <span className="flex-1">{it.label}</span>
               {it.count !== undefined && (
-                <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] text-slate-200 tabular-nums">{it.count}</span>
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-900 tabular-nums">{it.count}</span>
               )}
             </a>
           ))}
@@ -211,31 +210,27 @@ function NavLinks({ active, onNavigate }: { active: AdminSection; onNavigate?: (
 
 function Sidebar({ active, onSignOut, onNavigate }: { active: AdminSection; onSignOut: () => void; onNavigate?: () => void }) {
   return (
-    <div className="relative isolate flex h-full flex-col gap-8 overflow-hidden bg-slate-950 p-4 text-white">
-      <div className="absolute -top-24 -left-24 -z-10 size-72 rounded-full bg-blue-600/20 blur-3xl" />
+    <div className="relative isolate flex h-full flex-col gap-8 overflow-hidden border-r bg-sidebar p-4 text-sidebar-foreground">
       <a href="/admin" className="flex items-center gap-2.5 px-2 pt-2">
-        <span className="flex size-9 items-center justify-center rounded-xl bg-linear-to-br from-amber-200 via-amber-300 to-amber-500 text-slate-950">
+        <span className="flex size-9 items-center justify-center rounded-lg bg-linear-to-br from-[#4F72F0] to-primary text-amber-300">
           <GemIcon className="size-5" />
         </span>
         <span className="flex flex-col leading-none">
           <span className="font-heading font-semibold">Nuwan Gems</span>
-          <span className="mt-1 text-[10px] font-medium tracking-[0.2em] text-amber-300 uppercase">Admin</span>
+          <span className="mt-1 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">Admin</span>
         </span>
       </a>
       <div className="flex-1 overflow-y-auto">
         <NavLinks active={active} onNavigate={onNavigate} />
       </div>
-      <div className="flex flex-col gap-2 border-t border-white/10 pt-4">
-        <a href="/" className="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white">
-          <ExternalLinkIcon className="size-4 text-slate-400" /> View store
-        </a>
-        <div className="flex items-center gap-3 rounded-2xl bg-white/5 p-3 ring-1 ring-white/10">
-          <span className="flex size-9 items-center justify-center rounded-full bg-linear-to-br from-amber-200 to-amber-500 font-heading font-semibold text-slate-950">N</span>
+      <div className="flex flex-col gap-2 border-t pt-4">
+        <div className="flex items-center gap-3 rounded-xl bg-background p-3 ring-1 ring-foreground/10">
+          <span className="flex size-9 items-center justify-center rounded-full bg-primary font-heading font-semibold text-amber-300">N</span>
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate text-sm font-medium">Store owner</span>
-            <span className="truncate text-xs text-slate-400">owner@example.com</span>
+            <span className="truncate text-xs text-muted-foreground">owner@example.com</span>
           </span>
-          <Button variant="ghost" size="icon-sm" className="text-slate-400 hover:bg-white/10 hover:text-white" aria-label="Sign out" onClick={onSignOut}>
+          <Button variant="ghost" size="icon-sm" className="text-muted-foreground" aria-label="Sign out" onClick={onSignOut}>
             <LogOutIcon />
           </Button>
         </div>
@@ -321,9 +316,9 @@ export function AdminShell({
         <Sidebar active={active} onSignOut={logout} />
       </aside>
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-30 flex items-center gap-3 border-b bg-background/90 px-4 py-3 backdrop-blur sm:px-8 lg:hidden">
+        <header className="sticky top-0 z-30 flex items-center gap-3 border-b bg-background/90 px-4 py-3 backdrop-blur sm:px-8">
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-            <SheetTrigger render={<Button variant="outline" size="icon" aria-label="Open admin menu" />}>
+            <SheetTrigger render={<Button variant="outline" size="icon" className="size-10 shrink-0 lg:hidden" aria-label="Open admin menu" />}>
               <MenuIcon />
             </SheetTrigger>
             <SheetContent side="left" className="w-72 border-0 p-0">
@@ -333,7 +328,10 @@ export function AdminShell({
               <Sidebar active={active} onSignOut={logout} onNavigate={() => setMenuOpen(false)} />
             </SheetContent>
           </Sheet>
-          <span className="font-heading font-semibold">Nuwan Gems admin</span>
+          <AdminSearch className="min-w-0 flex-1 md:max-w-md" />
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            <AdminNotifications />
+          </div>
         </header>
         <main className="flex flex-col gap-6 px-4 py-6 sm:px-8 sm:py-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -358,7 +356,7 @@ export function AdminShell({
 /** Rounded section card used across the admin pages. */
 export function Panel({ title, description, action, children, className }: { title?: string; description?: string; action?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cn("min-w-0 rounded-3xl bg-card p-5 ring-1 ring-foreground/10 sm:p-6", className)}>
+    <section className={cn("min-w-0 rounded-xl bg-card p-5 ring-1 ring-foreground/10 sm:p-6", className)}>
       {(title || action) && (
         <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div>

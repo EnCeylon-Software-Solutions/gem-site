@@ -35,9 +35,9 @@ import { EmptyState } from "@/components/EmptyState";
 import { GemVisual } from "@/components/GemVisual";
 import { StripeCardForm } from "@/components/StripeCardForm";
 import { gemAlt, type Order } from "@/lib/gems";
-import { setState, usePrice, useStore, type CheckoutDetails } from "@/lib/store";
+import { convert, setState, usePrice, useStore, type CheckoutDetails } from "@/lib/store";
 
-const COUNTRIES = ["Sri Lanka", "United States", "United Kingdom", "Germany", "Switzerland", "Japan", "Australia", "United Arab Emirates", "Singapore", "Other"];
+const COUNTRIES = ["Singapore", "United Kingdom", "Canada", "United States", "Australia", "Germany", "Switzerland", "Japan", "United Arab Emirates", "Madagascar", "Other"];
 
 /** Numbered checkout section card. */
 function Section({
@@ -54,9 +54,9 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-3xl bg-card p-5 ring-1 ring-foreground/10 sm:p-7">
+    <section className="rounded-xl bg-card p-5 ring-1 ring-foreground/10 sm:p-7">
       <div className="mb-6 flex items-center gap-4">
-        <span className="relative flex size-11 shrink-0 items-center justify-center rounded-2xl bg-slate-950 text-amber-300">
+        <span className="relative flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
           <Icon className="size-5" />
           <span className="absolute -top-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground ring-2 ring-card">
             {n}
@@ -93,7 +93,7 @@ const blankDetails: CheckoutDetails = {
   address: "",
   city: "",
   postcode: "",
-  country: "Sri Lanka",
+  country: "Singapore",
 };
 
 function NothingToCheckOut() {
@@ -116,9 +116,9 @@ function NothingToCheckOut() {
 function SignInRequired() {
   const next = encodeURIComponent("/checkout");
   return (
-    <div className="relative isolate mx-auto flex max-w-lg flex-col items-center gap-4 overflow-hidden rounded-3xl bg-card px-6 py-14 text-center shadow-xl shadow-slate-950/5 ring-1 ring-foreground/10">
+    <div className="relative isolate mx-auto flex max-w-lg flex-col items-center gap-4 overflow-hidden rounded-xl bg-card px-6 py-14 text-center shadow-xl shadow-slate-900/5 ring-1 ring-foreground/10">
       <div className="absolute -top-24 left-1/2 -z-10 size-64 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
-      <span className="flex size-16 items-center justify-center rounded-2xl bg-slate-950 text-amber-300 shadow-xl">
+      <span className="flex size-16 items-center justify-center rounded-lg bg-primary text-amber-300 shadow-xl shadow-primary/20">
         <LockIcon className="size-7" />
       </span>
       <h2 className="font-heading text-2xl font-semibold">Sign in to check out</h2>
@@ -192,7 +192,7 @@ export function CheckoutPage() {
             </IconField>
             <div className="sm:col-span-2">
               <IconField id="phone" label="Phone / WhatsApp" icon={<PhoneIcon />}>
-                <Input id="phone" type="tel" autoComplete="tel" className="h-11 pl-9" placeholder="+94 77 123 4567" value={form.phone} onChange={(e) => set({ phone: e.target.value })} />
+                <Input id="phone" type="tel" autoComplete="tel" className="h-11 pl-9" placeholder="+65 8123 4567" value={form.phone} onChange={(e) => set({ phone: e.target.value })} />
               </IconField>
             </div>
           </div>
@@ -202,16 +202,16 @@ export function CheckoutPage() {
           <RadioGroup value={delivery} onValueChange={(v) => set({ delivery: v as CheckoutDetails["delivery"] })} className="grid gap-3 sm:grid-cols-2">
             {[
               { value: "courier", icon: TruckIcon, title: "Insured courier", text: "DHL / FedEx, 3–6 working days worldwide" },
-              { value: "pickup", icon: StoreIcon, title: "Showroom pickup", text: "Collect in Ratnapura with photo ID" },
+              { value: "pickup", icon: StoreIcon, title: "Showroom pickup", text: "Collect in Antananarivo with photo ID" },
             ]
               .filter((o) => (o.value === "courier" ? settings.courier : settings.pickup))
               .map((o) => (
               <Label
                 key={o.value}
-                className="relative cursor-pointer items-start gap-3 rounded-2xl p-4 font-normal ring-1 ring-foreground/10 transition hover:bg-muted/50 has-data-checked:bg-primary/5 has-data-checked:ring-2 has-data-checked:ring-primary"
+                className="relative cursor-pointer items-start gap-3 rounded-lg p-4 font-normal ring-1 ring-foreground/10 transition hover:bg-muted/50 has-data-checked:bg-primary/5 has-data-checked:ring-2 has-data-checked:ring-primary"
               >
                 <RadioGroupItem value={o.value} className="absolute top-4 right-4" />
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                   <o.icon className="size-5" />
                 </span>
                 <span className="flex flex-col gap-1 pr-6">
@@ -257,13 +257,13 @@ export function CheckoutPage() {
               </div>
             </div>
           ) : (
-            <div className="mt-6 flex items-start gap-4 rounded-2xl bg-muted/50 p-5 ring-1 ring-foreground/5">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-amber-300">
+            <div className="mt-6 flex items-start gap-4 rounded-lg bg-muted/50 p-5 ring-1 ring-foreground/5">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <MapPinIcon className="size-5" />
               </span>
               <div className="text-sm">
                 <p className="font-medium">Nuwan Gems showroom</p>
-                <p className="text-muted-foreground">Main Street, Ratnapura, Sri Lanka</p>
+                <p className="text-muted-foreground">Main Street, Antananarivo, Madagascar</p>
                 <p className="mt-2 flex items-center gap-1.5 text-muted-foreground">
                   <ClockIcon className="size-3.5" /> Mon–Sat, 9:00–17:00. We'll message you when it's ready.
                 </p>
@@ -272,9 +272,9 @@ export function CheckoutPage() {
           )}
         </Section>
 
-        <Section n={3} icon={CreditCardIcon} title="Payment" description="International Visa and Mastercard, charged in USD or LKR.">
-          <div className="flex flex-col gap-4 rounded-2xl bg-slate-950 p-5 text-sm text-slate-300 sm:flex-row sm:items-center">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
+        <Section n={3} icon={CreditCardIcon} title="Payment" description="International Visa and Mastercard, charged in USD, SGD, GBP or CAD.">
+          <div className="flex flex-col gap-4 rounded-xl bg-linear-to-br from-slate-50 to-blue-50/70 ring-1 ring-slate-900/5 p-5 text-sm text-muted-foreground sm:flex-row sm:items-center">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-primary shadow-sm ring-1 ring-slate-900/5">
               <LockIcon className="size-5" />
             </span>
             <p className="flex-1">
@@ -282,7 +282,7 @@ export function CheckoutPage() {
             </p>
             <span className="flex shrink-0 gap-1.5">
               {["Visa", "Mastercard"].map((c) => (
-                <span key={c} className="rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs font-semibold text-white">
+                <span key={c} className="rounded-md border bg-white px-2 py-1 text-xs font-semibold text-foreground">
                   {c}
                 </span>
               ))}
@@ -291,15 +291,14 @@ export function CheckoutPage() {
         </Section>
       </div>
 
-      <Card className="gap-0 overflow-hidden rounded-3xl py-0 shadow-xl shadow-slate-950/5 lg:sticky lg:top-28">
-        <CardHeader className="relative isolate overflow-hidden bg-slate-950 py-5 text-white">
-          <div className="absolute -top-16 -right-10 -z-10 size-40 rounded-full bg-blue-600/40 blur-3xl" />
-          <CardTitle className="text-lg text-white">Order summary</CardTitle>
+      <Card className="gap-0 overflow-hidden py-0 shadow-xl shadow-slate-900/5 lg:sticky lg:top-28">
+        <CardHeader className="border-b bg-muted/60 py-5">
+          <CardTitle className="text-lg">Order summary</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-3 py-5">
           {items.map((g) => (
             <div key={g.slug} className="flex items-center gap-3">
-              <GemVisual tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-14 shrink-0 rounded-xl" />
+              <GemVisual tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-14 shrink-0 rounded-lg" />
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate font-medium">{g.name}</span>
                 <span className="text-xs text-muted-foreground">
@@ -345,7 +344,7 @@ export function PaymentPage() {
   const inventory = useStore((s) => s.inventory);
   const user = useStore((s) => s.user);
   const currency = useStore((s) => s.currency);
-  const rate = useStore((s) => s.rate);
+  const rates = useStore((s) => s.rates);
   const details = useStore((s) => s.checkout);
   const price = usePrice();
   const items = inventory.filter((g) => cart.includes(g.slug));
@@ -377,7 +376,7 @@ export function PaymentPage() {
       date: new Date().toISOString().slice(0, 10),
       customer: details.name,
       email: details.email,
-      country: details.delivery === "pickup" ? "Sri Lanka" : details.country,
+      country: details.delivery === "pickup" ? "Madagascar" : details.country,
       items: items.map((g) => ({ slug: g.slug, name: `${g.name} ${g.carat} ct`, priceUsd: g.priceUsd })),
       totalUsd: total,
       currency,
@@ -401,14 +400,14 @@ export function PaymentPage() {
       <CheckoutSteps current={2} />
       <div className="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
         <Section n={3} icon={CreditCardIcon} title="Card details" description="Entered in Stripe's secure form. Your card never touches our servers.">
-          <div className="mb-6 flex items-center justify-between rounded-2xl bg-slate-950 px-5 py-4 text-white">
-            <span className="flex items-center gap-2 text-sm text-slate-300">
-              <LockIcon className="size-4 text-amber-300" /> Amount due
+          <div className="mb-6 flex items-center justify-between rounded-xl bg-linear-to-br from-slate-50 to-blue-50/70 ring-1 ring-slate-900/5 px-5 py-4">
+            <span className="flex items-center gap-2 text-sm text-muted-foreground">
+              <LockIcon className="size-4 text-primary" /> Amount due
             </span>
             <span className="font-heading text-2xl font-semibold">{price(total)}</span>
           </div>
           <StripeCardForm
-            amount={currency === "LKR" ? total * rate : total}
+            amount={convert(total, currency, rates)}
             currency={currency}
             payLabel={`Pay ${price(total)}`}
             cancelLabel="Back to details"
@@ -417,15 +416,14 @@ export function PaymentPage() {
           />
         </Section>
 
-        <Card className="gap-0 overflow-hidden rounded-3xl py-0 shadow-xl shadow-slate-950/5 lg:sticky lg:top-28">
-          <CardHeader className="relative isolate overflow-hidden bg-slate-950 py-5 text-white">
-            <div className="absolute -top-16 -right-10 -z-10 size-40 rounded-full bg-blue-600/40 blur-3xl" />
-            <CardTitle className="text-lg text-white">Order summary</CardTitle>
+        <Card className="gap-0 overflow-hidden py-0 shadow-xl shadow-slate-900/5 lg:sticky lg:top-28">
+          <CardHeader className="border-b bg-muted/60 py-5">
+            <CardTitle className="text-lg">Order summary</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-3 py-5">
             {items.map((g) => (
               <div key={g.slug} className="flex items-center gap-3">
-                <GemVisual tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-14 shrink-0 rounded-xl" />
+                <GemVisual tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-14 shrink-0 rounded-lg" />
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate font-medium">{g.name}</span>
                   <span className="text-xs text-muted-foreground">
@@ -436,8 +434,8 @@ export function PaymentPage() {
               </div>
             ))}
             <Separator className="my-2" />
-            <div className="flex items-start gap-3 rounded-2xl bg-muted/50 p-4 text-sm">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <div className="flex items-start gap-3 rounded-lg bg-muted/50 p-4 text-sm">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 {details.delivery === "courier" ? <TruckIcon className="size-4" /> : <StoreIcon className="size-4" />}
               </span>
               <div className="min-w-0 flex-1">
@@ -448,7 +446,7 @@ export function PaymentPage() {
                     {details.address}, {details.city} {details.postcode}, {details.country}
                   </p>
                 ) : (
-                  <p className="text-muted-foreground">Main Street, Ratnapura, Sri Lanka</p>
+                  <p className="text-muted-foreground">Main Street, Antananarivo, Madagascar</p>
                 )}
                 <p className="mt-1 truncate text-muted-foreground">{details.email}</p>
               </div>

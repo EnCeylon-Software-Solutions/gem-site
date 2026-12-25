@@ -66,7 +66,6 @@ const jsonLd = {
 
 <Layout title={title} description={description} jsonLd={jsonLd}>
   <section class="relative isolate overflow-hidden bg-linear-to-b from-muted/70 via-muted/20 to-background">
-    <div class:list={["absolute -top-40 left-1/4 -z-10 size-[32rem] rounded-full bg-linear-to-br opacity-15 blur-3xl", gem.tone]}></div>
     <div class="mx-auto max-w-7xl px-4 pt-8 pb-16 sm:px-6">
       <Breadcrumb className="mb-8">
         <BreadcrumbList>
@@ -98,8 +97,8 @@ const jsonLd = {
               {gem.treatment === "Unheated" && !gem.name.startsWith("Unheated") ? "Unheated " : ""}{gem.name}
             </h1>
             <div class="flex flex-wrap gap-2">
-              <Badge className="h-7 gap-1.5 bg-slate-950 px-3 text-white"><BadgeCheckIcon className="text-amber-300" /> {c.lab} certified</Badge>
-              <Badge className={gem.treatment === "Unheated" ? "h-7 bg-amber-300 px-3 text-slate-950" : "h-7 px-3"} variant={gem.treatment === "Unheated" ? "default" : "outline"}>
+              <Badge className="h-7 gap-1.5 bg-primary px-3 text-primary-foreground"><BadgeCheckIcon className="text-amber-300" /> {c.lab} certified</Badge>
+              <Badge className={gem.treatment === "Unheated" ? "h-7 bg-amber-100 px-3 text-amber-900" : "h-7 px-3"} variant={gem.treatment === "Unheated" ? "default" : "outline"}>
                 {gem.treatment}
               </Badge>
               <Badge variant="outline" className="h-7 px-3">Natural · {gem.origin.split(",")[1]?.trim()}</Badge>
@@ -110,7 +109,7 @@ const jsonLd = {
           <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {
               keySpecs.map((k) => (
-                <div class="flex flex-col gap-2 rounded-2xl bg-card p-4 ring-1 ring-foreground/10">
+                <div class="flex flex-col gap-2 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
                   <span class="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
                     <k.icon className="size-4" />
                   </span>
@@ -134,14 +133,14 @@ const jsonLd = {
         <h2 class="mb-6 font-heading text-3xl font-semibold tracking-tight">About this gem</h2>
         <GemInfoTabs client:visible gem={gem} specs={specs} />
       </div>
-      <aside class="relative isolate h-fit overflow-hidden rounded-3xl bg-slate-950 p-6 text-white lg:mt-20">
-        <div class="absolute -right-16 -bottom-16 -z-10 size-48 rounded-full bg-emerald-500/20 blur-3xl"></div>
-        <span class="flex size-11 items-center justify-center rounded-2xl bg-white/10 text-amber-300">
+      <aside class="relative isolate h-fit overflow-hidden rounded-xl bg-linear-to-br from-slate-50 to-blue-50/70 ring-1 ring-slate-900/5 p-6 lg:mt-20">
+        <div class="absolute -right-16 -bottom-16 -z-10 size-48 rounded-full bg-emerald-200/40 blur-3xl"></div>
+        <span class="flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
           <MessageCircleIcon className="size-5" />
         </span>
         <p class="mt-4 font-heading text-xl font-semibold">Questions about this gem?</p>
-        <p class="mt-2 text-sm text-slate-400">Ask for more photos, a video in daylight, or help with sizing. We usually reply within the hour.</p>
-        <a href="/contact" class={cn(buttonVariants({ size: "lg", className: "mt-5 h-11 w-full bg-amber-300 text-slate-950 hover:bg-amber-200" }))}>
+        <p class="mt-2 text-sm text-muted-foreground">Ask for more photos, a video in daylight, or help with sizing. We usually reply within the hour.</p>
+        <a href="/contact" class={cn(buttonVariants({ size: "lg", className: "mt-5 h-11 w-full" }))}>
           Contact us
         </a>
       </aside>

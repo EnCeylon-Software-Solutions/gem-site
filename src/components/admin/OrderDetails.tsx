@@ -38,7 +38,7 @@ const steps: { status: OrderStatus; label: string; icon: React.ComponentType<{ c
 export function OrderDetails() {
   const orders = useStore((s) => s.orders);
   const inventory = useStore((s) => s.inventory);
-  const rate = useStore((s) => s.rate);
+  const rates = useStore((s) => s.rates);
   const [id, setId] = useState<string | null | undefined>(undefined);
   const [status, setStatus] = useState<OrderStatus>("paid");
   const [tracking, setTracking] = useState("");
@@ -75,7 +75,7 @@ export function OrderDetails() {
     setState((s) => ({ orders: s.orders.map((o) => (o.id === order.id ? { ...o, status, tracking } : o)) }));
     toast.success(`${order.id} updated`, { description: `${order.customer} has been emailed the new status (demo).` });
   };
-  const paidIn = order.currency === "LKR" ? formatPrice(order.totalUsd, "LKR", rate) : usd(order.totalUsd);
+  const paidIn = order.currency === "USD" ? usd(order.totalUsd) : formatPrice(order.totalUsd, order.currency, rates);
 
   return (
     <AdminShell
@@ -107,7 +107,7 @@ export function OrderDetails() {
                     <span
                       className={cn(
                         "relative flex size-10 items-center justify-center rounded-full ring-4 ring-card transition",
-                        i === current ? "bg-slate-950 text-amber-300" : done ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
+                        i === current ? "bg-primary text-amber-300 ring-4 ring-primary/15" : done ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
                       )}
                     >
                       <s.icon className="size-4" />
@@ -156,9 +156,9 @@ export function OrderDetails() {
                 return (
                   <div key={it.slug} className="flex items-center gap-4 py-3 first:pt-0 last:pb-0">
                     {gem ? (
-                      <GemVisual tone={gem.tone} cut={gem.cut} label={gemAlt(gem)} className="size-16 shrink-0 rounded-2xl" />
+                      <GemVisual tone={gem.tone} cut={gem.cut} label={gemAlt(gem)} className="size-16 shrink-0 rounded-lg" />
                     ) : (
-                      <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+                      <span className="flex size-16 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                         <PackageIcon className="size-5" />
                       </span>
                     )}
@@ -181,7 +181,7 @@ export function OrderDetails() {
         <div className="flex flex-col gap-6">
           <Panel title="Customer">
             <div className="flex items-center gap-3">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-linear-to-br from-amber-200 to-amber-500 font-heading text-lg font-semibold text-slate-950">
+              <span className="flex size-12 items-center justify-center rounded-lg bg-primary font-heading text-lg font-semibold text-amber-300">
                 {order.customer.charAt(0)}
               </span>
               <div className="min-w-0">
@@ -205,14 +205,14 @@ export function OrderDetails() {
 
           <Panel title="Delivery">
             <div className="flex items-start gap-3 text-sm">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 {order.delivery === "pickup" ? <StoreIcon className="size-5" /> : <TruckIcon className="size-5" />}
               </span>
               <div>
                 <p className="font-medium">{order.delivery === "pickup" ? "Showroom pickup" : "Insured courier"}</p>
                 <p className="flex items-start gap-1 text-muted-foreground">
                   <MapPinIcon className="mt-0.5 size-3.5 shrink-0" />
-                  {order.delivery === "pickup" ? "Ratnapura showroom" : order.address ? `${order.address}, ${order.country}` : "Address not provided"}
+                  {order.delivery === "pickup" ? "Antananarivo showroom" : order.address ? `${order.address}, ${order.country}` : "Address not provided"}
                 </p>
                 {order.tracking && <p className="mt-2 rounded-lg bg-muted px-2 py-1 font-mono text-xs">{order.tracking}</p>}
               </div>
@@ -234,11 +234,11 @@ export function OrderDetails() {
                 <span className="font-medium">Total</span>
                 <span className="font-heading text-2xl font-semibold tabular-nums">{usd(order.totalUsd)}</span>
               </div>
-              <div className="mt-3 flex items-center gap-3 rounded-2xl bg-slate-950 p-3 text-white">
-                <CreditCardIcon className="size-5 text-amber-300" />
+              <div className="mt-3 flex items-center gap-3 rounded-xl bg-linear-to-br from-slate-50 to-blue-50/70 ring-1 ring-slate-900/5 p-3">
+                <CreditCardIcon className="size-5 text-primary" />
                 <span className="flex-1">
                   <span className="block text-sm font-medium">{order.status === "pending" ? "Awaiting payment" : "Paid by card"}</span>
-                  <span className="block text-xs text-slate-400">Charged {paidIn} via Stripe</span>
+                  <span className="block text-xs text-muted-foreground">Charged {paidIn} via Stripe</span>
                 </span>
               </div>
             </div>

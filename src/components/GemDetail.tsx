@@ -43,7 +43,7 @@ export function GemGallery({ gem }: { gem: Gem }) {
       <Dialog onOpenChange={() => setZoomed(false)}>
         <DialogTrigger
           render={
-            <button className="group relative cursor-zoom-in overflow-hidden rounded-3xl shadow-xl shadow-slate-950/5 ring-1 ring-foreground/10 outline-none focus-visible:ring-3 focus-visible:ring-ring/50" />
+            <button className="group relative cursor-zoom-in overflow-hidden rounded-xl shadow-xl shadow-slate-900/5 ring-1 ring-foreground/10 outline-none focus-visible:ring-3 focus-visible:ring-ring/50" />
           }
         >
           <GemVisual tone={gem.tone} cut={gem.cut} label={alt} className={views[view].className} />
@@ -58,7 +58,7 @@ export function GemGallery({ gem }: { gem: Gem }) {
           </DialogHeader>
           <button
             onClick={() => setZoomed((z) => !z)}
-            className={cn("overflow-hidden rounded-xl outline-none", zoomed ? "cursor-zoom-out" : "cursor-zoom-in")}
+            className={cn("overflow-hidden rounded-lg outline-none", zoomed ? "cursor-zoom-out" : "cursor-zoom-in")}
           >
             <GemVisual
               tone={gem.tone}
@@ -75,7 +75,7 @@ export function GemGallery({ gem }: { gem: Gem }) {
             key={v.label}
             onClick={() => setView(i)}
             aria-pressed={view === i}
-            className="cursor-pointer overflow-hidden rounded-2xl bg-card text-xs font-medium text-muted-foreground ring-1 ring-foreground/10 transition outline-none hover:-translate-y-0.5 hover:shadow-md aria-pressed:text-primary aria-pressed:ring-2 aria-pressed:ring-primary focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="cursor-pointer overflow-hidden rounded-lg bg-card text-xs font-medium text-muted-foreground ring-1 ring-foreground/10 transition outline-none hover:-translate-y-0.5 hover:shadow-md aria-pressed:text-primary aria-pressed:ring-2 aria-pressed:ring-primary focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <GemVisual tone={gem.tone} cut={gem.cut} label={`${alt}, ${v.label.toLowerCase()} view`} className={v.className} />
             <span className="block py-1.5">{v.label}</span>
@@ -91,12 +91,12 @@ export function GemBuyBox({ gem: seed }: { gem: Gem }) {
   const inventory = useStore((s) => s.inventory);
   const cart = useStore((s) => s.cart);
   const currency = useStore((s) => s.currency);
-  const rate = useStore((s) => s.rate);
+  const rates = useStore((s) => s.rates);
   const price = usePrice();
   const gem = inventory.find((g) => g.slug === seed.slug) ?? seed;
   const inCart = cart.includes(gem.slug);
   const status = statusDot[gem.status];
-  const other = formatPrice(gem.priceUsd, currency === "USD" ? "LKR" : "USD", rate);
+  const other = formatPrice(gem.priceUsd, "USD", rates);
   const enquiry = encodeURIComponent(`Hello, I'm interested in the ${gem.name} ${gem.carat} ct (${gem.certificate.lab} ${gem.certificate.number}).`);
   const trust = [
     { icon: BadgeCheckIcon, label: "Lab certified" },
@@ -105,8 +105,7 @@ export function GemBuyBox({ gem: seed }: { gem: Gem }) {
   ];
 
   return (
-    <div className="relative isolate overflow-hidden rounded-3xl bg-card p-5 shadow-xl shadow-slate-950/5 ring-1 ring-foreground/10 sm:p-7">
-      <div className={cn("absolute -top-20 -right-20 -z-10 size-56 rounded-full bg-linear-to-br opacity-20 blur-3xl", gem.tone)} />
+    <div className="relative isolate overflow-hidden rounded-xl bg-card p-5 shadow-xl shadow-slate-900/5 ring-1 ring-foreground/10 sm:p-7">
       <div className="flex items-center justify-between gap-3">
         <span className="text-xs font-semibold tracking-[0.2em] text-muted-foreground uppercase">Price</span>
         <span className="flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-xs font-medium">
@@ -121,7 +120,7 @@ export function GemBuyBox({ gem: seed }: { gem: Gem }) {
         {price(gem.priceUsd)}
       </p>
       <p className="mt-1 text-sm text-muted-foreground">
-        ≈ {other} · includes certificate and insured delivery
+        {currency !== "USD" && <>≈ {other} · </>}includes certificate and insured delivery
       </p>
 
       <div className="mt-6 flex flex-col gap-3">
@@ -150,7 +149,7 @@ export function GemBuyBox({ gem: seed }: { gem: Gem }) {
         )}
         <div className="grid grid-cols-2 gap-3">
           <a
-            href={`https://wa.me/94770000000?text=${enquiry}`}
+            href={`https://wa.me/261340000000?text=${enquiry}`}
             className={cn(buttonVariants({ variant: "outline", size: "lg", className: "h-11 hover:border-emerald-500/40 hover:bg-emerald-500/5 hover:text-emerald-700" }))}
           >
             <WhatsAppIcon className="size-5" /> WhatsApp
@@ -168,7 +167,7 @@ export function GemBuyBox({ gem: seed }: { gem: Gem }) {
       <ul className="grid grid-cols-3 gap-2 text-center">
         {trust.map((t) => (
           <li key={t.label} className="flex flex-col items-center gap-1.5 text-xs text-muted-foreground">
-            <span className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <span className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <t.icon className="size-4" />
             </span>
             {t.label}
@@ -183,16 +182,16 @@ export function GemBuyBox({ gem: seed }: { gem: Gem }) {
 export function GemInfoTabs({ gem, specs }: { gem: Gem; specs: [string, string][] }) {
   const c = gem.certificate;
   const trigger =
-    "h-10 cursor-pointer gap-2 rounded-lg px-3 text-sm text-muted-foreground hover:text-foreground data-active:bg-slate-950 data-active:text-white data-active:shadow-md data-active:hover:text-white data-active:[&_svg]:text-amber-300";
+    "h-10 cursor-pointer gap-2 px-3 text-sm text-muted-foreground hover:text-foreground data-active:bg-primary data-active:text-primary-foreground data-active:shadow-md data-active:hover:text-primary-foreground data-active:[&_svg]:text-amber-300";
   const shipping = [
     { icon: TruckIcon, title: "Insured worldwide delivery", text: "Tracked DHL or FedEx, 3–6 working days. Fully insured until it reaches you." },
-    { icon: StoreIcon, title: "Showroom pickup", text: "Collect free from our Ratnapura showroom with photo ID." },
+    { icon: StoreIcon, title: "Showroom pickup", text: "Collect free from our Antananarivo showroom with photo ID." },
     { icon: PackageCheckIcon, title: "Packed with its certificate", text: "Every gem ships in a sealed gem box with the original lab report." },
     { icon: RotateCcwIcon, title: "Returns", text: "The owner's returns policy goes here (placeholder text for the demo)." },
   ];
   return (
     <Tabs defaultValue="specs" className="gap-4">
-      <TabsList className="w-full justify-start overflow-x-auto rounded-xl bg-muted/70 p-1 ring-1 ring-foreground/5 group-data-horizontal/tabs:h-12">
+      <TabsList className="w-full justify-start overflow-x-auto bg-muted/70 p-1 ring-1 ring-foreground/5 group-data-horizontal/tabs:h-12">
         <TabsTrigger value="specs" className={trigger}>
           <ListIcon /> Specifications
         </TabsTrigger>
@@ -205,7 +204,7 @@ export function GemInfoTabs({ gem, specs }: { gem: Gem; specs: [string, string][
       </TabsList>
 
       <TabsContent value="specs" keepMounted className="data-hidden:hidden">
-        <div className="overflow-hidden rounded-2xl ring-1 ring-foreground/10">
+        <div className="overflow-hidden rounded-xl ring-1 ring-foreground/10">
           <dl className="grid sm:grid-cols-2">
             {specs.map(([k, v], i) => (
               <div key={k} className={cn("flex flex-col gap-0.5 border-b px-4 py-3", i % 4 < 2 ? "bg-muted/40" : "bg-card")}>
@@ -218,15 +217,15 @@ export function GemInfoTabs({ gem, specs }: { gem: Gem; specs: [string, string][
       </TabsContent>
 
       <TabsContent value="certificate" keepMounted className="data-hidden:hidden">
-        <div className="relative isolate overflow-hidden rounded-2xl bg-slate-950 p-6 text-white">
-          <div className="absolute -top-16 -right-16 -z-10 size-48 rounded-full bg-blue-600/30 blur-3xl" />
+        <div className="relative isolate overflow-hidden rounded-xl bg-linear-to-br from-slate-50 to-blue-50/70 ring-1 ring-slate-900/5 p-6">
+          <div className="absolute -top-16 -right-16 -z-10 size-48 rounded-full bg-blue-200/50 blur-3xl" />
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-amber-300 text-slate-950">
+              <span className="flex size-12 items-center justify-center rounded-lg bg-primary text-amber-300">
                 <BadgeCheckIcon className="size-6" />
               </span>
               <div>
-                <p className="text-xs font-semibold tracking-[0.2em] text-amber-300 uppercase">{c.lab} gemstone report</p>
+                <p className="text-xs font-semibold tracking-[0.2em] text-amber-700 uppercase">{c.lab} gemstone report</p>
                 <p className="font-heading text-xl font-semibold">{c.number}</p>
               </div>
             </div>
@@ -240,20 +239,20 @@ export function GemInfoTabs({ gem, specs }: { gem: Gem; specs: [string, string][
               ["Treatment", gem.treatment],
             ].map(([k, v]) => (
               <div key={k}>
-                <dt className="text-slate-400">{k}</dt>
+                <dt className="text-muted-foreground">{k}</dt>
                 <dd className="font-medium">{v}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-6 text-xs text-slate-400">Verify report {c.number} on the {c.lab} website.</p>
+          <p className="mt-6 text-xs text-muted-foreground">Verify report {c.number} on the {c.lab} website.</p>
         </div>
       </TabsContent>
 
       <TabsContent value="shipping" keepMounted className="data-hidden:hidden">
         <div className="grid gap-3 sm:grid-cols-2">
           {shipping.map((s) => (
-            <div key={s.title} className="flex gap-3 rounded-2xl p-4 ring-1 ring-foreground/10">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <div key={s.title} className="flex gap-3 rounded-lg p-4 ring-1 ring-foreground/10">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <s.icon className="size-5" />
               </span>
               <div>
@@ -284,7 +283,7 @@ export function CertificateViewer({ gem }: { gem: Gem }) {
   ];
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white" />}>
+      <DialogTrigger render={<Button variant="outline" className="bg-background" />}>
         <FileTextIcon /> View certificate PDF
       </DialogTrigger>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">

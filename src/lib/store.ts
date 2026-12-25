@@ -5,7 +5,19 @@ import { gems as seedGems, sampleOrders, type Gem, type Order } from "@/lib/gems
  * Demo store shared by every React island on the site.
  * In production these values come from the Spring Boot API; here they live in localStorage.
  */
-export type Currency = "USD" | "LKR";
+export const CURRENCIES = ["USD", "SGD", "GBP", "CAD"] as const;
+export type Currency = (typeof CURRENCIES)[number];
+
+/** Display details for each currency. Symbols are distinct so S$, C$ and US$ are never confused. */
+export const CURRENCY_INFO: Record<Currency, { name: string; symbol: string }> = {
+  USD: { name: "US dollar", symbol: "US$" },
+  SGD: { name: "Singapore dollar", symbol: "S$" },
+  GBP: { name: "British pound", symbol: "£" },
+  CAD: { name: "Canadian dollar", symbol: "C$" },
+};
+
+/** Units of each currency per 1 USD. */
+export type Rates = Record<Exclude<Currency, "USD">, number>;
 
 /** Details entered on /checkout, used by /payment to place the order. */
 export type CheckoutDetails = {
@@ -33,8 +45,8 @@ export type StoreSettings = {
 export const defaultSettings: StoreSettings = {
   storeName: "Nuwan Gems",
   email: "hello@example.com",
-  whatsapp: "+94 77 000 0000",
-  showroom: "Main Street, Ratnapura, Sri Lanka",
+  whatsapp: "+261 34 00 000 00",
+  showroom: "Main Street, Antananarivo, Madagascar",
   courier: true,
   pickup: true,
   idleMinutes: 15,
@@ -42,27 +54,30 @@ export const defaultSettings: StoreSettings = {
 
 type State = {
   currency: Currency;
-  /** LKR per 1 USD — set by the owner in the admin dashboard. */
-  rate: number;
+  /** Exchange rates per 1 USD — set by the owner in the admin dashboard. */
+  rates: Rates;
   cart: string[];
   inventory: Gem[];
   orders: Order[];
   user: { name: string; email: string } | null;
   checkout: CheckoutDetails | null;
   settings: StoreSettings;
+  /** Admin notification ids the owner has already read. */
+  readNotifications: string[];
 };
 
-const KEY = "gem-demo-v1";
+const KEY = "gem-demo-v2";
 
 const defaults: State = {
   currency: "USD",
-  rate: 300,
+  rates: { SGD: 1.35, GBP: 0.79, CAD: 1.37 },
   cart: [],
   inventory: seedGems,
   orders: sampleOrders,
   user: null,
   checkout: null,
   settings: defaultSettings,
+  readNotifications: [],
 };
 
 let state: State = defaults;
@@ -74,7 +89,16 @@ function load() {
   loaded = true;
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) state = { ...defaults, ...JSON.parse(raw) };
+    if (raw) {
+      const saved = JSON.parse(raw);
+      state = {
+        ...defaults,
+        ...saved,
+        // Saved data may predate the current currency list.
+        currency: CURRENCIES.includes(saved.currency) ? saved.currency : defaults.currency,
+        rates: { ...defaults.rates, ...saved.rates },
+      };
+    }
   } catch {
     state = defaults;
   }
@@ -115,18 +139,20 @@ export function useStore<T>(select: (s: State) => T): T {
   );
 }
 
-export function formatPrice(usd: number, currency: Currency, rate: number) {
-  if (currency === "LKR") {
-    return `LKR ${Math.round(usd * rate).toLocaleString("en-US")}`;
-  }
-  return usd.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+/** Converts a USD amount into the given currency. */
+export function convert(usd: number, currency: Currency, rates: Rates) {
+  return currency === "USD" ? usd : usd * rates[currency];
+}
+
+export function formatPrice(usd: number, currency: Currency, rates: Rates) {
+  return `${CURRENCY_INFO[currency].symbol}${Math.round(convert(usd, currency, rates)).toLocaleString("en-US")}`;
 }
 
 /** Hook returning a formatter bound to the customer's chosen currency. */
 export function usePrice() {
   const currency = useStore((s) => s.currency);
-  const rate = useStore((s) => s.rate);
-  return (usd: number) => formatPrice(usd, currency, rate);
+  const rates = useStore((s) => s.rates);
+  return (usd: number) => formatPrice(usd, currency, rates);
 }
 
 export const addToCart = (slug: string) =>

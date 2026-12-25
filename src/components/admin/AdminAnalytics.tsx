@@ -30,10 +30,10 @@ function Kpi({
 }) {
   const up = (change ?? 0) >= 0;
   return (
-    <div className="flex flex-col gap-3 rounded-3xl bg-card p-5 ring-1 ring-foreground/10">
+    <div className="flex flex-col gap-3 rounded-xl bg-card p-5 ring-1 ring-foreground/10">
       <div className="flex items-center justify-between">
         <span className="text-sm text-muted-foreground">{label}</span>
-        <span className={cn("flex size-9 items-center justify-center rounded-xl", tint)}>
+        <span className={cn("flex size-9 items-center justify-center rounded-lg", tint)}>
           <Icon className="size-4" />
         </span>
       </div>
@@ -80,18 +80,18 @@ export function AdminAnalytics() {
       {toShip.length > 0 && (
         <a
           href="/admin/orders?status=paid"
-          className="group flex cursor-pointer flex-wrap items-center gap-4 rounded-3xl bg-slate-950 p-5 text-white transition hover:shadow-xl"
+          className="group flex cursor-pointer flex-wrap items-center gap-4 rounded-xl bg-amber-50 p-5 ring-1 ring-amber-200 transition hover:shadow-xl hover:shadow-amber-900/5"
         >
-          <span className="flex size-11 items-center justify-center rounded-2xl bg-amber-300 text-slate-950">
+          <span className="flex size-11 items-center justify-center rounded-lg bg-amber-100 text-amber-800">
             <TruckIcon className="size-5" />
           </span>
           <span className="flex-1">
             <span className="block font-medium">
               {toShip.length} order{toShip.length > 1 ? "s" : ""} waiting to ship
             </span>
-            <span className="block text-sm text-slate-400">Paid or packed, but not handed to the courier yet.</span>
+            <span className="block text-sm text-muted-foreground">Paid or packed, but not handed to the courier yet.</span>
           </span>
-          <span className="flex items-center gap-1 text-sm font-medium text-amber-300">
+          <span className="flex items-center gap-1 text-sm font-medium text-amber-800">
             Review orders <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
           </span>
         </a>

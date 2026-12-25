@@ -80,7 +80,7 @@ const slugify = (g: Gem) => `${g.name}-${g.carat}ct`.toLowerCase().replace(/[^a-
 /** Add a new product (/admin/products/new) or edit one (/admin/products/edit?slug=...). */
 export function ProductFormPage({ mode }: { mode: "new" | "edit" }) {
   const inventory = useStore((s) => s.inventory);
-  const rate = useStore((s) => s.rate);
+  const rates = useStore((s) => s.rates);
   const [g, setG] = useState<Gem>(blank);
   const [slug, setSlug] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(mode === "new");
@@ -133,7 +133,7 @@ export function ProductFormPage({ mode }: { mode: "new" | "edit" }) {
 
   return (
     <AdminShell
-      active={mode === "new" ? "new-product" : "products"}
+      active="products"
       title={mode === "new" ? "Add product" : `Edit ${existing?.name ?? "product"}`}
       description={mode === "new" ? "Fill in the details buyers search for. Required fields are marked *." : "Update the listing. Changes show on the storefront straight away."}
       back={{ href: "/admin/products", label: "Products" }}
@@ -143,7 +143,7 @@ export function ProductFormPage({ mode }: { mode: "new" | "edit" }) {
           <Panel title="Basic information" description="Shown as the title and description on the gem's page.">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field id="p-name" label="Product name *" className="sm:col-span-2">
-                <Input id="p-name" required className="h-10" placeholder="Ceylon Blue Sapphire" value={g.name} onChange={(e) => set({ name: e.target.value })} />
+                <Input id="p-name" required className="h-10" placeholder="Madagascar Blue Sapphire" value={g.name} onChange={(e) => set({ name: e.target.value })} />
               </Field>
               <Pick label="Gem type *" value={g.type} options={GEM_TYPES} onChange={(type) => set({ type })} />
               <Pick label="Origin *" value={g.origin} options={ORIGINS} onChange={(origin) => set({ origin })} />
@@ -188,9 +188,9 @@ export function ProductFormPage({ mode }: { mode: "new" | "edit" }) {
             </div>
             <label
               htmlFor="p-pdf"
-              className="mt-5 flex cursor-pointer items-center gap-4 rounded-2xl border border-dashed p-4 transition-colors hover:border-primary hover:bg-primary/5"
+              className="mt-5 flex cursor-pointer items-center gap-4 rounded-xl border border-dashed p-4 transition-colors hover:border-primary hover:bg-primary/5"
             >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <FileTextIcon className="size-5" />
               </span>
               <span className="flex-1 text-sm">
@@ -205,7 +205,7 @@ export function ProductFormPage({ mode }: { mode: "new" | "edit" }) {
           <Panel title="Photos" description="High-resolution photos. Astro converts them to WebP/AVIF automatically on the live site.">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {photos.map((p, i) => (
-                <div key={p.url} className="group relative aspect-square overflow-hidden rounded-2xl bg-muted ring-1 ring-foreground/10">
+                <div key={p.url} className="group relative aspect-square overflow-hidden rounded-xl bg-muted ring-1 ring-foreground/10">
                   <img src={p.url} alt={p.name} className="size-full object-cover" />
                   {i === 0 && <span className="absolute top-2 left-2 rounded-full bg-slate-950/80 px-2 py-0.5 text-[11px] text-white">Main</span>}
                   <Button
@@ -222,7 +222,7 @@ export function ProductFormPage({ mode }: { mode: "new" | "edit" }) {
               ))}
               <label
                 htmlFor="p-photos"
-                className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed text-center text-sm text-muted-foreground transition-colors hover:border-primary hover:bg-primary/5 hover:text-primary"
+                className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed text-center text-sm text-muted-foreground transition-colors hover:border-primary hover:bg-primary/5 hover:text-primary"
               >
                 <ImagePlusIcon className="size-6" />
                 Add photos
@@ -246,7 +246,7 @@ export function ProductFormPage({ mode }: { mode: "new" | "edit" }) {
         <div className="flex flex-col gap-6 xl:sticky xl:top-8">
           <Panel title="Pricing & availability">
             <div className="flex flex-col gap-4">
-              <Field id="p-price" label="Price (USD) *" hint={`≈ ${formatPrice(g.priceUsd || 0, "LKR", rate)} at today's rate`}>
+              <Field id="p-price" label="Price (USD) *" hint={`≈ ${(["SGD", "GBP", "CAD"] as const).map((c) => formatPrice(g.priceUsd || 0, c, rates)).join(" · ")} at today's rates`}>
                 <div className="relative">
                   <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm text-muted-foreground">$</span>
                   <Input id="p-price" type="number" min="1" required className="h-10 pl-7" value={g.priceUsd} onChange={(e) => set({ priceUsd: Number(e.target.value) })} />

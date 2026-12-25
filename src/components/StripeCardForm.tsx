@@ -5,6 +5,7 @@ import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-
 import { InfoIcon, LoaderCircleIcon, LockIcon } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import type { Currency } from "@/lib/store";
 
 /**
  * Stripe publishable key. Set PUBLIC_STRIPE_PUBLISHABLE_KEY in .env to use your own account.
@@ -74,7 +75,7 @@ function CardForm({ payLabel, cancelLabel, onCancel, onSuccess }: { payLabel: st
           <AlertDescription>{error}</AlertDescription>
         </Alert>
       )}
-      <p className="flex items-start gap-2 rounded-xl bg-muted/60 p-3 text-xs text-muted-foreground">
+      <p className="flex items-start gap-2 rounded-lg bg-muted/60 p-3 text-xs text-muted-foreground">
         <InfoIcon className="mt-0.5 size-3.5 shrink-0" />
         Demo: use test card 4242 4242 4242 4242, any future date and any CVC. No card is charged.
       </p>
@@ -101,7 +102,7 @@ export function StripeCardForm({
 }: {
   /** Amount in the currency's main unit, e.g. 3200 for $3,200. */
   amount: number;
-  currency: "USD" | "LKR";
+  currency: Currency;
   payLabel: string;
   cancelLabel?: string;
   onCancel: () => void;

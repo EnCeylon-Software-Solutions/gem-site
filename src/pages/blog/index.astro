@@ -12,11 +12,11 @@ const [featured, ...rest] = posts;
 const categories = [...new Set(posts.map((p) => p.category))];
 ---
 
-<Layout title="Journal" description="Guides to buying Ceylon sapphires: heated vs. unheated, padparadscha, lab certificates and more.">
-  <PageHeader eyebrow="Learn" title="The Journal" description="Honest guides to help you buy natural Ceylon gems with confidence, from treatments to lab reports.">
+<Layout title="Journal" description="Guides to buying Madagascar sapphires: heated vs. unheated, padparadscha, lab certificates and more.">
+  <PageHeader eyebrow="Learn" title="The Journal" description="Honest guides to help you buy natural Madagascar gems with confidence, from treatments to lab reports.">
     <div class="mt-8 flex flex-wrap items-center gap-2">
-      <span class="mr-1 flex items-center gap-1.5 text-sm text-slate-400"><BookOpenIcon className="size-4" /> {posts.length} articles on</span>
-      {categories.map((c) => <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm text-slate-200">{c}</span>)}
+      <span class="mr-1 flex items-center gap-1.5 text-sm text-muted-foreground"><BookOpenIcon className="size-4" /> {posts.length} articles on</span>
+      {categories.map((c) => <span class="rounded-full border bg-background px-3 py-1 text-sm text-foreground/80">{c}</span>)}
     </div>
   </PageHeader>
 
@@ -24,12 +24,11 @@ const categories = [...new Set(posts.map((p) => p.category))];
     <!-- Featured article -->
     <a
       href={`/blog/${featured.slug}`}
-      class="group grid cursor-pointer overflow-hidden rounded-3xl bg-card shadow-xl shadow-slate-950/5 ring-1 ring-foreground/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl md:grid-cols-2"
+      class="group grid cursor-pointer overflow-hidden rounded-xl bg-card shadow-xl shadow-slate-900/5 ring-1 ring-foreground/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl md:grid-cols-2"
     >
-      <div class="relative isolate flex items-center justify-center overflow-hidden bg-slate-950 p-10">
-        <div class:list={["absolute inset-10 -z-10 rounded-full bg-linear-to-br opacity-40 blur-3xl", featured.cover.tone]}></div>
+      <div class="relative isolate flex items-center justify-center overflow-hidden bg-muted/60 p-10">
         <GemVisual tone={featured.cover.tone} cut={featured.cover.cut} label="Gemstone illustration" className="w-3/5 max-w-xs overflow-visible bg-none transition duration-700 group-hover:scale-110 group-hover:rotate-3" />
-        <Badge className="absolute top-5 left-5 h-7 bg-amber-300 px-3 text-slate-950">Featured</Badge>
+        <Badge className="absolute top-5 left-5 h-7 bg-amber-100 px-3 text-amber-900">Featured</Badge>
       </div>
       <div class="flex flex-col justify-center gap-5 p-8 sm:p-12">
         <div class="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
@@ -55,12 +54,11 @@ const categories = [...new Set(posts.map((p) => p.category))];
         rest.map((p) => (
           <a
             href={`/blog/${p.slug}`}
-            class="group flex cursor-pointer flex-col overflow-hidden rounded-3xl bg-card ring-1 ring-foreground/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/10"
+            class="group flex cursor-pointer flex-col overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/10"
           >
-            <div class="relative isolate flex aspect-16/10 items-center justify-center overflow-hidden bg-slate-950">
-              <div class:list={["absolute inset-8 -z-10 rounded-full bg-linear-to-br opacity-40 blur-3xl", p.cover.tone]} />
+            <div class="relative isolate flex aspect-16/10 items-center justify-center overflow-hidden bg-muted/60">
               <GemVisual tone={p.cover.tone} cut={p.cover.cut} label="Gemstone illustration" className="w-2/5 overflow-visible bg-none transition duration-700 group-hover:scale-110 group-hover:rotate-3" />
-              <Badge className="absolute top-4 left-4 bg-white/10 text-white backdrop-blur">{p.category}</Badge>
+              <Badge className="absolute top-4 left-4 bg-white/80 text-foreground ring-1 ring-slate-900/5 backdrop-blur">{p.category}</Badge>
             </div>
             <div class="flex flex-1 flex-col gap-3 p-6">
               <div class="flex items-center gap-3 text-xs text-muted-foreground">
@@ -79,14 +77,14 @@ const categories = [...new Set(posts.map((p) => p.category))];
     </div>
 
     <!-- Call to action -->
-    <div class="relative isolate mt-16 flex flex-col items-start justify-between gap-6 overflow-hidden rounded-3xl bg-linear-to-br from-slate-950 via-blue-950 to-slate-950 p-8 text-white sm:flex-row sm:items-center sm:p-12">
-      <div class="absolute -right-20 -bottom-24 -z-10 size-80 rounded-full bg-blue-500/30 blur-3xl"></div>
+    <div class="relative isolate mt-16 flex flex-col items-start justify-between gap-6 overflow-hidden rounded-xl bg-linear-to-br from-slate-50 to-blue-50/70 p-8 ring-1 ring-slate-900/5 sm:flex-row sm:items-center sm:p-12">
+      <div class="absolute -right-20 -bottom-24 -z-10 size-80 rounded-full bg-blue-200/50 blur-3xl"></div>
       <div>
-        <p class="text-xs font-semibold tracking-[0.25em] text-amber-300 uppercase">Put it into practice</p>
+        <p class="text-xs font-semibold tracking-[0.25em] text-amber-700 uppercase">Put it into practice</p>
         <h2 class="mt-2 font-heading text-3xl font-semibold tracking-tight">Every gem in our shop is lab certified</h2>
-        <p class="mt-2 max-w-xl text-slate-300">Browse natural Ceylon gems with full specifications and the certificate on every listing.</p>
+        <p class="mt-2 max-w-xl text-muted-foreground">Browse natural Madagascar gems with full specifications and the certificate on every listing.</p>
       </div>
-      <a href="/shop" class={cn(buttonVariants({ size: "lg", className: "h-12 shrink-0 bg-amber-300 px-6 text-base text-slate-950 hover:bg-amber-200" }))}>
+      <a href="/shop" class={cn(buttonVariants({ size: "lg", className: "h-12 shrink-0 px-6 text-base" }))}>
         Shop gems <ArrowRightIcon />
       </a>
     </div>

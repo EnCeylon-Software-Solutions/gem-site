@@ -89,7 +89,7 @@ export function TablePagination({
         </Select>
       </div>
       <Pagination className="mx-0 w-auto">
-        <PaginationContent className="rounded-xl bg-muted/50 p-1 ring-1 ring-foreground/5">
+        <PaginationContent className="rounded-lg bg-muted/50 p-1 ring-1 ring-foreground/5">
           <PaginationItem>
             <PaginationPrevious href="#" onClick={go(page - 1)} aria-disabled={page === 1} className="aria-disabled:pointer-events-none aria-disabled:opacity-50" />
           </PaginationItem>
@@ -105,7 +105,7 @@ export function TablePagination({
                   isActive={n === page}
                   onClick={go(n)}
                   aria-label={`Page ${n}`}
-                  className="data-[active=true]:border-transparent data-[active=true]:bg-slate-950 data-[active=true]:text-white data-[active=true]:hover:bg-slate-900 data-[active=true]:hover:text-white"
+                  className="data-[active=true]:border-transparent data-[active=true]:bg-primary data-[active=true]:text-primary-foreground data-[active=true]:hover:bg-primary/90 data-[active=true]:hover:text-primary-foreground"
                 >
                   {n}
                 </PaginationLink>

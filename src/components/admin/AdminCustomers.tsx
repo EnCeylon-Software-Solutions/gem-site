@@ -38,8 +38,8 @@ export function AdminCustomers() {
     <AdminShell active="customers" title="Customers" description="Everyone who has ordered, sorted by total spend.">
       <div className="grid gap-4 sm:grid-cols-3">
         {stats.map((s) => (
-          <div key={s.label} className="flex items-center gap-4 rounded-3xl bg-card p-5 ring-1 ring-foreground/10">
-            <span className={`flex size-11 items-center justify-center rounded-2xl ${s.tint}`}>
+          <div key={s.label} className="flex items-center gap-4 rounded-xl bg-card p-5 ring-1 ring-foreground/10">
+            <span className={`flex size-11 items-center justify-center rounded-lg ${s.tint}`}>
               <s.icon className="size-5" />
             </span>
             <div>
@@ -74,7 +74,7 @@ export function AdminCustomers() {
                 <TableRow key={c.email}>
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-amber-200 to-amber-500 text-sm font-semibold text-slate-950">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
                         {c.name.charAt(0)}
                       </span>
                       <div className="min-w-0">

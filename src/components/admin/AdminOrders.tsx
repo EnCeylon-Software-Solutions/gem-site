@@ -32,7 +32,7 @@ export function AdminOrders() {
     <AdminShell active="orders" title="Orders" description="Click an order to see the details, update its status and add tracking.">
       <Panel>
         <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-1 rounded-xl bg-muted/70 p-1">
+          <div className="flex flex-wrap gap-1 rounded-lg bg-muted/70 p-1">
             {(["all", ...ORDER_STATUSES] as const).map((s) => (
               <button
                 key={s}

@@ -26,7 +26,7 @@ export function CheckoutSteps({ current, compact = false }: { current: number; c
                 className={cn(
                   "flex size-7 items-center justify-center rounded-full text-xs font-semibold transition-all duration-300",
                   done && "bg-primary text-primary-foreground",
-                  active && "bg-slate-950 text-amber-300 ring-4 ring-amber-300/25",
+                  active && "bg-primary text-amber-300 ring-4 ring-primary/15",
                   !done && !active && "bg-muted text-muted-foreground",
                 )}
               >
