@@ -7,13 +7,35 @@ const shapes: Record<string, string> = {
   Cushion: "size-1/2 rounded-[32%]",
   Emerald: "h-3/5 w-2/5 rounded-lg",
   Pear: "size-1/2 rotate-45 rounded-full rounded-tl-none",
+  Rough: "size-3/5 rotate-12 rounded-[35%_65%_55%_45%/45%_35%_65%_55%]",
 };
 
 /**
- * Placeholder gem image drawn with Tailwind gradients.
- * In production this is replaced by the owner's high-resolution photos (served as WebP/AVIF by Astro).
+ * Renders the gem's product photograph when available, falling back to a Tailwind gradient placeholder.
  */
-export function GemVisual({ tone, cut, label, className }: { tone: string; cut: string; label: string; className?: string }) {
+export function GemVisual({
+  image,
+  tone,
+  cut,
+  label,
+  className,
+  imgClassName,
+}: {
+  image?: string;
+  tone: string;
+  cut: string;
+  label: string;
+  className?: string;
+  imgClassName?: string;
+}) {
+  if (image) {
+    return (
+      <div className={cn("relative aspect-square overflow-hidden bg-muted/40", className)}>
+        <img src={image} alt={label} loading="lazy" className={cn("size-full object-cover", imgClassName)} />
+      </div>
+    );
+  }
+
   return (
     <div
       role="img"

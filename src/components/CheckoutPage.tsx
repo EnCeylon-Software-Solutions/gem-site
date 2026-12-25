@@ -298,7 +298,7 @@ export function CheckoutPage() {
         <CardContent className="flex flex-col gap-3 py-5">
           {items.map((g) => (
             <div key={g.slug} className="flex items-center gap-3">
-              <GemVisual tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-14 shrink-0 rounded-lg" />
+              <GemVisual image={g.image} tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-14 shrink-0 rounded-lg" />
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate font-medium">{g.name}</span>
                 <span className="text-xs text-muted-foreground">
@@ -423,7 +423,7 @@ export function PaymentPage() {
           <CardContent className="flex flex-col gap-3 py-5">
             {items.map((g) => (
               <div key={g.slug} className="flex items-center gap-3">
-                <GemVisual tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-14 shrink-0 rounded-lg" />
+                <GemVisual image={g.image} tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-14 shrink-0 rounded-lg" />
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate font-medium">{g.name}</span>
                   <span className="text-xs text-muted-foreground">

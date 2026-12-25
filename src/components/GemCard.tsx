@@ -33,10 +33,11 @@ export function GemCard({ gem }: { gem: Gem }) {
         <div className="p-2">
           <div className="relative overflow-hidden rounded-xl bg-muted/40">
             <GemVisual
+              image={gem.image}
               tone={gem.tone}
               cut={gem.cut}
               label={gemAlt(gem)}
-              className={cn("transition duration-700 group-hover:scale-110 group-hover:rotate-3", sold && "opacity-60 grayscale")}
+              className={cn("transition duration-700", gem.image ? "group-hover:scale-105" : "group-hover:scale-110 group-hover:rotate-3", sold && "opacity-60 grayscale")}
             />
             {/* Shine sweep on hover */}
             <div className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-white/40 to-transparent transition-all duration-700 group-hover:left-full" />

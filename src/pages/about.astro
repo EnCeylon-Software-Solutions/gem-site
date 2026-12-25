@@ -4,14 +4,14 @@ import Layout from "@/layouts/Layout.astro";
 import { GemVisual } from "@/components/GemVisual";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { gems } from "@/lib/gems";
+import { gemAlt, gems } from "@/lib/gems";
 
 const steps = [
   { title: "Sourced at the mine", text: "We buy rough and cut stones directly from miners and cutters in Ilakaka, Andranondambo and Andilamena." },
   { title: "Independently certified", text: "Every gem is tested by an accredited lab (GIA, GRS, NGJA, AGL or Gübelin) before it is listed." },
   { title: "Honestly described", text: "Heating and any other treatment is disclosed on every listing, exactly as the lab reports it." },
 ];
-const p = gems[2];
+const p = gems.find((g) => g.colour === "Padparadscha") ?? gems[0];
 ---
 
 <Layout title="About us" description="Nuwan Gems sources certified natural sapphires and precious gems in Madagascar and sells them to buyers worldwide.">
@@ -30,7 +30,7 @@ const p = gems[2];
         </p>
         <a href="/shop" class={cn(buttonVariants({ size: "lg", className: "h-12 w-fit px-6 text-base shadow-lg shadow-primary/20" }))}>Browse the collection</a>
       </div>
-      <GemVisual tone={p.tone} cut={p.cut} label="Natural Madagascar padparadscha sapphire" className="rounded-xl bg-none bg-white/70 shadow-2xl shadow-slate-900/10 ring-1 ring-slate-900/5" />
+      <GemVisual image={p.image} tone={p.tone} cut={p.cut} label={gemAlt(p)} className="rounded-xl bg-white/70 shadow-2xl shadow-slate-900/10 ring-1 ring-slate-900/5" />
     </div>
   </section>
   <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6">

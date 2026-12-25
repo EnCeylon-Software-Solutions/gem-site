@@ -80,7 +80,7 @@ export function CartPage() {
           {items.map((g) => (
             <div key={g.slug} className="group flex gap-4 rounded-xl bg-card p-3 ring-1 ring-foreground/10 transition hover:shadow-lg sm:gap-6 sm:p-4">
               <a href={`/gems/${g.slug}`} className="shrink-0 cursor-pointer overflow-hidden rounded-lg bg-muted/40">
-                <GemVisual tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-24 transition duration-500 group-hover:scale-110 sm:size-32" />
+                <GemVisual image={g.image} tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-24 transition duration-500 group-hover:scale-105 sm:size-32" />
               </a>
               <div className="flex min-w-0 flex-1 flex-col gap-2">
                 <div className="flex items-start justify-between gap-3">

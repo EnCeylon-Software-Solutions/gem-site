@@ -2,6 +2,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import {
   BadgeCheckIcon,
+  ExternalLinkIcon,
   FileTextIcon,
   ListIcon,
   MailIcon,
@@ -32,7 +33,7 @@ const views = [
   { label: "Incandescent", className: "sepia-[.25] saturate-150" },
 ];
 
-/** Photo gallery with a zoom dialog. Placeholder visuals stand in for the owner's photos. */
+/** Photo gallery with lighting preview modes and a zoom dialog. */
 export function GemGallery({ gem }: { gem: Gem }) {
   const [view, setView] = useState(0);
   const [zoomed, setZoomed] = useState(false);
@@ -46,7 +47,7 @@ export function GemGallery({ gem }: { gem: Gem }) {
             <button className="group relative cursor-zoom-in overflow-hidden rounded-xl shadow-xl shadow-slate-900/5 ring-1 ring-foreground/10 outline-none focus-visible:ring-3 focus-visible:ring-ring/50" />
           }
         >
-          <GemVisual tone={gem.tone} cut={gem.cut} label={alt} className={views[view].className} />
+          <GemVisual image={gem.image} tone={gem.tone} cut={gem.cut} label={alt} className={views[view].className} />
           <span className={cn(buttonVariants({ variant: "secondary", size: "sm", className: "absolute right-3 bottom-3" }))}>
             <ZoomInIcon /> Zoom
           </span>
@@ -58,14 +59,22 @@ export function GemGallery({ gem }: { gem: Gem }) {
           </DialogHeader>
           <button
             onClick={() => setZoomed((z) => !z)}
-            className={cn("overflow-hidden rounded-lg outline-none", zoomed ? "cursor-zoom-out" : "cursor-zoom-in")}
+            className={cn("overflow-hidden rounded-lg bg-muted/40 outline-none", zoomed ? "cursor-zoom-out" : "cursor-zoom-in")}
           >
-            <GemVisual
-              tone={gem.tone}
-              cut={gem.cut}
-              label={alt}
-              className={cn("transition-transform duration-300", views[view].className, zoomed && "scale-[2]")}
-            />
+            {gem.image ? (
+              <img
+                src={gem.image}
+                alt={alt}
+                className={cn("mx-auto max-h-[75vh] w-full object-contain transition-transform duration-300", views[view].className, zoomed && "scale-[2]")}
+              />
+            ) : (
+              <GemVisual
+                tone={gem.tone}
+                cut={gem.cut}
+                label={alt}
+                className={cn("transition-transform duration-300", views[view].className, zoomed && "scale-[2]")}
+              />
+            )}
           </button>
         </DialogContent>
       </Dialog>
@@ -77,7 +86,7 @@ export function GemGallery({ gem }: { gem: Gem }) {
             aria-pressed={view === i}
             className="cursor-pointer overflow-hidden rounded-lg bg-card text-xs font-medium text-muted-foreground ring-1 ring-foreground/10 transition outline-none hover:-translate-y-0.5 hover:shadow-md aria-pressed:text-primary aria-pressed:ring-2 aria-pressed:ring-primary focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            <GemVisual tone={gem.tone} cut={gem.cut} label={`${alt}, ${v.label.toLowerCase()} view`} className={v.className} />
+            <GemVisual image={gem.image} tone={gem.tone} cut={gem.cut} label={`${alt}, ${v.label.toLowerCase()} view`} className={v.className} />
             <span className="block py-1.5">{v.label}</span>
           </button>
         ))}
@@ -267,7 +276,7 @@ export function GemInfoTabs({ gem, specs }: { gem: Gem; specs: [string, string][
   );
 }
 
-/** Lab certificate viewer. In production this embeds the uploaded certificate PDF. */
+/** Lab certificate viewer. Displays the uploaded certificate image/SVG when available, or a report summary. */
 export function CertificateViewer({ gem }: { gem: Gem }) {
   const c = gem.certificate;
   const rows = [
@@ -284,32 +293,50 @@ export function CertificateViewer({ gem }: { gem: Gem }) {
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="outline" className="bg-background" />}>
-        <FileTextIcon /> View certificate PDF
+        <FileTextIcon /> {c.image ? "View certificate" : "View certificate PDF"}
       </DialogTrigger>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>{c.lab} report {c.number}</DialogTitle>
-          <DialogDescription>Demo preview. The live site shows the certificate PDF the owner uploads.</DialogDescription>
+          <DialogDescription>
+            {c.image ? `Official ${c.lab} gemological identification report.` : "Demo preview. The live site shows the certificate PDF the owner uploads."}
+          </DialogDescription>
         </DialogHeader>
-        <Card className="bg-muted/40">
-          <CardContent className="grid gap-6 sm:grid-cols-[1fr_9rem]">
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-2 font-heading text-lg font-semibold">
-                <BadgeCheckIcon className="text-primary" /> {c.lab} Gemstone Report
-              </div>
-              <Separator />
-              <dl className="grid grid-cols-[8rem_1fr] gap-x-4 gap-y-2">
-                {rows.map(([k, v]) => (
-                  <div key={k} className="contents">
-                    <dt className="text-muted-foreground">{k}</dt>
-                    <dd className="font-medium">{v}</dd>
-                  </div>
-                ))}
-              </dl>
+        {c.image ? (
+          <div className="flex flex-col gap-3">
+            <div className="overflow-hidden rounded-lg border bg-[#FCFAF6] shadow-sm">
+              <img src={c.image} alt={`${c.lab} Gemstone Identification Report ${c.number}`} className="h-auto w-full" />
             </div>
-            <GemVisual tone={gem.tone} cut={gem.cut} label={gemAlt(gem)} className="h-fit rounded-lg ring-1 ring-foreground/10" />
-          </CardContent>
-        </Card>
+            <a
+              href={c.image}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(buttonVariants({ variant: "outline", size: "sm", className: "ml-auto w-fit" }))}
+            >
+              <ExternalLinkIcon /> Open full report
+            </a>
+          </div>
+        ) : (
+          <Card className="bg-muted/40">
+            <CardContent className="grid gap-6 sm:grid-cols-[1fr_9rem]">
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center gap-2 font-heading text-lg font-semibold">
+                  <BadgeCheckIcon className="text-primary" /> {c.lab} Gemstone Report
+                </div>
+                <Separator />
+                <dl className="grid grid-cols-[8rem_1fr] gap-x-4 gap-y-2">
+                  {rows.map(([k, v]) => (
+                    <div key={k} className="contents">
+                      <dt className="text-muted-foreground">{k}</dt>
+                      <dd className="font-medium">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <GemVisual image={gem.image} tone={gem.tone} cut={gem.cut} label={gemAlt(gem)} className="h-fit rounded-lg ring-1 ring-foreground/10" />
+            </CardContent>
+          </Card>
+        )}
       </DialogContent>
     </Dialog>
   );

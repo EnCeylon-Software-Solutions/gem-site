@@ -113,7 +113,7 @@ export function AdminSearch({ className }: { className?: string }) {
                   onSelect={() => go(`/admin/products/edit?slug=${g.slug}`)}
                   className="gap-3 px-3 py-2.5"
                 >
-                  <GemVisual tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-10 shrink-0 rounded-lg" />
+                  <GemVisual image={g.image} tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-10 shrink-0 rounded-lg" />
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate font-medium">
                       {g.name} · {g.carat} ct

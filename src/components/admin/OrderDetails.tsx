@@ -156,7 +156,7 @@ export function OrderDetails() {
                 return (
                   <div key={it.slug} className="flex items-center gap-4 py-3 first:pt-0 last:pb-0">
                     {gem ? (
-                      <GemVisual tone={gem.tone} cut={gem.cut} label={gemAlt(gem)} className="size-16 shrink-0 rounded-lg" />
+                      <GemVisual image={gem.image} tone={gem.tone} cut={gem.cut} label={gemAlt(gem)} className="size-16 shrink-0 rounded-lg" />
                     ) : (
                       <span className="flex size-16 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                         <PackageIcon className="size-5" />

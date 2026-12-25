@@ -6,8 +6,8 @@ export type Post = {
   date: string;
   category: "Buying guide" | "Gem knowledge" | "Certificates";
   readMinutes: number;
-  /** Gem used for the cover visual (Tailwind gradient + cut). */
-  cover: { tone: string; cut: string };
+  /** Gem used for the cover visual (photo path or Tailwind gradient + cut). */
+  cover: { tone: string; cut: string; image?: string };
   /** Gem type to suggest at the end of the article. */
   gemType: string;
   takeaways: string[];
@@ -22,7 +22,7 @@ export const posts: Post[] = [
     date: "2026-12-10",
     category: "Buying guide",
     readMinutes: 4,
-    cover: { tone: "from-blue-400 via-blue-800 to-slate-950", cut: "Cushion" },
+    cover: { tone: "from-blue-400 via-blue-800 to-slate-950", cut: "Cushion", image: "/gems/blue-sapphire.jpg" },
     gemType: "Sapphire",
     takeaways: [
       "Heating is a stable, widely accepted treatment",
@@ -42,7 +42,7 @@ export const posts: Post[] = [
     date: "2026-11-22",
     category: "Gem knowledge",
     readMinutes: 3,
-    cover: { tone: "from-rose-200 via-orange-400 to-pink-600", cut: "Oval" },
+    cover: { tone: "from-rose-200 via-orange-400 to-pink-600", cut: "Oval", image: "/gems/padparadscha.jpg" },
     gemType: "Sapphire",
     takeaways: ["Named after the lotus blossom in Sinhala", "A balanced pink-orange colour", "Ask for a certificate that names it"],
     body: [
@@ -57,8 +57,8 @@ export const posts: Post[] = [
     date: "2026-11-05",
     category: "Certificates",
     readMinutes: 3,
-    cover: { tone: "from-emerald-300 via-teal-700 to-fuchsia-900", cut: "Cushion" },
-    gemType: "Alexandrite",
+    cover: { tone: "from-rose-300 via-red-600 to-rose-950", cut: "Round", image: "/gems/royal-ruby-round.jpg" },
+    gemType: "Sapphire",
     takeaways: ["Check identification and treatment", "Verify the report number online", "Match weight and measurements to the gem"],
     body: [
       "A lab report confirms what the stone is (identification), whether it is natural, and any treatments detected.",

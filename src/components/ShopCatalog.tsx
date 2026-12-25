@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 import { usePrice, useStore } from "@/lib/store";
 
 const MAX_PRICE = 15000;
-const MAX_CARAT = 7;
+const MAX_CARAT = 20;
 const PAGE_SIZE = 6;
 
 type Filters = {
@@ -163,7 +163,10 @@ function FilterPanel({ f, set, inventory }: { f: Filters; set: (p: Partial<Filte
             <Slider min={0} max={MAX_CARAT} step={0.1} value={f.carat} onValueChange={(v) => set({ carat: v as [number, number] })} />
             <div className="flex justify-between gap-2 text-xs">
               <span className="rounded-md border px-2 py-1 tabular-nums">{f.carat[0].toFixed(1)} ct</span>
-              <span className="rounded-md border px-2 py-1 tabular-nums">{f.carat[1].toFixed(1)} ct</span>
+              <span className="rounded-md border px-2 py-1 tabular-nums">
+                {f.carat[1].toFixed(1)} ct
+                {f.carat[1] === MAX_CARAT && "+"}
+              </span>
             </div>
           </AccordionContent>
         </AccordionItem>
@@ -276,7 +279,7 @@ export function ShopCatalog() {
         (!f.origin.length || f.origin.includes(g.origin)) &&
         (f.treatment === "all" || g.treatment === f.treatment) &&
         g.carat >= f.carat[0] &&
-        g.carat <= f.carat[1] &&
+        (f.carat[1] === MAX_CARAT || g.carat <= f.carat[1]) &&
         g.priceUsd >= f.price[0] &&
         (f.price[1] === MAX_PRICE || g.priceUsd <= f.price[1]) &&
         !(f.hideSold && g.status === "sold"),

@@ -27,7 +27,7 @@ const categories = [...new Set(posts.map((p) => p.category))];
       class="group grid cursor-pointer overflow-hidden rounded-xl bg-card shadow-xl shadow-slate-900/5 ring-1 ring-foreground/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl md:grid-cols-2"
     >
       <div class="relative isolate flex items-center justify-center overflow-hidden bg-muted/60 p-10">
-        <GemVisual tone={featured.cover.tone} cut={featured.cover.cut} label="Gemstone illustration" className="w-3/5 max-w-xs overflow-visible bg-none transition duration-700 group-hover:scale-110 group-hover:rotate-3" />
+        <GemVisual image={featured.cover.image} tone={featured.cover.tone} cut={featured.cover.cut} label={featured.title} className="w-3/5 max-w-xs rounded-xl shadow-md transition duration-700 group-hover:scale-105" />
         <Badge className="absolute top-5 left-5 h-7 bg-amber-100 px-3 text-amber-900">Featured</Badge>
       </div>
       <div class="flex flex-col justify-center gap-5 p-8 sm:p-12">
@@ -57,7 +57,7 @@ const categories = [...new Set(posts.map((p) => p.category))];
             class="group flex cursor-pointer flex-col overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/10"
           >
             <div class="relative isolate flex aspect-16/10 items-center justify-center overflow-hidden bg-muted/60">
-              <GemVisual tone={p.cover.tone} cut={p.cover.cut} label="Gemstone illustration" className="w-2/5 overflow-visible bg-none transition duration-700 group-hover:scale-110 group-hover:rotate-3" />
+              <GemVisual image={p.cover.image} tone={p.cover.tone} cut={p.cover.cut} label={p.title} className="size-full transition duration-700 group-hover:scale-105" />
               <Badge className="absolute top-4 left-4 bg-white/80 text-foreground ring-1 ring-slate-900/5 backdrop-blur">{p.category}</Badge>
             </div>
             <div class="flex flex-1 flex-col gap-3 p-6">

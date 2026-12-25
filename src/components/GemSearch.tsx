@@ -96,7 +96,7 @@ export function GemSearch({ className }: { className?: string }) {
             <CommandGroup heading="Gems">
               {inventory.map((g) => (
                 <CommandItem key={g.slug} value={g.slug} keywords={[gemKeywords(g)]} onSelect={() => go(`/gems/${g.slug}`)} className="gap-4 px-3 py-3">
-                  <GemVisual tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-14 shrink-0 rounded-lg" />
+                  <GemVisual image={g.image} tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-14 shrink-0 rounded-lg" />
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-base font-medium">
                       {g.name} · {g.carat} ct

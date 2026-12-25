@@ -50,6 +50,7 @@ const jsonLd = {
   "@type": "Product",
   name: `${gem.name} ${gem.carat} ct`,
   description: gem.description,
+  ...(gem.image ? { image: new URL(gem.image, Astro.site ?? Astro.url).href } : {}),
   sku: gem.slug,
   category: `Gemstones > ${gem.type}`,
   brand: { "@type": "Brand", name: "Nuwan Gems" },

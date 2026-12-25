@@ -68,7 +68,7 @@ const jsonLd = {
         </div>
       </div>
       <div class="hidden md:block">
-        <GemVisual tone={post.cover.tone} cut={post.cover.cut} label="Gemstone illustration" className="overflow-visible bg-none" />
+        <GemVisual image={post.cover.image} tone={post.cover.tone} cut={post.cover.cut} label={post.title} className="rounded-xl shadow-xl ring-1 ring-slate-900/10" />
       </div>
     </div>
   </section>
@@ -131,7 +131,7 @@ const jsonLd = {
               <li>
                 <a href={`/blog/${o.slug}`} class="group flex cursor-pointer items-center gap-3">
                   <span class="relative isolate flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-muted/60 ring-1 ring-slate-900/5">
-                    <GemVisual tone={o.cover.tone} cut={o.cover.cut} label="Gemstone illustration" className="w-3/4 bg-none" />
+                    <GemVisual image={o.cover.image} tone={o.cover.tone} cut={o.cover.cut} label={o.title} className="size-full" />
                   </span>
                   <span class="flex flex-col">
                     <span class="text-xs text-muted-foreground">{o.category} · {o.readMinutes} min</span>

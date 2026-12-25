@@ -117,7 +117,7 @@ export function AdminProducts() {
                 <TableRow key={g.slug} className="group">
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <GemVisual tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-12 shrink-0 rounded-lg" />
+                      <GemVisual image={g.image} tone={g.tone} cut={g.cut} label={gemAlt(g)} className="size-12 shrink-0 rounded-lg" />
                       <div className="min-w-0">
                         <a href={`/admin/products/edit?slug=${g.slug}`} className="block cursor-pointer truncate font-medium hover:text-primary">
                           {g.name}

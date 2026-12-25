@@ -6,11 +6,11 @@ import { GemVisual } from "@/components/GemVisual";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { gems, GEM_TYPES } from "@/lib/gems";
+import { gemAlt, gems, GEM_TYPES } from "@/lib/gems";
 import { ArrowRightIcon, BadgeCheckIcon, FlameKindlingIcon, GlobeIcon, LockIcon, SparklesIcon } from "lucide-react";
 
-const hero = gems[1];
-const padparadscha = gems[2];
+const hero = gems[0];
+const padparadscha = gems.find((g) => g.colour === "Padparadscha") ?? gems[1];
 const typeTiles = GEM_TYPES.map((type) => ({ type, gem: gems.find((g) => g.type === type)! }));
 const stats = [
   { value: "100%", label: "Lab certified" },
@@ -71,7 +71,7 @@ const promises = [
 
       <div class="relative mx-auto w-full max-w-md">
         <div class="absolute inset-6 -z-10 rounded-full bg-blue-200/60 blur-3xl"></div>
-        <GemVisual tone={hero.tone} cut={hero.cut} label="Natural Madagascar royal blue sapphire, cushion cut" className="rounded-xl bg-none bg-white/70 shadow-2xl shadow-slate-900/10 ring-1 ring-slate-900/5 backdrop-blur" />
+        <GemVisual image={hero.image} tone={hero.tone} cut={hero.cut} label={gemAlt(hero)} className="rounded-xl bg-white/70 shadow-2xl shadow-slate-900/10 ring-1 ring-slate-900/5 backdrop-blur" />
         <Card size="sm" className="absolute -bottom-6 left-2 w-56 shadow-xl sm:-left-6">
           <CardHeader>
             <CardDescription>Featured · {hero.carat} ct</CardDescription>
@@ -112,11 +112,11 @@ const promises = [
         <p class="mb-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase">Explore</p>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Shop by gem</h2>
       </div>
-      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
         {
           typeTiles.map(({ type, gem }) => (
             <a href={`/shop?type=${type}`} class="group flex flex-col items-center gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10 transition hover:-translate-y-1 hover:shadow-xl">
-              <GemVisual tone={gem.tone} cut={gem.cut} label={`${type} gemstone`} className="w-full rounded-lg transition-transform duration-500 group-hover:scale-110" />
+              <GemVisual image={gem.image} tone={gem.tone} cut={gem.cut} label={`${type} gemstone`} className="w-full rounded-lg transition-transform duration-500 group-hover:scale-105" />
               <span class="font-heading font-medium">{type}</span>
             </a>
           ))
@@ -140,7 +140,7 @@ const promises = [
         </a>
       </div>
       <div class="mx-auto w-full max-w-xs">
-        <GemVisual tone={padparadscha.tone} cut={padparadscha.cut} label="Natural Madagascar padparadscha sapphire, oval cut" className="rounded-full bg-none" />
+        <GemVisual image={padparadscha.image} tone={padparadscha.tone} cut={padparadscha.cut} label={gemAlt(padparadscha)} className="rounded-2xl shadow-xl ring-1 ring-orange-900/10" />
       </div>
     </div>
   </section>

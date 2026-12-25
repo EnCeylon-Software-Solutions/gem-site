@@ -25,7 +25,9 @@ const toneByColour: Record<string, string> = {
   Red: "from-rose-300 via-red-600 to-rose-950",
   Green: "from-lime-200 via-emerald-600 to-green-950",
   Purple: "from-violet-200 via-purple-500 to-purple-900",
-  "Colour change": "from-emerald-300 via-teal-700 to-fuchsia-900",
+  Orange: "from-orange-200 via-orange-500 to-amber-900",
+  Black: "from-zinc-400 via-neutral-800 to-black",
+  "Multi-colour": "from-emerald-300 via-orange-400 to-pink-700",
 };
 
 const blank: Gem = {
@@ -95,25 +97,35 @@ export function ProductFormPage({ mode }: { mode: "new" | "edit" }) {
     const s = new URLSearchParams(window.location.search).get("slug");
     setSlug(s);
     const found = inventory.find((x) => x.slug === s);
-    if (found) setG(found);
+    if (found) {
+      setG(found);
+      if (found.image) setPhotos([{ name: found.slug, url: found.image }]);
+    }
     setLoaded(true);
     // Load once; later inventory edits shouldn't overwrite the form.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const existing = mode === "edit" ? inventory.find((x) => x.slug === slug) : undefined;
-  const preview: Gem = { ...g, name: g.name || "New gem", tone: toneByColour[g.colour] ?? g.tone, slug: g.slug || "preview" };
+  const preview: Gem = {
+    ...g,
+    name: g.name || "New gem",
+    image: photos[0]?.url,
+    tone: toneByColour[g.colour] ?? g.tone,
+    slug: g.slug || "preview",
+  };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    const savedImage = photos.length === 0 ? undefined : photos[0].url.startsWith("/") ? photos[0].url : g.image;
     if (mode === "edit" && existing) {
-      const next = { ...g, tone: toneByColour[g.colour] ?? g.tone };
+      const next = { ...g, image: savedImage, tone: toneByColour[g.colour] ?? g.tone };
       setState((s) => ({ inventory: s.inventory.map((x) => (x.slug === existing.slug ? next : x)) }));
       toast.success(`${g.name} saved`);
     } else {
       let newSlug = slugify(g);
       while (inventory.some((x) => x.slug === newSlug)) newSlug += "-2";
-      setState((s) => ({ inventory: [{ ...g, slug: newSlug, tone: toneByColour[g.colour] ?? g.tone }, ...s.inventory] }));
+      setState((s) => ({ inventory: [{ ...g, slug: newSlug, image: savedImage, tone: toneByColour[g.colour] ?? g.tone }, ...s.inventory] }));
       toast.success(`${g.name} added to the store`);
     }
     setTimeout(() => (window.location.href = "/admin/products"), 600);

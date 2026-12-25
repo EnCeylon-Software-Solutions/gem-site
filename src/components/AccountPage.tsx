@@ -27,10 +27,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { GemVisual } from "@/components/GemVisual";
 import { EmptyState } from "@/components/EmptyState";
 import { TablePagination, usePaged } from "@/components/TablePagination";
-import { gems, type OrderStatus } from "@/lib/gems";
+import { gemAlt, gems, type OrderStatus } from "@/lib/gems";
 import { setState, usePrice, useStore } from "@/lib/store";
 
-const showcase = gems[2];
+const showcase = gems.find((g) => g.colour === "Padparadscha") ?? gems[0];
 
 const statusStyle: Record<OrderStatus, string> = {
   pending: "bg-slate-500/10 text-slate-600",
@@ -163,7 +163,7 @@ function AuthScreen() {
           <p className="text-xs font-semibold tracking-[0.25em] text-amber-700 uppercase">Your collection</p>
           <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight text-balance">Every gem you own, in one place</h2>
         </div>
-        <GemVisual tone={showcase.tone} cut={showcase.cut} label="Natural Madagascar padparadscha sapphire" className="mx-auto w-48 overflow-visible bg-none" />
+        <GemVisual image={showcase.image} tone={showcase.tone} cut={showcase.cut} label={gemAlt(showcase)} className="mx-auto w-48 rounded-2xl shadow-xl ring-1 ring-slate-900/10" />
         <ul className="flex flex-col gap-3">
           {perks.map((p) => (
             <li key={p.text} className="flex items-center gap-3 text-sm text-muted-foreground">
