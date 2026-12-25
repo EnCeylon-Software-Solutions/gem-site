@@ -4,7 +4,7 @@ export type GemStatus = "available" | "reserved" | "sold";
 export type Treatment = "Heated" | "Unheated";
 
 export type Certificate = {
-  lab: "GIA" | "NGJA" | "GRS" | "AGL" | "Gübelin";
+  lab: "GIA" | "GRS" | "AGL" | "Gübelin";
   number: string;
   date: string;
   identification: string;
@@ -59,7 +59,6 @@ export const ORIGINS = [
   "Mananjary, Madagascar",
   "Ambatondrazaka, Madagascar",
   "Sambava, Madagascar",
-  "Ratnapura, Sri Lanka",
 ];
 
 export const gems: Gem[] = [
@@ -70,14 +69,14 @@ export const gems: Gem[] = [
     carat: 3.42,
     cut: "Oval",
     colour: "Blue",
-    origin: "Ratnapura, Sri Lanka",
+    origin: "Ilakaka, Madagascar",
     treatment: "Unheated",
     clarity: "Eye clean",
     dimensions: "9.48 × 7.62 × 5.34 mm",
     priceUsd: 14800,
     status: "available",
     description:
-      "A rare, untreated vivid royal-blue sapphire with velvety saturation and crisp brilliance. Accompanied by GIA report 2235918402 confirming natural Ceylon origin and no indications of heating.",
+      "A rare, untreated vivid royal-blue sapphire with velvety saturation and crisp brilliance. Accompanied by GIA report 2235918402 confirming natural Madagascar origin and no indications of heating.",
     certificate: {
       lab: "GIA",
       number: "2235918402",
@@ -122,7 +121,7 @@ export const gems: Gem[] = [
     priceUsd: 2450,
     status: "available",
     description: "A lively rose-pink oval sapphire with crisp facet reflections and strong scintillation — sized cleanly for a solitaire ring centrepiece.",
-    certificate: { lab: "NGJA", number: "NGJA-24-120915", date: "2026-10-03", identification: "Natural pink sapphire", comments: "Indications of heating" },
+    certificate: { lab: "GRS", number: "GRS2026-120915", date: "2026-10-03", identification: "Natural pink sapphire", comments: "Indications of heating" },
     image: "/gems/pink-sapphire-oval.jpg",
     tone: "from-pink-200 via-pink-500 to-fuchsia-800",
   },
@@ -158,7 +157,7 @@ export const gems: Gem[] = [
     priceUsd: 3800,
     status: "available",
     description: "An elongated pear-cut sapphire glowing with electric cobalt-blue colour and crisp symmetry, ideal for a pendant or teardrop ring.",
-    certificate: { lab: "NGJA", number: "NGJA-24-118204", date: "2026-08-14", identification: "Natural corundum, blue sapphire", comments: "Indications of heating" },
+    certificate: { lab: "GIA", number: "GIA-2241182040", date: "2026-08-14", identification: "Natural corundum, blue sapphire", comments: "Indications of heating" },
     image: "/gems/electric-sapphire-pear.jpg",
     tone: "from-sky-300 via-blue-600 to-indigo-950",
   },
@@ -194,25 +193,25 @@ export const gems: Gem[] = [
     priceUsd: 2900,
     status: "available",
     description: "High-dome royal blue star sapphire cabochon displaying a sharp six-rayed asterism produced by natural intersecting rutile silk needles.",
-    certificate: { lab: "NGJA", number: "NGJA-24-119308", date: "2026-09-12", identification: "Natural star sapphire", comments: "Natural asterism, no indications of heating" },
+    certificate: { lab: "AGL", number: "AGL-1193082", date: "2026-09-12", identification: "Natural star sapphire", comments: "Natural asterism, no indications of heating" },
     image: "/gems/star-sapphire.jpg",
     tone: "from-blue-400 via-blue-800 to-slate-950",
   },
   {
-    slug: "ceylon-blue-sapphire-parcel-18-5ct",
-    name: "Ceylon Blue Sapphire Parcel",
+    slug: "madagascar-blue-sapphire-parcel-18-5ct",
+    name: "Madagascar Blue Sapphire Parcel",
     type: "Sapphire",
     carat: 18.5,
     cut: "Oval",
     colour: "Blue",
-    origin: "Ratnapura, Sri Lanka",
+    origin: "Ilakaka, Madagascar",
     treatment: "Heated",
     clarity: "Eye clean",
     dimensions: "5.5 × 4.2 mm – 8.0 × 6.2 mm",
     priceUsd: 12400,
     status: "available",
-    description: "A curated jeweller's parcel of matched cornflower and royal blue Ceylon sapphires in mixed oval and round proportions for bespoke suite creation.",
-    certificate: { lab: "NGJA", number: "NGJA-24-121044", date: "2026-10-18", identification: "Natural corundum, blue sapphire lot", comments: "Indications of heating" },
+    description: "A curated jeweller's parcel of matched cornflower and royal blue Madagascar sapphires in mixed oval and round proportions for bespoke suite creation.",
+    certificate: { lab: "GRS", number: "GRS2026-121044", date: "2026-10-18", identification: "Natural corundum, blue sapphire lot", comments: "Indications of heating" },
     image: "/gems/ceylon-blue-parcel.jpg",
     tone: "from-sky-300 via-blue-600 to-indigo-950",
   },
@@ -230,7 +229,7 @@ export const gems: Gem[] = [
     priceUsd: 1950,
     status: "available",
     description: "An alluvial unheated blue sapphire rough crystal with glowing cobalt transparency and natural surface texture, suited to collectors or custom cutting.",
-    certificate: { lab: "NGJA", number: "NGJA-24-118991", date: "2026-08-22", identification: "Natural corundum, rough sapphire", comments: "No indications of heating" },
+    certificate: { lab: "GIA", number: "GIA-2241189910", date: "2026-08-22", identification: "Natural corundum, rough sapphire", comments: "No indications of heating" },
     image: "/gems/raw-blue-sapphire.jpg",
     tone: "from-blue-400 via-blue-800 to-slate-950",
   },
@@ -284,7 +283,7 @@ export const gems: Gem[] = [
     priceUsd: 2850,
     status: "available",
     description: "A well-formed natural hexagonal ruby prism crystal showing deep wine-red translucency and sharp crystal terminations.",
-    certificate: { lab: "NGJA", number: "NGJA-24-120112", date: "2026-09-19", identification: "Natural corundum, ruby specimen", comments: "Natural crystal, unheated" },
+    certificate: { lab: "GRS", number: "GRS2026-120112", date: "2026-09-19", identification: "Natural corundum, ruby specimen", comments: "Natural crystal, unheated" },
     image: "/gems/hexagonal-ruby-specimen.jpg",
     tone: "from-rose-300 via-red-600 to-rose-950",
   },
@@ -320,7 +319,7 @@ export const gems: Gem[] = [
     priceUsd: 4600,
     status: "available",
     description: "Spinel is never heated — this matched parcel of vivid magenta-pink and crimson spinels includes ovals, cushions, emerald cuts and marquise shapes.",
-    certificate: { lab: "NGJA", number: "NGJA-24-119870", date: "2026-09-08", identification: "Natural spinel parcel", comments: "No indications of treatment" },
+    certificate: { lab: "Gübelin", number: "GGL-26-0119870", date: "2026-09-08", identification: "Natural spinel parcel", comments: "No indications of treatment" },
     image: "/gems/spinel.jpg",
     tone: "from-pink-200 via-pink-500 to-fuchsia-800",
   },
@@ -374,7 +373,7 @@ export const gems: Gem[] = [
     priceUsd: 2400,
     status: "available",
     description: "A gem-quality rough emerald block from Madagascar's eastern emerald belt, glowing vivid green through clean crystal zones.",
-    certificate: { lab: "NGJA", number: "NGJA-24-121202", date: "2026-11-01", identification: "Natural rough emerald", comments: "Unheated, untreated crystal" },
+    certificate: { lab: "GRS", number: "GRS2026-121202", date: "2026-11-01", identification: "Natural rough emerald", comments: "Unheated, untreated crystal" },
     image: "/gems/raw-emerald-matrix.jpg",
     tone: "from-lime-200 via-emerald-600 to-green-950",
   },
@@ -392,7 +391,7 @@ export const gems: Gem[] = [
     priceUsd: 1650,
     status: "available",
     description: "A glacial sea-blue pear-cut aquamarine with crisp facet flash and clean transparency, completely unheated from Madagascar's central highlands.",
-    certificate: { lab: "NGJA", number: "NGJA-24-120488", date: "2026-09-29", identification: "Natural beryl, aquamarine", comments: "No indications of treatment" },
+    certificate: { lab: "AGL", number: "AGL-1204881", date: "2026-09-29", identification: "Natural beryl, aquamarine", comments: "No indications of treatment" },
     image: "/gems/aquamarine.jpg",
     tone: "from-cyan-200 via-sky-400 to-teal-700",
   },
@@ -428,7 +427,7 @@ export const gems: Gem[] = [
     priceUsd: 1350,
     status: "available",
     description: "A sharp natural garnet crystal glowing with fiery mandarin-orange and crimson internal highlights, untouched and unheated.",
-    certificate: { lab: "NGJA", number: "NGJA-24-117331", date: "2026-07-02", identification: "Natural spessartite garnet", comments: "No indications of treatment" },
+    certificate: { lab: "GIA", number: "GIA-2241173310", date: "2026-07-02", identification: "Natural spessartite garnet", comments: "No indications of treatment" },
     image: "/gems/spessartite-garnet.jpg",
     tone: "from-orange-200 via-orange-500 to-amber-900",
   },
@@ -446,7 +445,7 @@ export const gems: Gem[] = [
     priceUsd: 780,
     status: "available",
     description: "A vivid lavender-violet Madagascar amethyst point with warm golden internal iridescence and crisp natural crystal facets.",
-    certificate: { lab: "NGJA", number: "NGJA-24-116890", date: "2026-06-14", identification: "Natural quartz, amethyst", comments: "No indications of treatment" },
+    certificate: { lab: "AGL", number: "AGL-1168904", date: "2026-06-14", identification: "Natural quartz, amethyst", comments: "No indications of treatment" },
     image: "/gems/amethyst-crystal.jpg",
     tone: "from-violet-200 via-purple-500 to-purple-900",
   },
@@ -464,7 +463,7 @@ export const gems: Gem[] = [
     priceUsd: 890,
     status: "available",
     description: "A softly polished rainbow moonstone cabochon with deep electric-blue adularescence floating across a milky translucent body.",
-    certificate: { lab: "NGJA", number: "NGJA-24-117945", date: "2026-07-28", identification: "Natural feldspar, rainbow moonstone", comments: "Untreated natural sheen" },
+    certificate: { lab: "GRS", number: "GRS2026-117945", date: "2026-07-28", identification: "Natural feldspar, rainbow moonstone", comments: "Untreated natural sheen" },
     image: "/gems/celestial-moonstone.jpg",
     tone: "from-sky-200 via-indigo-400 to-slate-900",
   },
@@ -500,7 +499,7 @@ export const gems: Gem[] = [
     priceUsd: 1150,
     status: "sold",
     description: "A matched pair of dark Sambava amber teardrop pendants with glowing ember-orange internal veining and natural matrix bark texture.",
-    certificate: { lab: "NGJA", number: "NGJA-24-116402", date: "2026-05-29", identification: "Natural fossil resin / copal amber", comments: "Natural inclusions" },
+    certificate: { lab: "Gübelin", number: "GGL-26-0116402", date: "2026-05-29", identification: "Natural fossil resin / copal amber", comments: "Natural inclusions" },
     image: "/gems/dragon-fire-amber.jpg",
     tone: "from-orange-300 via-red-700 to-stone-950",
   },
@@ -548,9 +547,8 @@ export const matchesQuery = (g: Gem, query: string) => {
 /** Descriptive alt text, e.g. "Natural Madagascar Padparadscha Sapphire, 2.1 carat, cushion cut". */
 export const gemAlt = (g: Gem) => {
   const country = g.origin.split(",").pop()?.trim() || "Madagascar";
-  const cleanName = g.name.replace(new RegExp(`^(${country}|Madagascar|Ceylon)\\s+`, "i"), "");
-  const prefix = g.name.toLowerCase().includes("ceylon") ? "Natural Ceylon" : `Natural ${country}`;
-  return `${prefix} ${cleanName}, ${g.carat} carat, ${g.cut.toLowerCase()} cut`;
+  const cleanName = g.name.replace(new RegExp(`^(${country}|Madagascar)\\s+`, "i"), "");
+  return `Natural ${country} ${cleanName}, ${g.carat} carat, ${g.cut.toLowerCase()} cut`;
 };
 
 export type OrderStatus = "pending" | "paid" | "packed" | "shipped" | "delivered";

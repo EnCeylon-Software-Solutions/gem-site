@@ -7,7 +7,7 @@ const faqs = [
   },
   {
     q: "How do I check a gem's certificate?",
-    a: "Every listing shows the lab report number. You can verify it directly on the lab's website: GIA, GRS, NGJA, AGL or Gübelin.",
+    a: "Every listing shows the lab report number. You can verify it directly on the lab's website: GIA, GRS, AGL or Gübelin.",
   },
   {
     q: "Which currencies can I pay in?",

@@ -18,7 +18,7 @@ const stats = [
   { value: String(forSale.filter((g) => g.treatment === "Unheated").length), label: "Unheated stones" },
   { value: String(typesInStock(gems).length), label: "Gem varieties" },
 ];
-const labs = ["GIA", "GRS", "NGJA", "AGL", "Gübelin"];
+const labs = ["GIA", "GRS", "AGL", "Gübelin"];
 const promises = [
   { icon: BadgeCheckIcon, title: "Lab certified", text: "Every gem comes with an independent lab report you can view online.", tint: "bg-blue-500/10 text-blue-600" },
   { icon: FlameKindlingIcon, title: "Treatment disclosed", text: "Heated or unheated is stated on every listing, and verified by the lab.", tint: "bg-orange-500/10 text-orange-600" },

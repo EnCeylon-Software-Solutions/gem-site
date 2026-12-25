@@ -67,7 +67,7 @@ type State = {
   readNotifications: string[];
 };
 
-const KEY = "gem-demo-v3";
+const KEY = "gem-demo-v4";
 
 const defaults: State = {
   currency: "USD",

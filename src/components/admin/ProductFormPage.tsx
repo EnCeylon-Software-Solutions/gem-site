@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { COLOURS, CUTS, GEM_TYPES, ORIGINS, type Certificate, type Gem, type GemStatus } from "@/lib/gems";
 import { formatPrice, setState, useStore } from "@/lib/store";
 
-const LABS: Certificate["lab"][] = ["GIA", "NGJA", "GRS", "AGL", "Gübelin"];
+const LABS: Certificate["lab"][] = ["GIA", "GRS", "AGL", "Gübelin"];
 const STATUSES: GemStatus[] = ["available", "reserved", "sold"];
 
 /** Placeholder visual colour per gem colour (real photos replace it on the live site). */
@@ -44,7 +44,7 @@ const blank: Gem = {
   priceUsd: 1000,
   status: "available",
   description: "",
-  certificate: { lab: "NGJA", number: "", date: new Date().toISOString().slice(0, 10), identification: "", comments: "" },
+  certificate: { lab: "GIA", number: "", date: new Date().toISOString().slice(0, 10), identification: "", comments: "" },
   tone: toneByColour.Blue,
 };
 
