@@ -35,6 +35,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { GemVisual } from "@/components/GemVisual";
 import { StripeCardForm } from "@/components/StripeCardForm";
 import { gemAlt, type Order } from "@/lib/gems";
+import { CONTACT } from "@/lib/site";
 import { convert, setState, usePrice, useStore, type CheckoutDetails } from "@/lib/store";
 
 const COUNTRIES = ["Singapore", "United Kingdom", "Canada", "United States", "Australia", "Germany", "Switzerland", "Japan", "United Arab Emirates", "Madagascar", "Other"];
@@ -263,7 +264,7 @@ export function CheckoutPage() {
               </span>
               <div className="text-sm">
                 <p className="font-medium">Nuwan Gems showroom</p>
-                <p className="text-muted-foreground">Main Street, Antananarivo, Madagascar</p>
+                <p className="text-muted-foreground">{CONTACT.showroom}</p>
                 <p className="mt-2 flex items-center gap-1.5 text-muted-foreground">
                   <ClockIcon className="size-3.5" /> Mon–Sat, 9:00–17:00. We'll message you when it's ready.
                 </p>
@@ -446,7 +447,7 @@ export function PaymentPage() {
                     {details.address}, {details.city} {details.postcode}, {details.country}
                   </p>
                 ) : (
-                  <p className="text-muted-foreground">Main Street, Antananarivo, Madagascar</p>
+                  <p className="text-muted-foreground">{CONTACT.showroom}</p>
                 )}
                 <p className="mt-1 truncate text-muted-foreground">{details.email}</p>
               </div>

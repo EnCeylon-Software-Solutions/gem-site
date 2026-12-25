@@ -3,7 +3,7 @@ import { ArrowRightIcon, GemIcon, SearchIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Command, CommandDialog, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator } from "@/components/ui/command";
 import { GemVisual } from "@/components/GemVisual";
-import { GEM_TYPES, gemAlt, gemKeywords, matchesQuery } from "@/lib/gems";
+import { gemAlt, gemKeywords, matchesQuery, typesInStock } from "@/lib/gems";
 import { cn } from "@/lib/utils";
 import { usePrice, useStore } from "@/lib/store";
 
@@ -50,7 +50,8 @@ export function GemSearch({ className }: { className?: string }) {
   useSearchShortcut(setOpen);
 
   const q = query.trim();
-  const noMatches = q !== "" && !inventory.some((g) => matchesQuery(g, q)) && !GEM_TYPES.some((t) => searchFilter(t, q));
+  const types = typesInStock(inventory);
+  const noMatches = q !== "" && !inventory.some((g) => matchesQuery(g, q)) && !types.some((t) => searchFilter(t, q));
 
   return (
     <>
@@ -114,7 +115,7 @@ export function GemSearch({ className }: { className?: string }) {
 
             <CommandSeparator />
             <CommandGroup heading="Browse by type">
-              {GEM_TYPES.map((t) => (
+              {types.map((t) => (
                 <CommandItem key={t} value={`type-${t}`} keywords={[t]} onSelect={() => go(`/shop?type=${t}`)} className="px-3 py-2.5">
                   <GemIcon className="text-primary" />
                   {t}

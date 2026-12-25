@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { gems as seedGems, sampleOrders, type Gem, type Order } from "@/lib/gems";
+import { CONTACT } from "@/lib/site";
 
 /**
  * Demo store shared by every React island on the site.
@@ -44,9 +45,9 @@ export type StoreSettings = {
 
 export const defaultSettings: StoreSettings = {
   storeName: "Nuwan Gems",
-  email: "hello@example.com",
-  whatsapp: "+261 34 00 000 00",
-  showroom: "Main Street, Antananarivo, Madagascar",
+  email: CONTACT.email,
+  whatsapp: CONTACT.whatsapp,
+  showroom: CONTACT.showroom,
   courier: true,
   pickup: true,
   idleMinutes: 15,

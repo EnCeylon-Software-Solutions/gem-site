@@ -159,8 +159,8 @@ export function AdminSettings() {
               aria-current={active === s.id ? "true" : undefined}
               className={cn(
                 "flex shrink-0 cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-                "aria-[current=true]:bg-primary/10 aria-[current=true]:font-medium aria-[current=true]:text-primary",
-                s.id === "danger" && "text-destructive/80 hover:text-destructive aria-[current=true]:bg-destructive/10 aria-[current=true]:text-destructive",
+                "aria-current:bg-primary/10 aria-current:font-medium aria-current:text-primary",
+                s.id === "danger" && "text-destructive/80 hover:text-destructive aria-current:bg-destructive/10 aria-current:text-destructive",
               )}
             >
               <s.icon className="size-4" />

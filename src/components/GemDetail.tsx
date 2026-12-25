@@ -7,7 +7,6 @@ import {
   ListIcon,
   MailIcon,
   PackageCheckIcon,
-  RotateCcwIcon,
   ShieldCheckIcon,
   ShoppingBagIcon,
   StoreIcon,
@@ -25,17 +24,14 @@ import { GemVisual } from "@/components/GemVisual";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { cn } from "@/lib/utils";
 import { gemAlt, type Gem } from "@/lib/gems";
+import { CONTACT, whatsappUrl } from "@/lib/site";
 import { addToCart, formatPrice, usePrice, useStore } from "@/lib/store";
 
-const views = [
-  { label: "Face up", className: "" },
-  { label: "Daylight", className: "brightness-110 saturate-75" },
-  { label: "Incandescent", className: "sepia-[.25] saturate-150" },
-];
-
-/** Photo gallery with lighting preview modes and a zoom dialog. */
+/**
+ * Product photo with a zoom dialog. Shows the one real photograph only: no filtered "lighting" variants,
+ * which would misrepresent the stone. Add separate real shots (daylight, incandescent, video) when available.
+ */
 export function GemGallery({ gem }: { gem: Gem }) {
-  const [view, setView] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const alt = gemAlt(gem);
 
@@ -47,7 +43,7 @@ export function GemGallery({ gem }: { gem: Gem }) {
             <button className="group relative cursor-zoom-in overflow-hidden rounded-xl shadow-xl shadow-slate-900/5 ring-1 ring-foreground/10 outline-none focus-visible:ring-3 focus-visible:ring-ring/50" />
           }
         >
-          <GemVisual image={gem.image} tone={gem.tone} cut={gem.cut} label={alt} className={views[view].className} />
+          <GemVisual image={gem.image} tone={gem.tone} cut={gem.cut} label={alt} />
           <span className={cn(buttonVariants({ variant: "secondary", size: "sm", className: "absolute right-3 bottom-3" }))}>
             <ZoomInIcon /> Zoom
           </span>
@@ -65,32 +61,19 @@ export function GemGallery({ gem }: { gem: Gem }) {
               <img
                 src={gem.image}
                 alt={alt}
-                className={cn("mx-auto max-h-[75vh] w-full object-contain transition-transform duration-300", views[view].className, zoomed && "scale-[2]")}
+                className={cn("mx-auto max-h-[75vh] w-full object-contain transition-transform duration-300", zoomed && "scale-[2]")}
               />
             ) : (
               <GemVisual
                 tone={gem.tone}
                 cut={gem.cut}
                 label={alt}
-                className={cn("transition-transform duration-300", views[view].className, zoomed && "scale-[2]")}
+                className={cn("transition-transform duration-300", zoomed && "scale-[2]")}
               />
             )}
           </button>
         </DialogContent>
       </Dialog>
-      <div className="grid grid-cols-3 gap-3">
-        {views.map((v, i) => (
-          <button
-            key={v.label}
-            onClick={() => setView(i)}
-            aria-pressed={view === i}
-            className="cursor-pointer overflow-hidden rounded-lg bg-card text-xs font-medium text-muted-foreground ring-1 ring-foreground/10 transition outline-none hover:-translate-y-0.5 hover:shadow-md aria-pressed:text-primary aria-pressed:ring-2 aria-pressed:ring-primary focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            <GemVisual image={gem.image} tone={gem.tone} cut={gem.cut} label={`${alt}, ${v.label.toLowerCase()} view`} className={v.className} />
-            <span className="block py-1.5">{v.label}</span>
-          </button>
-        ))}
-      </div>
     </div>
   );
 }
@@ -158,13 +141,13 @@ export function GemBuyBox({ gem: seed }: { gem: Gem }) {
         )}
         <div className="grid grid-cols-2 gap-3">
           <a
-            href={`https://wa.me/261340000000?text=${enquiry}`}
+            href={`${whatsappUrl()}?text=${enquiry}`}
             className={cn(buttonVariants({ variant: "outline", size: "lg", className: "h-11 hover:border-emerald-500/40 hover:bg-emerald-500/5 hover:text-emerald-700" }))}
           >
             <WhatsAppIcon className="size-5" /> WhatsApp
           </a>
           <a
-            href={`mailto:hello@example.com?subject=${encodeURIComponent(gem.name)}&body=${enquiry}`}
+            href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(gem.name)}&body=${enquiry}`}
             className={cn(buttonVariants({ variant: "outline", size: "lg", className: "h-11" }))}
           >
             <MailIcon /> Email
@@ -196,7 +179,6 @@ export function GemInfoTabs({ gem, specs }: { gem: Gem; specs: [string, string][
     { icon: TruckIcon, title: "Insured worldwide delivery", text: "Tracked DHL or FedEx, 3–6 working days. Fully insured until it reaches you." },
     { icon: StoreIcon, title: "Showroom pickup", text: "Collect free from our Antananarivo showroom with photo ID." },
     { icon: PackageCheckIcon, title: "Packed with its certificate", text: "Every gem ships in a sealed gem box with the original lab report." },
-    { icon: RotateCcwIcon, title: "Returns", text: "The owner's returns policy goes here (placeholder text for the demo)." },
   ];
   return (
     <Tabs defaultValue="specs" className="gap-4">

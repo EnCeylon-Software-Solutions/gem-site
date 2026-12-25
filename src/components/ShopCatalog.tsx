@@ -20,7 +20,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Slider } from "@/components/ui/slider";
 import { GemCard } from "@/components/GemCard";
 import { EmptyState } from "@/components/EmptyState";
-import { COLOURS, CUTS, GEM_TYPES, ORIGINS, matchesQuery, type Gem } from "@/lib/gems";
+import { COLOURS, CUTS, ORIGINS, matchesQuery, typesInStock, type Gem } from "@/lib/gems";
 import { cn } from "@/lib/utils";
 import { usePrice, useStore } from "@/lib/store";
 
@@ -138,7 +138,7 @@ function FilterPanel({ f, set, inventory }: { f: Filters; set: (p: Partial<Filte
         <AccordionItem value="type">
           <AccordionTrigger>Gem type</AccordionTrigger>
           <AccordionContent>
-            <CheckList name="type" options={GEM_TYPES} value={f.type} counts={countBy(inventory, "type")} onChange={(type) => set({ type })} />
+            <CheckList name="type" options={typesInStock(inventory)} value={f.type} counts={countBy(inventory, "type")} onChange={(type) => set({ type })} />
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="treatment">

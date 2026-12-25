@@ -25,9 +25,6 @@ const p = gems.find((g) => g.colour === "Padparadscha") ?? gems[0];
         <p class="text-muted-foreground">
           Since the discovery of the Ilakaka field in 1998, Madagascar has become one of the world's most important sources of fine sapphire. We buy directly from miners and cutters across the island and bring certified Madagascar gems to collectors, jewellers and couples in Singapore, the UK, Canada and beyond.
         </p>
-        <p class="text-muted-foreground">
-          Add the owner's story, photos and team here. This text is placeholder copy for the demo.
-        </p>
         <a href="/shop" class={cn(buttonVariants({ size: "lg", className: "h-12 w-fit px-6 text-base shadow-lg shadow-primary/20" }))}>Browse the collection</a>
       </div>
       <GemVisual image={p.image} tone={p.tone} cut={p.cut} label={gemAlt(p)} className="rounded-xl bg-white/70 shadow-2xl shadow-slate-900/10 ring-1 ring-slate-900/5" />

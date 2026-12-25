@@ -46,9 +46,9 @@ export function GemCard({ gem }: { gem: Gem }) {
               <Badge className="gap-1 bg-white/90 text-foreground shadow-sm ring-1 ring-slate-900/5 backdrop-blur">
                 <BadgeCheckIcon className="text-primary" /> {gem.certificate.lab}
               </Badge>
-              {gem.treatment === "Unheated" && (
-                <Badge className="bg-amber-100 text-amber-900">Unheated</Badge>
-              )}
+              <Badge className={gem.treatment === "Unheated" ? "bg-amber-100 text-amber-900" : "bg-white/90 text-foreground shadow-sm ring-1 ring-slate-900/5 backdrop-blur"}>
+                {gem.treatment}
+              </Badge>
             </div>
 
             <span className="absolute right-2.5 bottom-2.5 flex items-center gap-1.5 rounded-full bg-background/90 px-2.5 py-1 text-xs font-medium shadow-sm backdrop-blur transition-opacity duration-300 sm:group-hover:opacity-0">

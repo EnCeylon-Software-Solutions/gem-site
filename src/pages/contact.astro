@@ -9,13 +9,14 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { ArrowRightIcon, ClockIcon, GlobeIcon, MailIcon, MapPinIcon, NavigationIcon, ShieldCheckIcon, ZapIcon } from "lucide-react";
+import { CONTACT, mapsEmbedUrl, mapsUrl, whatsappUrl } from "@/lib/site";
+import { ArrowRightIcon, ClockIcon, GlobeIcon, MailIcon, MapPinIcon, NavigationIcon, ShieldCheckIcon } from "lucide-react";
 
-const whatsapp = "https://wa.me/261340000000";
-const maps = "https://www.google.com/maps/search/?api=1&query=Antananarivo+Madagascar";
+const whatsapp = whatsappUrl();
+const maps = mapsUrl;
 
 const facts = [
-  { icon: ZapIcon, value: "Within the hour", label: "Typical WhatsApp reply" },
+  { icon: ClockIcon, value: "Mon–Sat", label: "Replies in East Africa Time" },
   { icon: GlobeIcon, value: "SG · UK · CA", label: "And 100+ more countries" },
   { icon: ShieldCheckIcon, value: "Fully insured", label: "Tracked worldwide delivery" },
 ];
@@ -24,7 +25,7 @@ const methods = [
   {
     title: "WhatsApp",
     text: "The fastest way to reach us. Ask for more photos or a daylight video.",
-    detail: "+261 34 00 000 00",
+    detail: CONTACT.whatsapp,
     action: "Start a chat",
     href: whatsapp,
     whatsapp: true,
@@ -33,16 +34,16 @@ const methods = [
   {
     title: "Email",
     text: "Best for detailed enquiries, sourcing requests and trade accounts.",
-    detail: "hello@example.com",
+    detail: CONTACT.email,
     action: "Send an email",
-    href: "mailto:hello@example.com",
+    href: `mailto:${CONTACT.email}`,
     icon: MailIcon,
     tint: "bg-primary/10 text-primary",
   },
   {
     title: "Visit the showroom",
     text: "See the gems in person, in daylight, by appointment.",
-    detail: "Antananarivo, Madagascar",
+    detail: CONTACT.city,
     action: "Get directions",
     href: maps,
     icon: MapPinIcon,
@@ -58,8 +59,8 @@ const hours = [
 const markets = ["Singapore", "United Kingdom", "Canada", "United States", "Australia", "Europe"];
 ---
 
-<Layout title="Contact us" description="Contact Nuwan Gems on WhatsApp or email, or visit our showroom in Antananarivo, Madagascar.">
-  <PageHeader eyebrow="Get in touch" title="Contact us" description="Questions about a gem, a certificate or shipping? We usually reply within the hour on WhatsApp.">
+<Layout title="Contact us" description={`Contact Nuwan Gems on WhatsApp or email, or visit our showroom in ${CONTACT.city}.`}>
+  <PageHeader eyebrow="Get in touch" title="Contact us" description="Questions about a gem, a certificate or shipping? Message us on WhatsApp and we'll reply during showroom hours (East Africa Time, UTC+3).">
     <dl class="mt-8 grid max-w-2xl grid-cols-1 gap-4 border-t pt-6 sm:grid-cols-3">
       {
         facts.map((f) => (
@@ -111,13 +112,13 @@ const markets = ["Singapore", "United Kingdom", "Canada", "United States", "Aust
         <Card className="gap-0 py-0 shadow-sm">
           <iframe
             title="Showroom location map"
-            src="https://www.google.com/maps?q=Antananarivo,Madagascar&output=embed"
+            src={mapsEmbedUrl}
             class="aspect-4/3 w-full border-0"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"></iframe>
           <CardHeader className="pt-4">
             <CardTitle>Showroom</CardTitle>
-            <CardDescription className="flex items-center gap-2"><MapPinIcon className="size-4" /> Main Street, Antananarivo, Madagascar</CardDescription>
+            <CardDescription className="flex items-center gap-2"><MapPinIcon className="size-4" /> {CONTACT.showroom}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-3 pt-4 pb-4">
             <Separator />

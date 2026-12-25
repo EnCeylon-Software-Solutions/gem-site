@@ -6,23 +6,24 @@ import { GemVisual } from "@/components/GemVisual";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { gemAlt, gems, GEM_TYPES } from "@/lib/gems";
+import { gemAlt, gems, typesInStock } from "@/lib/gems";
 import { ArrowRightIcon, BadgeCheckIcon, FlameKindlingIcon, GlobeIcon, LockIcon, SparklesIcon } from "lucide-react";
 
 const hero = gems[0];
 const padparadscha = gems.find((g) => g.colour === "Padparadscha") ?? gems[1];
-const typeTiles = GEM_TYPES.map((type) => ({ type, gem: gems.find((g) => g.type === type)! }));
+const typeTiles = typesInStock(gems).map((type) => ({ type, gem: gems.find((g) => g.type === type && g.status !== "sold")! }));
+const forSale = gems.filter((g) => g.status !== "sold");
 const stats = [
-  { value: "100%", label: "Lab certified" },
-  { value: "4 currencies", label: "USD · SGD · GBP · CAD" },
-  { value: "Insured", label: "Worldwide shipping" },
+  { value: String(forSale.length), label: "Gems in stock" },
+  { value: String(forSale.filter((g) => g.treatment === "Unheated").length), label: "Unheated stones" },
+  { value: String(typesInStock(gems).length), label: "Gem varieties" },
 ];
 const labs = ["GIA", "GRS", "NGJA", "AGL", "Gübelin"];
 const promises = [
-  { icon: BadgeCheckIcon, title: "Lab certified", text: "Every gem comes with a GIA, GRS, NGJA, AGL or Gübelin certificate you can view online.", tint: "bg-blue-500/10 text-blue-600" },
+  { icon: BadgeCheckIcon, title: "Lab certified", text: "Every gem comes with an independent lab report you can view online.", tint: "bg-blue-500/10 text-blue-600" },
   { icon: FlameKindlingIcon, title: "Treatment disclosed", text: "Heated or unheated is stated on every listing, and verified by the lab.", tint: "bg-orange-500/10 text-orange-600" },
   { icon: LockIcon, title: "Secure checkout", text: "Card payments run on a PCI-DSS compliant gateway. Card details never touch our servers.", tint: "bg-emerald-500/10 text-emerald-600" },
-  { icon: GlobeIcon, title: "Insured worldwide shipping", text: "Prices in USD, SGD, GBP or CAD. Fully insured, tracked delivery to over 100 countries.", tint: "bg-fuchsia-500/10 text-fuchsia-600" },
+  { icon: GlobeIcon, title: "Insured worldwide shipping", text: "Fully insured, tracked delivery to over 100 countries.", tint: "bg-fuchsia-500/10 text-fuchsia-600" },
 ];
 ---
 
@@ -112,10 +113,10 @@ const promises = [
         <p class="mb-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase">Explore</p>
         <h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Shop by gem</h2>
       </div>
-      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
+      <div class="flex flex-wrap justify-center gap-4">
         {
           typeTiles.map(({ type, gem }) => (
-            <a href={`/shop?type=${type}`} class="group flex flex-col items-center gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10 transition hover:-translate-y-1 hover:shadow-xl">
+            <a href={`/shop?type=${type}`} class="group flex w-[calc((100%-1rem)/2)] flex-col items-center gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10 transition hover:-translate-y-1 hover:shadow-xl sm:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-5rem)/6)]">
               <GemVisual image={gem.image} tone={gem.tone} cut={gem.cut} label={`${type} gemstone`} className="w-full rounded-lg transition-transform duration-500 group-hover:scale-105" />
               <span class="font-heading font-medium">{type}</span>
             </a>

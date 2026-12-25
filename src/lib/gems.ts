@@ -72,7 +72,7 @@ export const gems: Gem[] = [
     colour: "Blue",
     origin: "Ratnapura, Sri Lanka",
     treatment: "Unheated",
-    clarity: "Eye clean (VVS)",
+    clarity: "Eye clean",
     dimensions: "9.48 × 7.62 × 5.34 mm",
     priceUsd: 14800,
     status: "available",
@@ -525,6 +525,9 @@ export const gems: Gem[] = [
 ];
 
 export const getGem = (slug: string) => gems.find((g) => g.slug === slug);
+
+/** Gem types with at least one stone for sale (available or reserved). Storefront category lists use this, so empty categories stay hidden. */
+export const typesInStock = (list: Gem[]) => GEM_TYPES.filter((t) => list.some((g) => g.type === t && g.status !== "sold"));
 
 export const gemTitle = (g: Gem) => `${g.name} ${g.carat} ct`;
 

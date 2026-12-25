@@ -21,6 +21,7 @@ import { GemVisual } from "@/components/GemVisual";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { cn } from "@/lib/utils";
 import { gemAlt } from "@/lib/gems";
+import { whatsappUrl } from "@/lib/site";
 import { addToCart, formatPrice, removeFromCart, usePrice, useStore } from "@/lib/store";
 
 export function CartPage() {
@@ -156,7 +157,7 @@ export function CartPage() {
               </div>
             </div>
             <a
-              href="https://wa.me/261340000000"
+              href={whatsappUrl()}
               className={cn(buttonVariants({ size: "lg", className: "h-11 px-5" }))}
             >
               <WhatsAppIcon className="fill-white" /> Chat on WhatsApp
